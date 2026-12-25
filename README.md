@@ -1,6 +1,6 @@
 # 寻岗 · Job Scout
 
-[中文](#zh) · [English](#en) · [本机运行 / Quick start](#run) · [验证 / Verification](#verify) · [操作手册](OPERATIONS.md)
+[中文](#zh) · [English](#en) · [运行截图 / Screenshots](#screenshots) · [本机运行 / Quick start](#run) · [验证 / Verification](#verify) · [操作手册](OPERATIONS.md)
 
 **在本地岗位库中筛选职位，按需查询公开招聘页，随时回到上一次的搜索结果。**
 
@@ -10,7 +10,59 @@ Search a local job catalog, optionally check public listings, and reopen the res
 
 Single-process development preview with a Chinese interface, five mainland cities and a separate remote-job view.
 
-[桌面端 / Desktop](design/session-merge-desktop.svg) · [移动端 / Mobile](design/session-merge-mobile.svg) · [会话合并 / Sign-in flow](design/session-merge-flow.svg) · [收藏 / Favorites](design/web-favorites-library.svg)
+<a id="screenshots"></a>
+
+## 运行截图 / Screenshots
+
+以下截图来自同一次实际运行，使用独立访客环境和临时演示账号。左侧为桌面端，右侧为 Chrome 模拟的移动端。点击图片可查看原图。
+
+Captured in Chrome at desktop (1440 × 900) and emulated mobile (390 × 844) sizes using an isolated guest profile and a temporary demo account. Select an image for full resolution.
+
+### 联网搜索 · Web search
+
+搜索「杭州产品经理」时，8 个平台共返回 81 条网页，过滤和合并后展示 10 个岗位。桌面端右侧显示分站统计，移动端点「查看分站统计」即可跳转。
+
+This search for product managers in Hangzhou returned 81 pages across eight sites. Filtering and deduplication left 10 jobs. See the site breakdown on the right, or tap the link above the mobile results.
+
+<p align="center">
+  <a href="docs/screenshots/desktop-search.png"><img width="76%" src="docs/screenshots/desktop-search.png" alt="桌面端 · 杭州产品经理的联网岗位与分站统计 / Hangzhou product manager results and site breakdown"></a>
+  <a href="docs/screenshots/mobile-search.png"><img width="22%" src="docs/screenshots/mobile-search.png" alt="移动端 · 杭州产品经理的岗位卡片与核验标记 / Job cards and verification status for Hangzhou product managers"></a>
+</p>
+
+### 历史会话 · Session history
+
+从侧栏切回「上海主厨」，直接查看上次保存的 9 个岗位，无需重新搜索。打开会话旁的「…」可以重命名或删除。
+
+Switch back to the Shanghai head chef search to see the same nine jobs without rerunning the search. Use the menu beside a session to rename or delete it.
+
+<p align="center">
+  <a href="docs/screenshots/desktop-history.png"><img width="76%" src="docs/screenshots/desktop-history.png" alt="桌面端 · 上海主厨的原搜索结果与会话菜单 / Restored Shanghai chef results and session menu"></a>
+  <a href="docs/screenshots/mobile-history.png"><img width="22%" src="docs/screenshots/mobile-history.png" alt="移动端 · 侧栏中的两条会话与重命名、删除操作 / Two sessions with rename and delete actions in the drawer"></a>
+</p>
+
+### 访客收藏 · Guest favorites
+
+未登录时，从两次搜索中各收藏一个岗位。在「收藏的岗位」里可以查看原站或取消收藏。
+
+A guest bookmarked one job from each search. Open Favorites to visit the original listings or remove a bookmark.
+
+<p align="center">
+  <a href="docs/screenshots/desktop-favorites.png"><img width="76%" src="docs/screenshots/desktop-favorites.png" alt="桌面端 · 访客收藏的杭州和上海岗位 / Guest bookmarks from Hangzhou and Shanghai"></a>
+  <a href="docs/screenshots/mobile-favorites.png"><img width="22%" src="docs/screenshots/mobile-favorites.png" alt="移动端 · 两条访客收藏及原站入口 / Two guest bookmarks with links to the original listings"></a>
+</p>
+
+### 登录合并 · Merge on sign-in
+
+登录后，侧栏确认 2 条会话和 2 个收藏已归入演示账号。当前仍是「杭州产品经理」，原联网结果和收藏状态都保留了下来。
+
+After sign-in, the sidebar confirms that both sessions and both bookmarks moved to the demo account. The Hangzhou search stays open with its original results and bookmark status.
+
+<p align="center">
+  <a href="docs/screenshots/desktop-merge.png"><img width="76%" src="docs/screenshots/desktop-merge.png" alt="桌面端 · 登录合并提示和保留的杭州岗位 / Merge confirmation beside the original Hangzhou results"></a>
+  <a href="docs/screenshots/mobile-merge.png"><img width="22%" src="docs/screenshots/mobile-merge.png" alt="移动端 · 侧栏提示已合并两条会话、保留原联网结果并新增两个收藏 / Drawer confirming two merged sessions, preserved results and two bookmarks"></a>
+</p>
+
+**SVG 设计稿 / Design mockups** &nbsp; [桌面端 / Desktop](design/session-merge-desktop.svg) · [移动端 / Mobile](design/session-merge-mobile.svg) · [会话合并 / Sign-in flow](design/session-merge-flow.svg) · [收藏 / Favorites](design/web-favorites-library.svg)
 
 <a id="zh"></a>
 
