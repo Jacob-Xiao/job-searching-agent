@@ -206,11 +206,15 @@
     form.addEventListener("submit", event => {
       if (form.ariaBusy === "true") return event.preventDefault();
       form.ariaBusy = "true";
-      document.getElementById("progress").hidden = false;
-      const query = event.submitter?.name === "q" ? event.submitter : form.querySelector("input[name=q]");
+      const progress = document.getElementById("progress");
+      progress.hidden = false;
+      if (form.querySelector("input[name=q],input[name=text]") || event.submitter?.name === "q") {
+        progress.textContent = "正在理解你的需求…";
+        return;
+      }
+      progress.textContent = "正在搜索岗位…";
       const city = form.elements.namedItem("city");
-      if (query) showSession(query.value.trim() || "新搜索");
-      else if (city) {
+      if (city) {
         const place = city.value ? city.selectedOptions[0].textContent : "";
         const role = form.elements.namedItem("role").value.trim();
         showSession(place + role || form.elements.namedItem("skill").value || "组合筛选");

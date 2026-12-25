@@ -177,6 +177,13 @@ details[open]>summary>.ic:last-child { transform:rotate(180deg) }
 }
 .map { display:block;width:152px;height:102px;margin:0 auto 22px }
 .welcome h1 { font-size:32px;text-align:center;margin-bottom:28px }
+.agent-launch { display:flex;gap:12px;align-items:center;padding:14px 6px 0 }
+.agent-launch button { flex:none;color:var(--brand) }
+.research .tools { display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px }
+.research-state,.research article a { color:var(--brand) }
+.research .research-answer input { padding:10px 14px;border:1px solid var(--line);border-radius:12px;flex:1 }
+.research .research-answer { margin:14px 0 6px }
+#agent-steps { padding-left:24px;line-height:1.9;color:var(--dim) }
 .composer {
   display:flex;align-items:center;gap:10px;width:100%;min-height:62px;padding:10px 13px;
   border:1px solid #d7d9dc;border-radius:21px;background:white;

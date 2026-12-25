@@ -19,7 +19,7 @@
       <div class="session-row" data-session-id="{{ session.pk }}"{% if root == session.root %} id="current-session" aria-label="当前会话"{% endif %}>
         <a href="{{ session.root }}{% if session.web_at %}?channel=web{% endif %}" title="{{ session.label }}"{% if root == session.root %} aria-current="page"{% endif %}>
           <b>{{ session.label }}</b>
-          {% if root == session.root %}<small><svg class="ic" aria-hidden="true"><use href="#i-checked"/></svg><span>已完成</span></small>{% endif %}
+          {% if root == session.root %}<small><svg class="ic" aria-hidden="true"><use href="#i-checked"/></svg><span>{{ stage|default:"已完成" }}</span></small>{% endif %}
           <time datetime="{{ session.created|date:'c' }}" title="{{ session.created|date:'Y-m-d H:i:s' }}">{{ session.created|date:"m-d" }}</time>
         </a>
         <button type="button" data-session-menu aria-expanded="false" aria-controls="session-menu" aria-label="{{ session.label }}的更多操作">

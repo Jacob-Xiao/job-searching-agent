@@ -153,6 +153,53 @@ class SearchSession(models.Model):
         return f"/s/{self.pk}/"
 
 
+class AgentTask(models.Model):
+    """The session is the sole owner. Deleting it also erases research data."""
+
+    session = models.OneToOneField(
+        SearchSession, primary_key=True, on_delete=models.CASCADE, related_name="agent"
+    )
+    status = models.CharField(max_length=16, default="running")
+    revision = models.PositiveIntegerField(default=1)
+    plan = models.JSONField(default=dict)
+    question = models.CharField(max_length=240, blank=True)
+    reason = models.CharField(max_length=160, blank=True)
+    started = models.DateTimeField(default=timezone.now)
+    pages = models.PositiveSmallIntegerField(default=0)
+    stats = models.JSONField(default=dict)
+
+
+class AgentStep(models.Model):
+    task = models.ForeignKey(AgentTask, on_delete=models.CASCADE, related_name="steps")
+    revision = models.PositiveIntegerField()
+    action = models.CharField(max_length=40)
+    summary = models.CharField(max_length=200)
+    created = models.DateTimeField(auto_now_add=True)
+
+
+class DiscoveredSource(models.Model):
+    """A navigation candidate, never a grant for catalog ingestion."""
+
+    task = models.ForeignKey(AgentTask, on_delete=models.CASCADE, related_name="links")
+    url = models.URLField(max_length=1200)
+    title = models.CharField(max_length=160)
+    visited = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = (
+            models.UniqueConstraint(fields=["task", "url"], name="agent_link"),
+        )
+
+
+class AgentEvidence(models.Model):
+    source = models.OneToOneField(
+        DiscoveredSource, on_delete=models.CASCADE, related_name="evidence"
+    )
+    title = models.CharField(max_length=200)
+    excerpts = models.JSONField(default=list)
+    checked = models.DateTimeField(default=timezone.now)
+
+
 class SavedSearch(models.Model):
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)

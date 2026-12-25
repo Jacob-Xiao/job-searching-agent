@@ -22,7 +22,7 @@ from .himalayas import valid_pair
 from .ingestion import samples
 from .matching import FAIL, UNKNOWN, Verdict, evaluate
 from .matching import size as assess_size
-from .models import Marker, Posting, Source
+from .models import AgentTask, Marker, Posting, Source
 from .partners import PARTNERS, SWEEP, attach_filing, reviewed
 from .ranking import VERSION, rank, sort_key
 from .recall import recall
@@ -458,6 +458,8 @@ def change(
 ) -> dict[str, Any]:
     key = token(request, handle)
     s = snapshot(request, handle)
+    if s.persistent and AgentTask.objects.filter(pk=handle).exists():
+        raise Conflict
     if (
         type(body.get("base_revision")) is not int
         or body["base_revision"] != s.revision

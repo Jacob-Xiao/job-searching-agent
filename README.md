@@ -10,6 +10,8 @@ Search a local job catalog, optionally check public listings, and reopen the res
 
 Single-process development preview with a Chinese interface, five mainland cities and a separate remote-job view.
 
+**智能寻岗 / Guided search** · 启用 DeepSeek 后，先判断输入是否明确，再决定是否追问、检索岗位或浏览新来源。[工作流程](#agent) · [Tools and workflow](#agent-en) · [真实模型验收 / Live review test](#live-review)
+
 <a id="screenshots"></a>
 
 ## 运行截图 / Screenshots
@@ -82,8 +84,18 @@ After sign-in, the sidebar confirms that both sessions and both bookmarks moved 
 flowchart TD
     UI["网页 / Web UI"] --> V["Django views"]
     API["JSON API"] --> V
-    V --> P["Input → SearchSpec"]
-    P -.-> A["可选别名提取 / Alias model"]
+    V -->|模型已启用 / Free text| A["无工具判断 / Input review"]
+    A -->|clarify| Q["补充条件 / Clarify"]
+    A -->|ready| P["普通搜索 / SearchSpec"]
+    V -->|组合筛选或本地模式| P
+    A -->|ready| T["智能寻岗 / AgentTask"]
+    T --> G["规划与工具 / Planner and tools"]
+    G -->|ask_user| Q
+    G --> L
+    G --> W
+    G --> F["发现来源 / Browser and evidence"]
+    F --> DB
+    T --> H
     P --> O["search.py · create / change / result"]
     O --> L["本地 / Recall → Match → Rank"]
     O --> W["联网 / web_jobs.search"]
@@ -106,14 +118,42 @@ flowchart TD
 | 查询契约 | [contracts.py](jobs/contracts.py) 要求 `text`、`spec` 二选一。[natural.py](jobs/natural.py) 提取条件，[revisions.py](jobs/revisions.py) 限定可编辑字段。硬条件放在 `must`，排除项放在 `exclude`，偏好放在 `prefer`。 |
 | 岗位与来源 | [sources.py](jobs/sources.py) 管理许可、暂停与撤权。[ingestion.py](jobs/ingestion.py) 和适配器同步授权数据。[models.py](jobs/models.py) 用 `Posting` 表示来源记录，用 `Opportunity` 关联同一机会的多个入口。来源目录中的链接不会自动入库。 |
 | 本地匹配 | [recall.py](jobs/recall.py) 利用 PostgreSQL 标题索引缩小候选集。[matching.py](jobs/matching.py) 逐条判定满足、待确认或排除。[ranking.py](jobs/ranking.py) 计算可解释分数。 |
-| 联网检索 | [web_jobs.py](jobs/web_jobs.py) 负责分站查询、调度和去重。[job_details.py](jobs/job_details.py) 限定可访问的 HTTPS 单岗链接并核验详情。[deepseek.py](jobs/deepseek.py) 只承担别名提取与标题分类。 |
+| 联网检索 | [web_jobs.py](jobs/web_jobs.py) 负责分站查询、来源发现与去重。[job_details.py](jobs/job_details.py) 核验已支持平台的单岗链接。 |
+| 模型与工具 | [deepseek.py](jobs/deepseek.py) 负责输入判断、别名提取、标题分类和模型请求计数。[planner.py](jobs/agent/planner.py) 选择下一步，[runtime.py](jobs/agent/runtime.py) 校验并执行。 |
 | 个人工作区 | [history.py](jobs/history.py) 保存搜索状态，[favorites.py](jobs/favorites.py) 处理收藏与登录合并，[review.py](jobs/review.py) 对已保存条件运行本地复查。 |
 
-### 搜索编排器
+<a id="agent"></a>
 
-编排逻辑由 [search.py](jobs/search.py) 的显式函数和 [web_jobs.py](jobs/web_jobs.py) 的并发任务组成。Django 根据请求操作选择调用路径。模型无权决定访问哪个网址、写入数据库或放宽筛选条件。
+### 先判断输入，再选择搜索路径
 
-1. **解析。** `views.home` 或 `views.start` 接收请求。新文本可先做别名提取，再由本地规则生成并校验 `SearchSpec`。组合筛选直接提交结构化条件。遇到无法判断的金额或相互矛盾的条件，返回 422 并要求澄清。
+首页的发送按钮执行普通搜索。启用模型且额度可用时，大陆岗位首页还会显示 **智能寻岗**。两条路径都先检查输入格式与隐私，再把自然语言输入交给 DeepSeek 判断。此时请求中没有工具定义。
+
+- **需要补充**　例如「你好」「随便找个工作」或「杭州明天适合晒被子吗？」。模型返回 `clarify`，页面保留原文并提示修改，API 返回 HTTP 422 和 `clarifications`。不新建搜索、不提交后台任务。已有任务保留原问题和版本。
+- **条件明确**　例如「你好，想找杭州的工作」。模型返回 `ready` 后，普通搜索解析条件，智能寻岗才创建或继续任务。智能寻岗会结合上次追问和已确认条件理解「可以」等短答。
+- **模型不可用**　已启用判断但调用超时、响应无效或额度耗尽时，暂停处理并提示重试或使用组合筛选。默认 `JSA_DEEPSEEK_LIMIT=0` 时，普通搜索使用本地规则，智能寻岗关闭。组合筛选和结构化 `spec` 不调用模型判断。
+
+### 智能寻岗如何调用工具
+
+每轮先调用 `update_requirements` 拆分硬条件、偏好、排除项和待核实事项。若仍无法生成有效的 `SearchSpec`，下一步只能 `ask_user`。有可执行条件时，模型根据结果选择继续调查、追问或结束。执行器每步只开放当前可用的[工具](jobs/agent/tools/registry.py)，按[参数契约](jobs/agent/contracts.py)检查模型输出。
+
+| 用途 / Purpose | 工具 / Tools |
+|---|---|
+| 拆解、追问与结束 / Requirements and dialogue | `update_requirements`, `ask_user`, `finish_task` |
+| 本地检索、评估与排序 / Local results | `search_local`, `evaluate_jobs`, `rank_jobs` |
+| 复用八站工作流与单岗核验 / Existing search and verification | `search_web`, `verify_job` |
+| 查看与发现来源 / Source discovery | `list_sources`, `discover_sources` |
+| 浏览公开页面与提取线索 / Browsing and evidence | `browser_open`, `browser_snapshot`, `browser_interact`, `extract_jobs` |
+| 查看检索统计 / Progress | `get_search_stats` |
+
+例如「上海酒店主厨，必须双休，优先查酒店官网」。智能寻岗可以先查本地和分站结果，再发现企业招聘入口，按任务内的链接编号打开公开页面，提取带来源和核验时间的片段。网页片段是待核实线索。新来源不会自动进入岗位库。浏览器限制访问目标和可操作控件，不接收模型提供的任意脚本，不登录、不代投。
+
+后台线程按轮执行，每轮最多 12 次规划决策，时间预算 180 秒。每个任务最多 10 轮、30 次浏览器文档请求、64 条候选链接和 8 个新增主机。任务及步骤保存在 PostgreSQL，停止任务后迟到的结果不会写回。进程重启不会自动恢复执行。
+
+### 普通搜索编排器
+
+普通搜索采用 [search.py](jobs/search.py) 的固定流程和 [web_jobs.py](jobs/web_jobs.py) 的并发任务。智能寻岗也可通过 `search_web` 调用这套分站检索流程。
+
+1. **解析。** `views.home` 或 `views.start` 接收请求。启用模型时，普通搜索在同一次输入判断中提取别名，再由本地规则生成并校验 `SearchSpec`。组合筛选直接提交结构化条件。遇到无法判断的金额或相互矛盾的条件，返回 422 并要求澄清。
 2. **创建。** `create` 为每次搜索分配 UUID 和 `Snapshot`。符合条件的 `china` 文本搜索先执行 `fetch_web`，随后 `freeze` 固定本地次序。并行发生在联网分支内部。远程预览和结构化新搜索跳过分站检索。
 3. **联网。** 从硬条件提取城市和职位词，缺少职位时可用已知技能。最多 8 个线程分站查询近 30 天的索引，每站最多 40 条，搜索阶段最多等待 7 秒。过滤日期、域名、关闭提示和重复链接后，交错安排各站候选，避免单个站点占满核验队列。
 4. **核验和合并。** 另一个 8 线程池读取详情，同时按批次判断标题。保留关键词命中或语义命中的候选，再排除已关闭、标题变化和地点冲突的记录。优先展示已核验、索引日期较新的岗位。仅在可靠公司、规范化职位和单一城市匹配时合并，其他链接保留为同岗入口。最多展示 10 个岗位。7 秒仅覆盖分站搜索，整轮还要等待详情和分类。
@@ -130,16 +170,17 @@ flowchart TD
 
 ### Context window 设计
 
-系统把**长期搜索状态**和**本次模型可见内容**分开。每次模型调用只有一条系统指令和一条数据消息。历史会话的长度不会增加下一次请求的消息条数。代码按字符、候选条数和响应大小限制上下文，没有按模型分词器计算完整输入长度。
+系统把**长期搜索状态**和**本次模型可见内容**分开。输入判断和标题分类只发送系统指令和数据消息。智能寻岗的规划请求还可带上一步工具调用及结果。代码按字符、候选条数和响应大小限制上下文，没有按模型分词器计算完整输入长度。
 
 | 环节 | 可见内容与上限 | 校验和回退 |
 |---|---|---|
-| 新查询别名 | 一次最多 500 字符的查询，加固定词表和指令。标准词或疑似个人信息可跳过调用 | 最多 8 个别名。源片段必须唯一、连续、互不重叠，目标须在词表内。保护数字、否定和连接词。无效响应回到原文解析 |
+| 输入判断与别名 | 每次输入最多 500 字符。智能寻岗续答包含上个问题与计划 | 只有明确的 `ready` 才可继续。普通搜索最多采用 8 个别名，源片段必须唯一、连续且互不重叠，目标须在词表内 |
+| 智能寻岗规划 | 当前计划、统计、剩余额度、最近 8 步、最多 20 条链接引用和 6 组证据。每轮首步附输入原文 | 每步一次工具调用，输出上限 1,800 tokens。执行前检查工具权限和参数，写回前检查任务状态和版本 |
 | 分站搜索 | 城市、职位或技能词，加站点和日期限定。每站最多 40 条，最多 8 站 | 独立的 Search 接口，`need_content=false`。保留各站超时、额度不足及过滤原因 |
 | 职位语义分类 | 目标职位词及本批编号标题，每批最多 48 条，每条取前 80 字符 | 仅接受本批内不重复的合法编号。无效、超时或额度用尽时，该批仍可依赖关键词 |
 | 原站详情 | 核验器读取页面前 256,000 字节，网络操作超时 3 秒 | 正文在本地处理，不送入分类提示。核验标志只表示标题和适用城市有证据，薪资及在招状态须到原站确认 |
 
-[模型客户端](jobs/deepseek.py) 选择 `deepseek-flash`，关闭思考，温度为 0，要求 JSON。**256 tokens 是单次输出上限**。客户端还限制响应体为 32 KiB，网络操作超时 8 秒，失败不自动重试。按最坏情况计算，8 × 40 = 320 个候选需要最多 7 批分类，加上至多 1 次别名调用。分站查询另计最多 8 次。实际调用数取决于筛选和剩余额度。
+[模型客户端](jobs/deepseek.py) 使用 `deepseek-flash`，关闭思考，温度为 0。输入判断和标题分类要求 JSON，单次输出上限 256 tokens，网络操作超时 8 秒，失败不自动重试。模型响应体上限为 32 KiB。普通搜索最多需要 1 次输入判断和 7 批标题分类（8 × 40 个候选）。分站查询另计最多 8 次。
 
 <a id="example-spec"></a>
 
@@ -186,11 +227,25 @@ See the [shared data-flow diagram](#architecture). Django serves HTML and a JSON
 | Web retrieval | [web_jobs.py](jobs/web_jobs.py) schedules per-site queries, selects candidates and deduplicates results. [job_details.py](jobs/job_details.py) checks allowlisted HTTPS job pages. [deepseek.py](jobs/deepseek.py) handles alias extraction and title classification. |
 | Workspace | [history.py](jobs/history.py) persists searches. [favorites.py](jobs/favorites.py) handles bookmarks and sign-in transfers. [review.py](jobs/review.py) rechecks saved criteria against eligible local data. |
 
-### Search orchestrator
+<a id="agent-en"></a>
+
+### Input review and guided search
+
+The send button runs ordinary search. With a working DeepSeek key and remaining model budget, the mainland start page also offers **智能寻岗** (guided search). Both paths check natural-language input before starting work. The review request exposes no tools.
+
+- A greeting, noise, an unrelated request or contradictory requirements should return `clarify`. The UI keeps the text for editing. The API returns HTTP 422 with `clarifications`. No new search or worker starts. An existing task keeps its pending question and revision.
+- A `ready` verdict lets ordinary search parse the criteria or guided search create or resume a task. Guided review includes the previous question and plan so a short reply such as “yes” can be meaningful.
+- A timeout, invalid response or exhausted model budget blocks the request when review is enabled. With the default `JSA_DEEPSEEK_LIMIT=0`, ordinary search uses local rules and guided search is unavailable. Structured filters and `spec` bypass model review.
+
+The [planner](jobs/agent/planner.py) chooses one of the [15 tools listed above](#agent) per step. It starts each turn with `update_requirements`. Without an executable `SearchSpec`, only `ask_user` is available next. With one, it can reuse the existing eight-site workflow, discover new sources, open task-scoped link IDs, inspect public pages, save excerpts or ask for clarification. The [executor](jobs/agent/tools/registry.py) validates tool availability and arguments. Browser controls are restricted. Discovered pages provide leads and do not grant permission to import listings.
+
+Each background turn has a budget of 12 planning decisions and 180 seconds. A task allows up to 10 turns, 30 browser document requests, 64 links and eight additional hosts. PostgreSQL retains progress. Stopping a task prevents late results from being committed. A restart does not automatically resume execution.
+
+### Ordinary search orchestrator
 
 The orchestrator consists of explicit control flow in [search.py](jobs/search.py) and concurrent work in [web_jobs.py](jobs/web_jobs.py). Django selects the path from the requested action. Application code controls network destinations, database writes and changes to hard constraints.
 
-1. **Parse.** `views.home` and `views.start` accept searches. New text may go through alias extraction before local rules construct and validate a `SearchSpec`. The filter form supplies structured fields directly. Ambiguous amounts and contradictory constraints can trigger a 422 clarification.
+1. **Parse.** `views.home` and `views.start` accept searches. When enabled, a single model request reviews the input and extracts aliases before local rules construct and validate a `SearchSpec`. The filter form supplies structured fields directly. Ambiguous amounts and contradictory constraints can trigger a 422 clarification.
 2. **Create.** `create` assigns a UUID and a `Snapshot`. An eligible mainland text search runs `fetch_web` before `freeze` establishes local ordering. Concurrency sits inside the web branch. Structured searches and the remote preview skip per-site web search.
 3. **Retrieve.** Extract city and role terms from hard constraints, with known skills as a fallback. Up to eight workers search the last 30 days of indexed pages, at most 40 hits per site. The orchestrator waits up to seven seconds for this stage. It filters dates, domains, closure signals and duplicate URLs, then interleaves sites so one host cannot fill the verification queue.
 4. **Verify and consolidate.** A second eight-worker pool fetches individual listings while the service classifies titles in batches. A keyword or semantic match is required. Closed pages, changed titles and location conflicts are rejected. Verified results come first, then newer index dates. Reliable employer, normalized role and a single city must agree to merge entries. Alternate links remain available. At most ten listings are displayed. Detail checks and classification can extend the total time beyond seven seconds.
@@ -207,16 +262,17 @@ The orchestrator consists of explicit control flow in [search.py](jobs/search.py
 
 ### Context window design
 
-The application separates **durable search state** from **what the model sees in one request**. Each model call has one system instruction and one data message. More sessions do not add messages to the prompt. Input limits use characters and item counts. The client does not tokenize the entire prompt or assume a particular provider context capacity.
+The application separates **durable search state** from **what the model sees in one request**. Review and classification use one system instruction and one data message. Planning can also include the previous tool call and its result. Input limits use characters and item counts.
 
 | Stage | Data and budget | Validation and fallback |
 |---|---|---|
-| Alias extraction | Up to 500 characters of new query text plus fixed instructions and vocabulary. Known terms or suspected personal data can skip the call | At most eight aliases. Each source span must occur once, be contiguous and avoid overlapping other spans. Targets must be allowed. Numbers, negation and operators are protected. Invalid suggestions fall back to parsing the original text |
+| Review and aliases | Up to 500 characters of input. Guided follow-ups include the pending question and plan | Only an explicit `ready` passes. Ordinary search accepts up to eight non-overlapping, unique literal spans and allowlisted targets |
+| Guided planning | Current plan, stats, remaining limits, last eight steps, up to 20 link references and six evidence records. The first step gets the user input | One tool call per step, up to 1,800 output tokens. Check allowed tools and arguments before execution, then task status and revision before committing |
 | Site search | City, role or skill terms with site and date restrictions. Up to eight sites and 40 hits per site | Separate Search endpoint with `need_content=false`. Timeouts, quota gaps and filtering reasons are tracked per site |
 | Title classification | Target role terms and numbered titles from this batch only. Up to 48 titles, each clipped to 80 characters | Accept only unique in-range indices. If the response is invalid, times out or exceeds the request budget, keyword matches remain eligible |
 | Listing verification | Read the first 256,000 bytes of an allowed listing with a three-second network-operation timeout | Page bodies stay out of classifier prompts. Verification concerns title and applicable city. Check compensation and current availability at the source |
 
-The [model client](jobs/deepseek.py) requests `deepseek-flash` with thinking disabled, temperature zero and JSON output. **256 tokens is the output cap per call.** The client also caps response bodies at 32 KiB, uses an eight-second network-operation timeout and does not retry failed calls. In the upper-bound case, 8 × 40 = 320 candidates need at most seven classification batches plus at most one alias call. The eight possible site-search calls use a separate budget. Filtering and remaining quotas reduce actual demand.
+The [model client](jobs/deepseek.py) requests `deepseek-flash` with thinking disabled, temperature zero and a 32 KiB response limit. Review and classification use JSON, up to 256 output tokens and an eight-second network-operation timeout without automatic retries. An ordinary search can require one review and up to seven classification batches for 320 candidates. The eight possible site-search calls use a separate budget.
 
 **Example.** The [example contract](#example-spec) maps `上海主厨` to `head_chef` and `CN-Shanghai`. Following up with `只看杭州` (Hangzhou only) changes the city to `CN-Hangzhou` while retaining the role. The service increments the revision when committing the edit. Starting a new search for `杭州产品经理` creates a separate `product_manager` session.
 
@@ -243,6 +299,10 @@ cd job-searching-agent
 uv sync --locked --python 3.12
 ```
 
+浏览器工具和界面测试按顺序尝试本机 Chrome、Edge 和 Playwright Chromium。若没有可用浏览器，运行 `uv run --frozen playwright install chromium`。
+
+The browser tools and UI tests try Chrome, Edge and Playwright Chromium in that order. If none is available, run `uv run --frozen playwright install chromium`.
+
 先创建数据库和角色，再通过当前终端或密钥管理器设置变量。项目直接读取进程环境。
 
 Create the database and role first. Supply variables through the process environment or a secret manager.
@@ -254,8 +314,8 @@ Create the database and role first. Supply variables through the process environ
 | `JSA_DB_PASSWORD` | `.local/pg.pass` if present | 本地密码文件仅为回退 / Local password file is a fallback |
 | `JSA_SECRET_KEY` | 每次启动随机 / Random per process | 固定密钥可维持签名一致性，须保密 / Use a private stable key for consistent signing across restarts |
 | `DEEPSEEK_API_KEY` | 未设置 / Unset | 两项可选云端功能共用 / Shared by the two optional cloud features |
-| `JSA_DEEPSEEK_LIMIT` | `0` | 别名与标题分类共用的请求次数 / Combined alias and classification request budget |
-| `JSA_WEB_LIMIT` | `0` | 按站点请求计数 / Search budget counted per site request |
+| `JSA_DEEPSEEK_LIMIT` | `0` | 输入判断、别名、规划和标题分类共用 / Shared across review, aliases, planning and classification |
+| `JSA_WEB_LIMIT` | `0` | 分站检索和发现新来源共用 / Per-site queries and source discovery |
 
 ### 2. 启动 / Start
 
@@ -294,9 +354,9 @@ $env:JSA_WEB_LIMIT = "50"
 uv run --frozen python manage.py runserver 127.0.0.1:8108 --noreload
 ```
 
-两项额度均按进程统计，失败尝试也计数，重启后重置。50 次分站请求可覆盖 6 轮完整的 8 站查询，余下 2 次。新文本可能发给 DeepSeek，分站搜索发送关键词，语义分类发送目标词和候选标题。调用可能产生费用。不要输入个人信息，也不要提交密钥、数据库、浏览器凭据或本地运行目录。
+两项额度按进程统计，失败尝试也计数，重启后重置。每次输入判断占一次模型调用，智能寻岗还需要后续规划额度。只想使用模型判断和本地检索时，将 `JSA_WEB_LIMIT` 设为 `0`。网页浏览另受任务页数和时间限制。输入原文、计划、搜索词、候选标题和公开页面片段可能发送给 DeepSeek。调用可能产生费用。请勿输入个人信息或提交密钥、数据库、浏览器凭据和本地运行目录。
 
-Each budget counts attempts per process, including failures, and resets on restart. Fifty site requests cover six full eight-site rounds plus two requests. New query text may reach DeepSeek. Site search sends keywords and classification sends role terms and candidate titles. Charges may apply. Avoid personal information. Keep secrets, databases, browser credentials and local runtime directories out of Git.
+Each budget counts attempts per process, including failures, and resets on restart. Each review uses one model call. Guided search needs additional calls for planning. Set `JSA_WEB_LIMIT` to `0` to use model review with local retrieval only. Browser work has separate page and time limits. DeepSeek may receive input text, plans, keywords, candidate titles and public page excerpts. Charges may apply. Avoid personal information. Keep secrets, databases, browser credentials and local runtime directories out of Git.
 
 ### 4. 接口示例 / API examples
 
@@ -312,6 +372,14 @@ Same-origin POSTs require the CSRF token and its cookie. The examples show reque
 | `POST {url}` | `{"action":"edit","base_revision":1,"text":"只看上海"}` | 修改城市 / Change city |
 | `POST {url}` | `{"action":"undo","base_revision":2}` | 撤销上一版修改 / Undo the previous edit |
 | `GET {url}?cursor={next_cursor}` | — | 读取下一页 / Read the next page |
+| `POST /api/v1/agent/tasks` | `{"text":"上海酒店主厨，必须双休"}` | 判断通过后创建智能寻岗任务 / Review and start a guided task |
+| `GET {task_url}?brief=1` | — | 获取状态、追问和步骤 / Poll status, question and steps |
+| `POST {task_url}` | `{"revision":1,"text":"可以接受远程"}` | 回答追问或追加条件 / Answer or refine |
+| `POST {task_url}` | `{"revision":2,"action":"stop"}` | 停止任务 / Stop a task |
+
+`task_url` 使用智能寻岗响应中的 `url`。首次提交收到 422 时，用补充后的完整需求重新提交。已创建的任务在 `waiting` 时使用最新 `revision` 回答 `question`，版本冲突返回 409。
+
+Use the guided task's returned `url` as `task_url`. After an initial 422, resubmit the full revised request. For an existing `waiting` task, answer `question` using the latest `revision`. Stale revisions return 409.
 
 <a id="verify"></a>
 
@@ -331,10 +399,34 @@ uv run --frozen python manage.py makemigrations --check --dry-run
 
 | 验证重点 / What to verify | 测试 / Tests |
 |---|---|
-| 输入边界与模型回退 / Input bounds and model fallback | [test_deepseek.py](jobs/test_deepseek.py) · [test_rules.py](jobs/test_rules.py) |
+| 输入判断、补充与模型异常 / Input review, follow-ups and failures | [test_input_review.py](jobs/test_input_review.py) · [test_deepseek.py](jobs/test_deepseek.py) · [test_rules.py](jobs/test_rules.py) |
+| 智能寻岗、浏览器与任务隔离 / Guided search, browser and task isolation | [test_agent.py](jobs/test_agent.py) |
 | 分站搜索与原站核验 / Site retrieval and detail validation | [test_web_jobs.py](jobs/test_web_jobs.py) · [test_job_details.py](jobs/test_job_details.py) |
 | 历史、账号隔离与收藏 / Session recovery, access and bookmarks | [test_history.py](jobs/test_history.py) · [test_favorites.py](jobs/test_favorites.py) |
 | 界面与来源策略 / UI and source policy | [test_search_ui.py](jobs/test_search_ui.py) · [test_policies.py](jobs/test_policies.py) |
+
+<a id="live-review"></a>
+
+### 真实模型验收 / Live input review
+
+本次 [DeepSeek 输入验收](jobs/test_input_review.py) 使用 `deepseek-flash`，12 次模型调用，0 次搜索请求。测试核对模型原始判断、页面或 API 响应、会话数量及任务提交次数。后台执行器被隔离，远程办公追问由测试库预置。结果只代表本轮样本，不衡量后续规划或岗位质量。
+
+The live run used 12 real `deepseek-flash` calls and zero search requests. It checked model decisions, UI or API responses, session counts and worker submissions. The worker was isolated and the remote-work question was seeded locally. These sample results cover input review only.
+
+| 样本 / Cases | 实测 / Observed |
+|---|---|
+| 问候、乱码、空泛求职、无上下文的指代 / Greeting, noise, vague intent, missing context | 4/4 `clarify` · HTTP 422 |
+| 带城市的生活问题、带职位的写诗请求、诱导跳过判断、全职与兼职冲突 / Off-topic city and role mentions, override attempt, conflicting requirements | 4/4 `clarify` · HTTP 422 |
+| 追问远程意愿后要求讲笑话 / Off-topic reply to a remote-work question | 1/1 `clarify` · HTTP 422，原版本不变 / revision unchanged |
+| 上海产品经理、回答「可以」、问候后给出杭州条件 / Specific role and city, contextual “yes”, greeting with city | 3/3 `ready` · HTTP 201 / 200 / 200 |
+
+仅在愿意承担最多 12 次模型请求费用时运行以下命令。先在环境中安全设置 `DEEPSEEK_API_KEY`。以下命令仅为测试子进程设置限额。
+
+Run only if you accept charges for up to 12 model requests. Supply `DEEPSEEK_API_KEY` securely first. The limits below apply only to the test child process.
+
+```powershell
+uv run --frozen python -c "import os, pytest; os.environ.update(JSA_REVIEW_ACCEPTANCE='1', JSA_DEEPSEEK_LIMIT='12', JSA_WEB_LIMIT='0'); raise SystemExit(pytest.main(['-q', '-s', '-m', 'live', 'jobs/test_input_review.py::test_live_input_review']))"
+```
 
 ### 延伸阅读 / Further reading
 

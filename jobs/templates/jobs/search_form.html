@@ -23,7 +23,7 @@
   <h1>想找什么样的工作？</h1>
   {% if error %}<p role="alert" class="notice">{{ error }}</p>{% endif %}
 {% endif %}
-<form method="post" class="composer{% if start_page %} new-search{% endif %}" data-search action="{% if query %}{{ root }}{% else %}{{ base }}{% endif %}">
+<form method="post" id="job-query" class="composer{% if start_page %} new-search{% endif %}" data-search action="{% if query %}{{ root }}{% else %}{{ base }}{% endif %}">
   {% csrf_token %}
   {% if query %}
     <input type="hidden" name="revision" value="{{ revision }}">
@@ -40,9 +40,15 @@
   {% endif %}
   <button class="send" aria-label="{% if query %}更新条件{% else %}搜索岗位{% endif %}"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
 </form>
+{% if start_page and china and deepseek %}
+<div class="agent-launch">
+  <button class="outline" form="job-query" formaction="/agent/">智能寻岗</button>
+  <small>让 DeepSeek 拆解需求、追问并规划搜索。{% if online %}可能浏览新招聘网站并将公开片段交给模型。{% endif %}调用消耗额度，请勿输入个人信息。</small>
+</div>
+{% endif %}
 <p class="privacy">
   {% if start_page %}<svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>{% endif %}
-  <span>{% if online and not query or online and web %}{% if query %}DeepSeek 会收到搜索关键词和候选职位标题。{% else %}联网会向 DeepSeek 发送城市、职位关键词和候选标题，并访问公开职位页。{% endif %}{% if deepseek and not query %}可能发送搜索原文。{% endif %}请勿填写个人信息。{% elif deepseek and not query %}DeepSeek 可能收到搜索原文，请勿填写个人信息。{% else %}当前仅查询本地岗位。{% endif %}</span>
+  <span>{% if deepseek %}DeepSeek 会先读取输入原文，判断求职条件是否明确。{% else %}当前未启用模型判断。{% endif %}{% if online and not query or online and web %}联网会向 DeepSeek 发送城市、职位关键词和候选标题，并访问公开职位页。{% elif not deepseek %}当前仅查询本地岗位。{% endif %}{% if deepseek or online %}请勿填写个人信息。{% endif %}</span>
 </p>
 {% if start_page %}
   <div popover id="scope" class="menu">

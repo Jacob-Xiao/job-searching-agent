@@ -52,7 +52,22 @@ def salary_term(text: str) -> dict[str, Any] | None:
     }
 
 
-def understand(raw: str, base: SearchSpec | None = None) -> SearchSpec:
+def without_greeting(raw: str) -> str:
+    raw = re.sub(
+        r"^\s*(?:你好|您好|hello\b|hi\b)[呀啊吗]?[，,。！!？?\s]*",
+        "",
+        raw,
+        flags=re.IGNORECASE,
+    )
+    if not raw.strip():
+        raise Clarify("请补充求职条件，例如你想找的职位或工作城市。")
+    return raw
+
+
+def understand(
+    raw: str, base: SearchSpec | None = None, *, reviewed: bool = False
+) -> SearchSpec:
+    raw = without_greeting(raw)
     text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", raw.strip().casefold())
     if re.search("全职|full[ -]?time", text) and re.search("兼职|part[ -]?time", text):
         raise Clarify("请分开指定全职或兼职。")
@@ -180,6 +195,8 @@ def understand(raw: str, base: SearchSpec | None = None) -> SearchSpec:
                 "工作",
                 "职位",
             ):
+                if not reviewed and not _job_title(phrase):
+                    raise Clarify("请明确希望从事的职位，或使用组合筛选指定职位名。")
                 must["role_any"] = [phrase]
                 break
     req = []
@@ -299,10 +316,11 @@ def understand(raw: str, base: SearchSpec | None = None) -> SearchSpec:
         and not prefer
         and re.fullmatch(r"[\w .+#-]{2,70}", text)
         and not re.search(r"\d+[k万]|必须|不要|最高|工资|排除|薪资|经验|外包", text)
+        and (reviewed or _job_title(text))
     ):
         must["role_any"] = [raw.strip()]
     if not must:
-        raise Clarify("请至少指定一个岗位、地点、技能或其他硬条件。")
+        raise Clarify("请补充岗位、地点或技能等求职条件，也可以使用组合筛选。")
     if prefer or base:
         spec["prefer"] = prefer
     if excluded or base:
@@ -312,3 +330,17 @@ def understand(raw: str, base: SearchSpec | None = None) -> SearchSpec:
     if base and updated == base:
         raise Clarify("没有识别到变化，请单独指定要修改的条件。")
     return updated
+
+
+def _job_title(text: str) -> bool:
+    """Without a model verdict, an arbitrary string is not a job title."""
+    if text.endswith("岗位") and re.search("找|推荐|想要|随便|什么|合适|求职", text):
+        return False
+    return bool(
+        re.search(
+            r"(?:师|员|经理|总监|主管|助理|顾问|医生|护士|前台|司机|主播|会计|"
+            r"设计|开发|工程|测试|文案|编辑|美工|保安|客服|.+岗位|"
+            r"\b(?:engineer|designer|developer|manager|analyst|assistant|qa|hr))$",
+            text,
+        )
+    )

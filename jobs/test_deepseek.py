@@ -11,7 +11,9 @@ QUERY = "想在魔都做数据分析师"
 
 
 def reply(source: str = "魔都", target: str = "上海") -> bytes:
-    content = json.dumps({"aliases": [{"source": source, "target": target}]})
+    content = json.dumps(
+        {"decision": "ready", "aliases": [{"source": source, "target": target}]}
+    )
     choice = {"finish_reason": "stop", "message": {"content": content}}
     return json.dumps({"choices": [choice]}).encode()
 

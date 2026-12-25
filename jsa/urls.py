@@ -6,9 +6,13 @@ from django.urls import path
 from django.views.static import serve
 
 from jobs import favorites, views, workspace
+from jobs.agent.views import endpoint as agent_endpoint
 
 handler404 = views.missing
 urlpatterns = [
+    path("agent/", agent_endpoint),
+    path("api/v1/agent/tasks", agent_endpoint),
+    path("api/v1/agent/tasks/<uuid:handle>", agent_endpoint),
     path(
         "accounts/login/",
         LoginView.as_view(

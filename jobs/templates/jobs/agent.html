@@ -1,0 +1,95 @@
+{% extends "jobs/base.html" %}
+{% block toolbar %}<a class="crumb" href="/">新搜索</a><strong>智能寻岗</strong>{% endblock %}
+{% block content %}
+<section class="library research">
+<div id="progress" role="status" hidden>正在理解你的需求…</div>
+{% if agent_error %}
+  <p role="alert">{{ agent_error }}</p>
+  {% if retry %}
+  <form method="post" class="research-answer" data-search>{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <input name="q" aria-label="调整求职要求" maxlength="500" value="{{ original }}" required autofocus>
+    <button type="submit">重新提交</button>
+  </form>
+  <small>DeepSeek 会先判断求职条件是否明确。请勿输入个人信息。</small>
+  {% endif %}
+  <a class="outline" href="{{ back }}">返回搜索</a>
+{% else %}
+  <div class="tools"><h1>{{ heading }}</h1><strong class="research-state">{{ stage }}</strong></div>
+  {% if reason %}<p role="status">{{ reason }}</p>{% endif %}
+  {% if status == "running" %}
+    <form method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ revision }}">
+      <button name="action" value="stop">停止任务</button><a href="{{ root }}">刷新进度</a>
+    </form>
+  {% else %}
+    {% if question %}<article><h3>请补充一项信息</h3><p>{{ question }}</p></article>{% endif %}
+    {% if active and can_reply %}
+    <form method="post" class="research-answer" data-search>{% csrf_token %}
+      <input type="hidden" name="revision" value="{{ revision }}">
+      <input name="q" aria-label="补充要求" placeholder="补充要求或回答问题…" maxlength="500" required>
+      <button type="submit">继续寻岗</button>
+    </form>
+    <small>保留已确认条件。若要替换条件，请新建搜索。补充内容将交给 DeepSeek，请勿输入个人信息。</small>
+    {% else %}<p>本轮对话或模型额度已用完。<a href="/">返回普通搜索</a></p>{% endif %}
+  {% endif %}
+  {% if plan %}
+  <article>
+    <h3>你的要求</h3>
+    {% if plan.profile %}<p>职业背景 · {{ plan.profile|join:"、" }}</p>{% endif %}
+    {% if conditions %}<p>可筛选 · {{ conditions|join:"、" }}</p>{% endif %}
+    {% for r in plan.requirements %}<div>
+      <b>{% if r.priority == "required" %}必须{% elif r.priority == "exclude" %}排除{% else %}偏好{% endif %}</b>
+      {{ r.text }} {% if r.check != "structured" %}<small>待核实</small>{% endif %}
+    </div>{% endfor %}
+    {% if plan.research %}<p>调查事项 · {{ plan.research|join:"、" }}</p>{% endif %}
+    {% if plan.questions %}<p>待确认 · {{ plan.questions|join:"、" }}</p>{% endif %}
+  </article>
+  {% endif %}
+  <h2>调查进度</h2>
+  <ol id="agent-steps" aria-live="polite">{% for step in steps %}<li>{{ step.summary }}</li>{% empty %}<li>正在准备搜索条件…</li>{% endfor %}</ol>
+  {% if status == "running" %}
+  <script>
+    (() => {
+      const steps = document.getElementById('agent-steps');
+      async function poll() {
+        try {
+          const response = await fetch('{{ url|escapejs }}?brief=1');
+          if (!response.ok) return;
+          const data = await response.json();
+          if (data.status !== 'running') return location.reload();
+          if (data.steps.length) steps.replaceChildren(...data.steps.map(s => {
+            const li = document.createElement('li');
+            li.textContent = s.summary;
+            return li;
+          }));
+        } catch {}
+        setTimeout(poll, 1800);
+      }
+      setTimeout(poll, 1200);
+    })();
+  </script>
+  {% endif %}
+  {% if current %}
+    <h2>本地岗位</h2>
+    <p>当前结构化条件匹配 {{ current.matches }} 个，待确认 {{ current.uncertain }} 个。额外要求仍须核实。</p>
+    {% for job in jobs %}<article><a href="{{ root }}{{ job.id }}/"><b>{{ job.title }}</b> · {{ job.company }} ↗</a>
+      <div><small>{{ job.score }} 分 {% if job.reasons %} · 待确认 {{ job.reasons|join:"、" }}{% endif %}</small></div></article>{% endfor %}
+  {% endif %}
+  {% if stats.web %}
+    <h2>分站搜索</h2>
+    <p>共 {{ stats.web.shown }} 个线索，{{ stats.web.title_verified }} 个核验了标题及适用城市。薪资和在招状态请到原站确认。</p>
+    {% for job in web.items %}<p><a href="{{ job.url }}" target="_blank" rel="noopener noreferrer">{{ job.title }} ↗</a> · {{ job.source }} {{ job.location }}</p>{% endfor %}
+  {% endif %}
+  {% if evidence %}
+    <h2>原站公开片段</h2><small>仅供核对，不代表已满足全部条件。</small>
+    {% for item in evidence %}<article>{% if item.source_id in stats.picks %}<small>优先查看 · </small>{% endif %}<a href="{{ item.source__url }}" target="_blank" rel="noopener noreferrer"><b>{{ item.title }} ↗</b></a>
+      <p>{{ item.excerpts|join:" · " }}</p><small>{{ item.checked|date:"Y-m-d H:i" }}</small></article>{% endfor %}
+  {% endif %}
+  {% if sources %}
+    <details><summary>候选链接 · {{ sources|length }}</summary>
+    {% for link in sources %}<p><a target="_blank" rel="noopener noreferrer" href="{{ link.url }}">{{ link.title }} ↗</a> · {% if link.visited %}浏览过{% else %}未核验{% endif %}</p>{% endfor %}
+    </details>
+  {% endif %}
+{% endif %}
+</section>
+{% endblock %}

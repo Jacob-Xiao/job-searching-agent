@@ -5,6 +5,7 @@ import json
 import os
 import re
 from collections import Counter
+from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor, wait
 from dataclasses import dataclass
 from datetime import date, timedelta
@@ -145,13 +146,24 @@ def _candidate(
     )
 
 
-def _parallel_sites(
-    sites: list[str], terms: str, today: date, roles: list[str], stats: dict[str, Any]
-) -> list[Candidate]:
+def reserve(sites: list[str]) -> list[str]:
     global _used
     with _lock:
         selected = sites[: max(0, limit() - _used)]
         _used += len(selected)
+        return selected
+
+
+def discover(query: str) -> list[Any]:
+    if not enabled() or private_text(query) or not reserve(["discovery"]):
+        raise ValueError("discovery unavailable")
+    return _request(query)
+
+
+def _parallel_sites(
+    sites: list[str], terms: str, today: date, roles: list[str], stats: dict[str, Any]
+) -> list[Candidate]:
+    selected = reserve(sites)
     pending = {
         host: _SEARCH.submit(
             _request, f"{terms} 招聘 site:{host} after:{today - WINDOW}"
@@ -246,11 +258,23 @@ def _collect(
     cities: list[str],
     stats: dict[str, Any],
     result: dict[str, Any],
+    active: Callable[[], bool] | None = None,
 ) -> None:
     # Each request has its own timeout. Never cancel candidates still in the queue.
-    tasks = [(c, _CHECK.submit(verify, c.link)) for c in candidates]
+    tasks = (
+        [(c, _CHECK.submit(verify, c.link)) for c in candidates] if not active else []
+    )
+    # Agent tasks may be stopped. Submit at most one small wave ahead.
+    if active:
+        for wave in batched(candidates, 8):
+            if not active():
+                break
+            tasks.extend((c, _CHECK.submit(verify, c.link)) for c in wave)
+            wait([future for _, future in tasks[-len(wave) :]])
     ready = []
     for batch in batched(tasks, 48):
+        if active and not active():
+            break
         ids = classify(words, [c.role[:80] for c, _ in batch])
         if ids is not None:
             result["semantic"] = True
@@ -289,7 +313,9 @@ def _collect(
             stat["verified"] += int(item["verified"])
 
 
-def search(spec: SearchSpec) -> dict[str, Any]:
+def search(
+    spec: SearchSpec, *, active: Callable[[], bool] | None = None
+) -> dict[str, Any]:
     result: dict[str, Any] = {
         "status": "disabled",
         "items": [],
@@ -325,7 +351,7 @@ def search(spec: SearchSpec) -> dict[str, Any]:
     terms = " ".join(cities + words)
     candidates = _parallel_sites(sites, terms, today, roles, stats)
     if candidates:
-        _collect(candidates, words, cities, stats, result)
+        _collect(candidates, words, cities, stats, result, active)
     for stat in stats.values():
         stat["reasons"] = dict(stat["reasons"])
     result["platforms"] = list(stats.values())

@@ -2,7 +2,8 @@
 
 from typing import Any
 
-from .contracts import Must, SearchSpec
+from . import deepseek
+from .contracts import Input, Must, SearchSpec
 from .natural import understand
 
 
@@ -16,6 +17,9 @@ def edit(spec: SearchSpec | None, data: dict[str, Any]) -> SearchSpec | None:
             "action",
         }:
             raise ValueError
+        if deepseek.limit() > 0:
+            text = Input(text=text).text or ""
+            text = deepseek.review(text, context={"edit": bool(spec)}, aliases=True)
         return understand(text, spec)
     body: dict[str, Any] = (
         spec.model_dump(exclude_defaults=True) if spec else {"must": {}}

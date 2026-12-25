@@ -245,14 +245,17 @@ class Input(Strict):
         return self
 
 
-def parse(data: object) -> SearchSpec:
+def parse(data: object, *, interactive: bool = False) -> SearchSpec:
     value = Input.model_validate(data)
     if value.spec:
         return value.spec
-    from .deepseek import normalize
+    from . import deepseek
     from .natural import understand
 
-    return understand(normalize(value.text or ""))
+    text = value.text or ""
+    if interactive and deepseek.limit() > 0:
+        return understand(deepseek.review(text, aliases=True), reviewed=True)
+    return understand(deepseek.normalize(text))
 
 
 def public_spec(spec: SearchSpec) -> dict[str, object]:

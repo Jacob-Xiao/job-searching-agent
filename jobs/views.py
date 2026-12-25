@@ -21,7 +21,7 @@ from .deepseek import enabled as deepseek_enabled
 from .deepseek import private_text
 from .mainland import DOMESTIC, EMPLOYERS, PUBLIC
 from .matching import evaluate
-from .models import Marker, SavedSearch
+from .models import AgentTask, Marker, SavedSearch
 from .natural import Clarify
 from .partners import PARTNERS
 from .retention import record
@@ -55,7 +55,11 @@ def read_input(request: HttpRequest) -> tuple[str, SearchSpec, bool]:
     if scope not in ("live", "china", DEFAULT_SCOPE):
         raise ValueError
     text = data.get("text")
-    return scope, parse(data), isinstance(text, str) and not private_text(text)
+    return (
+        scope,
+        parse(data, interactive=True),
+        isinstance(text, str) and not private_text(text),
+    )
 
 
 def invalid(exc: Exception) -> JsonResponse:
@@ -174,9 +178,22 @@ def entry(request: HttpRequest, handle: uuid.UUID, job_id: uuid.UUID) -> HttpRes
     )
 
 
+def _form_context(request: HttpRequest, scope: str) -> dict[str, Any]:
+    return {
+        "cities": CITIES,
+        "skills": SKILLS,
+        "base": {"china": "/china/", "live": "/live/"}.get(scope, "/"),
+        "form_values": request.POST if request.POST.get("mode") == "form" else {},
+        "live": scope in ("china", "live"),
+        "china": scope == "china",
+        "deepseek": deepseek_enabled(),
+        "online": scope == "china" and web_enabled(),
+    }
+
+
 def form_spec(request: HttpRequest) -> SearchSpec:
     if request.POST.get("mode") != "form":
-        return parse({"text": request.POST.get("q", "")})
+        return parse({"text": request.POST.get("q", "")}, interactive=True)
     must: dict[str, Any] = {}
     title = request.POST.get("role", "").strip()
     location = request.POST.get("city", "")
@@ -253,6 +270,9 @@ def home(
     handle: uuid.UUID | None = None,
     job_id: uuid.UUID | None = None,
 ) -> HttpResponse:
+    if handle and not job_id and AgentTask.objects.filter(pk=handle).exists():
+        from .agent.views import endpoint
+        return endpoint(request, handle)
     spec: SearchSpec | None
     error = ""
     preview = None
@@ -266,7 +286,13 @@ def home(
                 spec = form_spec(request)
             except ValueError as exc:
                 error = str(exc) if isinstance(exc, Clarify) else ERROR
-                status = 422
+                return render(
+                    request,
+                    "jobs/home.html",
+                    _form_context(request, scope)
+                    | {"start_page": True, "error": error, "original": original},
+                    status=422,
+                )
             else:
                 online = request.POST.get("mode") != "form" and not private_text(
                     original
@@ -349,23 +375,17 @@ def home(
             for x in spec.exclude
         ]
     data.update(
-        deepseek=deepseek_enabled(),
-        online=scope == "china" and web_enabled(),
+        **_form_context(request, scope),
         selected=selected,
         labels=list(fields.values()),
         fields=fields,
         preview=preview,
         root=root,
-        cities=CITIES,
-        skills=SKILLS,
         error=error,
         original=original,
         preferences=preferences,
         exclusions=exclusions,
         query=spec,
-        live=scope in ("china", "live"),
-        china=scope == "china",
-        base={"china": "/china/", "live": "/live/"}.get(scope, "/"),
         previous=root + "?cursor=" + data["previous_cursor"]
         if data["previous_cursor"]
         else "",
@@ -382,7 +402,6 @@ def home(
             or (request.path == "/live/" and request.GET.get("new") == "1")
             or bool(error)
         ),
-        form_values=request.POST if request.POST.get("mode") == "form" else {},
         follow_text=request.POST.get("text", "") if error else "",
     )
     data.update(page_context(data, spec))
