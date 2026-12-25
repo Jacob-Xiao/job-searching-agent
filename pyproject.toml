@@ -1,0 +1,38 @@
+[project]
+name = "job-searching-agent"
+version = "0.1.0"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "django>=5.2,<5.3",
+    "psycopg[binary]>=3.2,<4",
+    "pydantic>=2.11,<3",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=5.2,<7",
+    "mypy>=1.15",
+    "pytest>=8.3",
+    "pytest-django>=4.10",
+    "ruff>=0.11",
+]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not live'"
+DJANGO_SETTINGS_MODULE = "jsa.settings"
+testpaths = ["jobs", "m0"]
+markers = ["live: explicit opt-in external checks"]
+
+[tool.mypy]
+plugins = ["mypy_django_plugin.main", "pydantic.mypy"]
+exclude = ['^\.local/', '^\.venv/', '^m0/(test_)?probe\.py$', '/migrations/']
+check_untyped_defs = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+
+[tool.django-stubs]
+django_settings_module = "jsa.settings"
+
+[tool.ruff]
+extend-exclude = [".local", "migrations"]
+line-length = 88

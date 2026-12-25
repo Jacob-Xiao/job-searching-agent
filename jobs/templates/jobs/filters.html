@@ -1,0 +1,49 @@
+<section popover id="advanced" class="panel" {% if form_values and error and start_page %}data-reopen{% endif %}>
+  <div class="panel-title"><h2>组合筛选</h2><button class="icon-only" popovertarget="advanced" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p>至少填写一项。新搜索仅查询本地岗位。</p>
+  {% if form_values and error %}<p role="alert" class="notice">{{ error }}</p>{% endif %}
+  <form action="{{ base }}" method="post" class="form-grid" data-search>{% csrf_token %}
+    <input type="hidden" name="mode" value="form">
+    <label>职位关键词<input maxlength="70" name="role" value="{{ form_values.role }}" placeholder="如 Sales"></label>
+    <label>工作地点<select name="city"><option value="">不限</option>
+      {% if not live or china %}{% for name,code in cities.items %}<option value="{{ code }}" {% if form_values.city == code %}selected{% endif %}>{{ name }}</option>{% endfor %}{% endif %}
+      {% if not china %}<option value="remote" {% if form_values.city == "remote" %}selected{% endif %}>全远程</option>{% endif %}
+    </select></label>
+    <label>技能<select name="skill"><option value="">不限</option>{% for skill in skills %}<option value="{{ skill }}" {% if form_values.skill == skill %}selected{% endif %}>{{ skill }}</option>{% endfor %}</select></label>
+    <label>月基本工资下限（元）<input name="pay" type="number" min="1" max="1000000000" value="{{ form_values.pay }}" placeholder="如 25000"></label>
+    <label>公司人数下限<input name="employees" type="number" min="1" max="1000000000" value="{{ form_values.employees }}" placeholder="如 500"></label>
+    <label>岗位通用经验<select name="years"><option value="">不限</option><option value="3" {% if form_values.years == "3" %}selected{% endif %}>3–5 年</option></select></label>
+    <button class="primary">应用筛选</button>
+  </form>
+  {% if china %}
+  <form class="quick" method="post" action="{{ base }}" data-search>{% csrf_token %}
+    <span>快速搜索</span>{% for name in cities %}<button name="q" value="{{ name }}">{{ name }}</button>{% endfor %}
+    {% if online or deepseek %}<small>快捷搜索可能发送城市关键词至 DeepSeek。</small>{% endif %}
+  </form>
+  {% endif %}
+</section>
+{% if query %}
+<section popover id="conditions" class="panel">
+  <div class="panel-title"><h2>当前条件 · 第 {{ revision }} 版</h2><button class="icon-only" popovertarget="conditions" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <p>点击条件可试算放宽效果，确认后才会移除。</p>
+  <div class="chips">
+    {% for field,label in fields.items %}
+    <form method="post" action="{{ root }}">{% csrf_token %}
+      <input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="field" value="{{ field }}">
+      <button name="action" value="preview">{{ label }} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      {% if field == "employee_min" %}<button name="action" value="prefer">改为偏好</button>{% endif %}
+    </form>
+    {% endfor %}
+  </div>
+  {% if preferences %}<p>优先考虑　{{ preferences|join:"、" }}</p>{% endif %}
+  {% if exclusions %}<p>排除　{{ exclusions|join:"、" }}</p>{% endif %}
+  {% if query.candidate.experience %}
+  <form class="experience" method="post" action="{{ root }}">{% csrf_token %}
+    我的经历　{% for x in query.candidate.experience %}{{ x.scope }} {{ x.months }} 个月 {% endfor %}
+    <input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="action" value="edit"><input type="hidden" name="field" value="check_declared_experience">
+    {% if query.candidate.check_declared_experience %}<button name="value" value="false">关闭年限核对</button>{% else %}<button name="value" value="true">启用年限核对</button>{% endif %}
+  </form>
+  {% endif %}
+  <div class="actions"><a class="outline" href="{{ base }}">清空条件</a><button class="primary" popovertarget="advanced">重新组合筛选</button></div>
+</section>
+{% endif %}

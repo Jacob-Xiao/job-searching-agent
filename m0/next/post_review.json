@@ -1,0 +1,192 @@
+{
+  "at": "2026-12-24 18:49:42.951008+00:00",
+  "scope": "active-v2:CN-five:smart-ashby-greenhouse:v1",
+  "runs": [
+    {
+      "pk": 50,
+      "generation": 1,
+      "state": "ok",
+      "started": "2026-12-24 18:39:24.731503+00:00",
+      "finished": "2026-12-24 18:39:25.922827+00:00",
+      "count": 344,
+      "pages": 1,
+      "quality": {
+        "missing": {
+          "mode": 93.023,
+          "salary": 99.709,
+          "profile": 100.0,
+          "experience": 99.709
+        },
+        "received": 344,
+        "quarantined": 298
+      },
+      "authoritative": true,
+      "complete": true,
+      "snapshot": "a41e64cc21721c31e07eca0f99ec29159d3f4238"
+    },
+    {
+      "pk": 51,
+      "generation": 2,
+      "state": "ok",
+      "started": "2026-12-24 18:39:25.944169+00:00",
+      "finished": "2026-12-24 18:39:27.018184+00:00",
+      "count": 345,
+      "pages": 1,
+      "quality": {
+        "missing": {
+          "mode": 93.623,
+          "salary": 99.71,
+          "profile": 100.0,
+          "experience": 99.71
+        },
+        "received": 345,
+        "quarantined": 298
+      },
+      "authoritative": true,
+      "complete": true,
+      "snapshot": "0243ec7ce98b067a149ae9270e5bc74768803e5a"
+    }
+  ],
+  "checkpoint": 51,
+  "changes": {
+    "retained": 332,
+    "new": 13,
+    "absent": 12,
+    "changed_business_fields": 0
+  },
+  "status": {
+    "open": 47,
+    "quarantine": 310
+  },
+  "by_host": {
+    "jobs.ashbyhq.com": 10,
+    "jobs.smartrecruiters.com": 8,
+    "job-boards.greenhouse.io": 29
+  },
+  "exclusive_links": 29,
+  "exclusive_opportunities": 30,
+  "exclusive_names": 16,
+  "by_source": {
+    "cleanfeeds-cn": 9,
+    "jobsweep-cn": 16,
+    "openjobdata-cn": 47,
+    "stapply-apple": 257,
+    "stapply-ashby": 34,
+    "stapply-beisen": 20,
+    "stapply-bytedance": 1,
+    "stapply-eightfold": 492,
+    "stapply-feishu-hire": 1334,
+    "stapply-google": 33,
+    "stapply-lever": 19,
+    "stapply-pingan": 821,
+    "stapply-smartrecruiters": 10,
+    "storesignal-cn": 7,
+    "yubhub-beijing": 94,
+    "yubhub-guangzhou": 100,
+    "yubhub-hangzhou": 17,
+    "yubhub-shanghai": 92,
+    "yubhub-shenzhen": 93
+  },
+  "visible": {
+    "rows": 3496,
+    "links": 3353,
+    "opportunities": 3355,
+    "multiple": 3,
+    "employers": 273,
+    "fields_by_link": {
+      "salary": 27,
+      "experience": 7,
+      "size": 43,
+      "mode": 216,
+      "all_four": 0,
+      "general": 1,
+      "base_cny_month": 0,
+      "hybrid": 134
+    },
+    "fields_by_row": {
+      "salary": 27,
+      "experience": 7,
+      "size": 43,
+      "mode": 217,
+      "all_four": 0,
+      "general": 1,
+      "base_cny_month": 0,
+      "hybrid": 134
+    },
+    "cities_by_link": {
+      "CN-Beijing": 606,
+      "CN-Guangzhou": 541,
+      "CN-Hangzhou": 199,
+      "CN-Shanghai": 1205,
+      "CN-Shenzhen": 803
+    }
+  },
+  "without_new_source": {
+    "rows": 3449,
+    "links": 3324,
+    "opportunities": 3325,
+    "multiple": 2,
+    "employers": 257,
+    "fields_by_link": {
+      "salary": 26,
+      "experience": 6,
+      "size": 43,
+      "mode": 215,
+      "all_four": 0,
+      "general": 1,
+      "base_cny_month": 0,
+      "hybrid": 133
+    },
+    "fields_by_row": {
+      "salary": 26,
+      "experience": 6,
+      "size": 43,
+      "mode": 216,
+      "all_four": 0,
+      "general": 1,
+      "base_cny_month": 0,
+      "hybrid": 133
+    },
+    "cities_by_link": {
+      "CN-Beijing": 600,
+      "CN-Guangzhou": 540,
+      "CN-Hangzhou": 198,
+      "CN-Shanghai": 1191,
+      "CN-Shenzhen": 795
+    }
+  },
+  "new_source": {
+    "rows": 47,
+    "links": 47,
+    "opportunities": 47,
+    "multiple": 0,
+    "employers": 25,
+    "fields_by_link": {
+      "salary": 1,
+      "experience": 1,
+      "size": 0,
+      "mode": 1,
+      "all_four": 0,
+      "general": 0,
+      "base_cny_month": 0,
+      "hybrid": 1
+    },
+    "fields_by_row": {
+      "salary": 1,
+      "experience": 1,
+      "size": 0,
+      "mode": 1,
+      "all_four": 0,
+      "general": 0,
+      "base_cny_month": 0,
+      "hybrid": 1
+    },
+    "cities_by_link": {
+      "CN-Beijing": 7,
+      "CN-Guangzhou": 1,
+      "CN-Hangzhou": 1,
+      "CN-Shanghai": 20,
+      "CN-Shenzhen": 18
+    }
+  }
+}

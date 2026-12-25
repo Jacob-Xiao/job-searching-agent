@@ -1,0 +1,54 @@
+{% extends "jobs/base.html" %}
+{% block toolbar %}
+<a class="crumb" href="/library/">我的求职 <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+<h1 class="bar-title">收藏的岗位</h1>
+<a href="{{ back }}" class="stars-back">返回搜索</a>
+{% endblock %}
+{% block content %}
+<section id="stars" class="favorites">
+  <h2>收藏的岗位</h2>
+  {% if user.is_authenticated %}
+  {% if merge %}
+  <div class="bookmark-banner merged" role="status">
+    <svg class="ic" aria-hidden="true"><use href="#i-checked"/></svg>
+    <div><strong>已合并到{{ user.username }}的账号</strong><span>新增 {{ merge.0 }} 个岗位，跳过 {{ merge.1 }} 个重复岗位。</span></div>
+  </div>
+  {% endif %}
+  <div class="favorite-tabs" role="group" aria-label="收藏来源">
+    <button data-filter="all" aria-pressed="true">全部 <span>{{ cards|length }}</span></button>
+    <button data-filter="web" aria-pressed="false">联网 <span></span></button>
+    <button data-filter="local" aria-pressed="false">本地 <span></span></button>
+  </div>
+  <p class="hint">按收藏时间排序 · 联网岗位的在招状态请到原站确认。</p>
+  {% else %}
+  <div class="bookmark-banner guest">
+    <svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>
+    <strong>此浏览器的访客收藏</strong>
+    <span>下次打开仍可查看。登录后自动合并到账号，重复岗位只保留一份。</span>
+    <a href="/accounts/login/?next=/library/favorites/" class="primary">登录</a>
+  </div>
+  <div class="guest-count"><strong>联网收藏 <span>{{ cards|length }}</span></strong><small>最近收藏优先</small></div>
+  {% endif %}
+  {% for card in cards %}
+  <article data-kind="{{ card.kind }}">
+    <div class="favorite-description">
+      <h3><small>{% if card.kind == "web" %}联网{% else %}本地{% endif %}</small>{{ card.title }}</h3>
+      {% if card.company %}<p>{{ card.company }}</p>{% endif %}
+      <small>{% if card.location %}{{ card.location }} · {% endif %}{{ card.source }} · {% if card.checked %}核验于 {{ card.checked|date:"m-d H:i" }} · {% if card.available %}在招{% else %}暂不可用{% endif %} · {% endif %}{{ card.created|date:"Y-m-d H:i" }} 收藏</small>
+    </div>
+    <div class="favorite-actions">
+      {% if card.url %}<a href="{{ card.url }}" target="_blank" rel="noopener noreferrer">查看原站 <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg></a>
+      {% elif card.available %}<form method="post" action="/api/v1/favorites/{{ card.id }}" data-open-local>{% csrf_token %}<button name="action" value="open">查看岗位 <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></form>{% endif %}
+      <form data-bookmark method="post" action="/library/favorites/">{% csrf_token %}
+        <input type="hidden" name="kind" value="{{ card.kind }}">
+        <input type="hidden" name="id" value="{{ card.id }}">
+        <input type="hidden" name="action" value="remove">
+        <button><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>取消收藏</button>
+      </form>
+    </div>
+  </article>
+  {% endfor %}
+  <div class="empty" {% if cards %}hidden{% endif %}><h3>暂无收藏</h3><p>在搜索结果中点「收藏」，就能在这里找到岗位。</p></div>
+  {% if not user.is_authenticated %}<p class="guest-help"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>清除浏览器 Cookie 后，将无法找回未合并的访客收藏。</p>{% endif %}
+</section>
+{% endblock %}

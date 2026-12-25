@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-24T15:46:06.851264+00:00",
+  "synthetic": true,
+  "dump_bytes": 69734,
+  "restored_before_replay": {
+    "saved": 1,
+    "feedback": 1,
+    "independent_favorite": 1,
+    "revoked_source_rows": 2
+  },
+  "after_replay_twice": {
+    "saved": 0,
+    "feedback": 0,
+    "independent_favorite": 1,
+    "revoked_source_rows": 0,
+    "sessions": 0
+  }
+}

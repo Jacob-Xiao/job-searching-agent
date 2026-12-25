@@ -1,0 +1,65 @@
+{% if start_page %}
+<section class="welcome">
+  <svg class="map" viewBox="0 0 152 102" aria-hidden="true">
+    <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="m30 44 36-13 29 11 32-9 9 49-35 12-39-11-42 12Z" fill="#E3EAE6"/>
+    <path d="m29 39 35-12 32 11 30-10 10 50-35 12-40-12-42 12Z" fill="#FFFDF7" stroke="#273B35" stroke-width="2.2"/>
+    <path d="m64 28 32 10 5 51-40-11Z" fill="#E9F4EA"/>
+    <path d="m25 66 14-4 4-7 12 2-1 9-8 4-4 8-20 6Z" fill="#AEDDC7"/>
+    <path d="M64 46c8 3 13 10 14 19s10 13 22 12l1 12-13-4c-11-4-17-11-17-19s-3-11-8-13Z" fill="#B6E1EC"/>
+    <path d="M63 57c-6-3-12-6-18-6l-18 5 1.8-8c13-4 21-7 35 1Z" fill="#CDEAF0"/>
+    <path d="M99 69c7-3 10-10 16-10l15 1 3 13-19 8-14-2Z" fill="#BADFCA"/>
+    <path d="m64 28-3 50m35-40 5 51" fill="none" stroke="#354D45" stroke-width="1.6"/>
+    <path d="m29 39 35-12 32 11 30-10 10 50-35 12-40-12-42 12Z" fill="none" stroke="#273B35" stroke-width="2.2"/>
+    <path d="M39 71c18 2 29-2 38-12 5-6 9-9 16-8" fill="none" stroke="#24443B" stroke-width="2" stroke-dasharray="3 5"/>
+    <circle cx="39" cy="71" r="4" fill="#F1BC68"/>
+    <path d="M43 71a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#24443B" stroke-width="1.7"/>
+    <ellipse cx="99" cy="54" rx="8" ry="2.5" fill="#254939" opacity=".17"/>
+    <path d="M99 53C96 48 82 34 82 23A16.5 16.5 0 1 1 115 23C115 34 104 46 99 53Z" fill="#2B997A" stroke="#183D34" stroke-width="2.3"/>
+    <circle cx="98.5" cy="22.5" r="6" fill="#FAFFFB"/>
+    <path d="M104.5 22.5a6 6 0 1 1-12 0 6 6 0 1 1 12 0" fill="none" stroke="#184638" stroke-width="1.8"/>
+    <path d="m25 27-8-4m15-5-2-9m103 6 4-7m2 16 8-2" fill="none" stroke="#47645B" stroke-width="2"/>
+    </g></svg>
+  <h1>想找什么样的工作？</h1>
+  {% if error %}<p role="alert" class="notice">{{ error }}</p>{% endif %}
+{% endif %}
+<form method="post" class="composer{% if start_page %} new-search{% endif %}" data-search action="{% if query %}{{ root }}{% else %}{{ base }}{% endif %}">
+  {% csrf_token %}
+  {% if query %}
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <input type="hidden" name="action" value="edit">
+    <button type="button" class="icon-only" popovertarget="conditions" aria-label="调整筛选条件"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></button>
+    <input name="text" aria-label="修改当前条件" maxlength="500" value="{{ follow_text }}" placeholder="追加条件，例如“只看上海”" autocomplete="off" required>
+  {% else %}
+    {% if not start_page %}<button type="button" class="icon-only" popovertarget="advanced" aria-label="组合筛选"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg></button>{% endif %}
+    <input name="q" aria-label="搜索条件" maxlength="500" value="{{ original }}" placeholder="{% if not china and live %}输入远程职位，例如 Sales{% else %}说说你想找的职位、城市和薪资要求…{% endif %}" required autocomplete="off">
+    {% if start_page %}
+      <button type="button" class="scope" popovertarget="scope">{% if live and not china %}<svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>远程预览{% else %}<svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>大陆岗位{% endif %} <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+      <button type="button" popovertarget="advanced"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg>组合筛选 <small>仅查本地</small></button>
+    {% endif %}
+  {% endif %}
+  <button class="send" aria-label="{% if query %}更新条件{% else %}搜索岗位{% endif %}"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg></button>
+</form>
+<p class="privacy">
+  {% if start_page %}<svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>{% endif %}
+  <span>{% if online and not query or online and web %}{% if query %}DeepSeek 会收到搜索关键词和候选职位标题。{% else %}联网会向 DeepSeek 发送城市、职位关键词和候选标题，并访问公开职位页。{% endif %}{% if deepseek and not query %}可能发送搜索原文。{% endif %}请勿填写个人信息。{% elif deepseek and not query %}DeepSeek 可能收到搜索原文，请勿填写个人信息。{% else %}当前仅查询本地岗位。{% endif %}</span>
+</p>
+{% if start_page %}
+  <div popover id="scope" class="menu">
+    <a href="/"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>大陆岗位</a>
+    <a href="/live/?new=1"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>远程预览</a>
+  </div>
+  <form class="examples" method="post" action="{{ base }}" data-search>{% csrf_token %}
+    {% if live and not china %}
+    <p>中国大陆 · UTC+8，仅预览 Himalayas 缓存。请向雇主核实聘用资格。</p>
+    <button name="q" value="销售"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>销售 <svg class="ic" aria-hidden="true"><use href="#i-enter"/></svg></button>
+    <button name="q" value="远程"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>远程 <svg class="ic" aria-hidden="true"><use href="#i-enter"/></svg></button>
+    {% else %}
+    <p>试试这样搜</p>
+    <button name="q" value="上海或杭州的 Python 后端，月基本工资至少 25000 元"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>上海或杭州的 Python 后端，月基本工资至少 25000 元 <svg class="ic" aria-hidden="true"><use href="#i-enter"/></svg></button>
+    <button name="q" value="北京的数据分析师，要求会 SQL 和 Excel"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>北京的数据分析师，要求会 SQL 和 Excel <svg class="ic" aria-hidden="true"><use href="#i-enter"/></svg></button>
+    <button name="q" value="深圳的产品经理，500 人以上优先"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>深圳的产品经理，500 人以上优先 <svg class="ic" aria-hidden="true"><use href="#i-enter"/></svg></button>
+    {% endif %}
+  </form>
+</section>
+{% endif %}

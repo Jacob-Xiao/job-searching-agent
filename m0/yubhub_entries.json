@@ -1,0 +1,116 @@
+{
+  "attribution": "Data by YubHub (https://yubhub.co)",
+  "terms": "https://yubhub.co/api/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "aggregates and sample digests, filtered for CN city and link",
+  "date": "2026-12-24",
+  "timezone": "Asia/Shanghai",
+  "snapshot": "yubhub.json",
+  "selection": "first 2 per city ordered by SHA256(UTF-8 external_id), display first 12 hex digits",
+  "rows": [
+    {
+      "city": "CN-Beijing",
+      "sample_hash": "03c34d055489",
+      "initial_http": 429,
+      "title_in_rendered_text": null,
+      "city_in_rendered_text": null,
+      "apply_visible": null,
+      "verdict": "rate_limited"
+    },
+    {
+      "city": "CN-Beijing",
+      "sample_hash": "0aabc0696114",
+      "initial_http": 200,
+      "title_in_rendered_text": true,
+      "city_in_rendered_text": true,
+      "apply_visible": true,
+      "verdict": "matched"
+    },
+    {
+      "city": "CN-Shanghai",
+      "sample_hash": "0180664494dd",
+      "initial_http": 429,
+      "title_in_rendered_text": null,
+      "city_in_rendered_text": null,
+      "apply_visible": null,
+      "verdict": "rate_limited"
+    },
+    {
+      "city": "CN-Shanghai",
+      "sample_hash": "03900343d715",
+      "initial_http": 200,
+      "title_in_rendered_text": true,
+      "city_in_rendered_text": true,
+      "apply_visible": true,
+      "verdict": "matched"
+    },
+    {
+      "city": "CN-Hangzhou",
+      "sample_hash": "01f5f24598ce",
+      "initial_http": 200,
+      "title_in_rendered_text": true,
+      "city_in_rendered_text": true,
+      "apply_visible": true,
+      "verdict": "matched"
+    },
+    {
+      "city": "CN-Hangzhou",
+      "sample_hash": "3576bcc21d34",
+      "initial_http": 429,
+      "title_in_rendered_text": null,
+      "city_in_rendered_text": null,
+      "apply_visible": null,
+      "verdict": "rate_limited"
+    },
+    {
+      "city": "CN-Shenzhen",
+      "sample_hash": "00598eca657d",
+      "initial_http": 429,
+      "title_in_rendered_text": null,
+      "city_in_rendered_text": null,
+      "apply_visible": null,
+      "verdict": "rate_limited"
+    },
+    {
+      "city": "CN-Shenzhen",
+      "sample_hash": "04a809958901",
+      "initial_http": 200,
+      "title_in_rendered_text": true,
+      "city_in_rendered_text": true,
+      "apply_visible": true,
+      "verdict": "title_conflict",
+      "second_http": 429,
+      "note": "Browser tab and listing title differ. Review incomplete."
+    },
+    {
+      "city": "CN-Guangzhou",
+      "sample_hash": "05024c9954cb",
+      "initial_http": 200,
+      "title_in_rendered_text": true,
+      "city_in_rendered_text": true,
+      "apply_visible": true,
+      "verdict": "matched"
+    },
+    {
+      "city": "CN-Guangzhou",
+      "sample_hash": "06307a8518b1",
+      "initial_http": 200,
+      "title_in_rendered_text": false,
+      "city_in_rendered_text": false,
+      "apply_visible": true,
+      "verdict": "matched_after_render",
+      "second_http": 200,
+      "note": "Matching heading and job body after rendering. Location confirmed in browser tab title."
+    }
+  ],
+  "unique": {
+    "application_urls": 370,
+    "opportunities": 370,
+    "company_labels": 55,
+    "with_required_skill_labels": 368,
+    "onsite_or_hybrid": 67,
+    "duplicate_urls_with_different_cities": 0,
+    "duplicate_urls_with_different_titles": 0
+  },
+  "submissions": 0
+}

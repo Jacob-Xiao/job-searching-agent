@@ -1,0 +1,32 @@
+{
+  "at": "2026-12-24T16:49:01.699560+00:00",
+  "raw": 3451,
+  "links": 3326,
+  "job_ids": 3424,
+  "shared_multiple_jobs": 98,
+  "shared_same_title_and_city": 96,
+  "different_names": 98,
+  "mode": 203,
+  "salary": 26,
+  "experience": 6,
+  "profile": 41,
+  "profile_employers": 5,
+  "last_ok": {
+    "jobsweep-cn": "2026-12-24T16:33:52.828480+00:00",
+    "cleanfeeds-cn": "2026-12-24T16:33:55.943747+00:00",
+    "storesignal-cn": "2026-12-24T16:33:58.960748+00:00",
+    "stapply-google": "2026-12-24T16:34:03.120864+00:00",
+    "stapply-eightfold": "2026-12-24T16:34:07.312122+00:00"
+  },
+  "policy_end": {
+    "jobsweep-cn": "2026-12-25T16:33:51.463405+00:00",
+    "cleanfeeds-cn": "2026-12-25T16:33:55.420990+00:00",
+    "storesignal-cn": "2026-12-25T16:33:58.464675+00:00",
+    "stapply-google": "2026-12-25T16:34:01.912370+00:00",
+    "stapply-eightfold": "2026-12-25T16:34:03.126455+00:00"
+  },
+  "files": {
+    "stapply-google": "e0e7a72a4bbdda591e067388beb77dcf4db9b691ff87fc2c3f4d1d1b794adcc2",
+    "stapply-eightfold": "26ec5da5f100d59cc18ea4232f3b6fbd05e9609d2aaef29ded1954f8c19d34f3"
+  }
+}

@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="570" viewBox="0 0 1440 570" xml:lang="zh-CN" role="group" aria-labelledby="title desc">
+  <title id="title">寻岗 · 历史会话操作预览</title>
+  <desc id="desc">从杭州产品经理切回上海主厨，在行末打开菜单。可重命名，也可确认删除。</desc>
+  <defs>
+    <style>text { font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; }</style>
+    <filter id="lift" x="-15%" y="-50%" width="130%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#172528" flood-opacity=".065"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.1" flood-color="#172528" flood-opacity=".04"/>
+    </filter>
+    <g id="icon-more"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.4"/></g>
+    <g id="icon-x"><path d="m7 7 10 10m0-10L7 17"/></g>
+    <g id="icon-checked"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.8 5.6-5.6" stroke-width="2"/></g>
+    <g id="icon-pencil"><path d="m14 5 5 5M4 20l5-1L21 7a2 2 0 0 0 0-2l-2-2a2 2 0 0 0-2 0L5 15Z"/></g>
+    <g id="icon-trash"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></g>
+    <g id="icon-menu"><path d="M3 6h18M3 12h18M3 18h12"/></g>
+    <filter id="shadow" x="-40%" y="-50%" width="180%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#111820" flood-opacity=".11"/><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#111820" flood-opacity=".05"/></filter>
+    <style>
+      svg:root { max-width:100%; height:auto }
+      
+      [data-act] { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent }
+      [data-act]:focus-visible rect { stroke:#08755b;stroke-width:2 }
+      .row.active .surface { fill:#dfeee9 }
+      .row.active .name { fill:#123f34;font-weight:600;font-size:14px }
+      .row:not(.active):hover .surface, .row:not(.active):focus-within .surface {fill:#eaebed}
+      .row.active .time,.row:not(.active) .done,.row.busy .done,.row:not(.busy) .pending { display:none }
+      
+      .menu-option:hover .surface { fill:#f3f4f5 }
+      .spinner { transform-box:fill-box; transform-origin:center }
+      @media (prefers-reduced-motion:no-preference){.spinner{animation:spin .9s linear infinite}}
+      @keyframes spin { to { transform:rotate(360deg) } }
+    </style>
+  </defs>
+<rect x="0" y="0" width="1440" height="570" rx="0" fill="white" /><g transform="translate(28 22)" ><rect x="0" y="0" width="5" height="23" rx="2.5" fill="#006758" /><text x="16" y="19" font-size="20" fill="#202124" font-weight="650" text-anchor="start" >寻岗  /  搜索会话</text></g><g transform="translate(28 142)" ><rect x="0" y="0" width="328" height="380" rx="17" fill="#f7f7f8" stroke="#e0e3e4"/>
+   <text x="28" y="40" font-size="13.5" fill="#656a70" font-weight="500" text-anchor="start" >搜索会话</text>
+   <g transform="translate(4 63)" ><g class="row active busy" data-key="0">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州产品经理</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">刚刚</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 109)" ><g class="row" data-key="1">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海主厨</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">8 分钟</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 155)" ><g class="row" data-key="2">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">北京数据分析师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">1 小时</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 201)" ><g class="row" data-key="3">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">广州后端工程师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 247)" ><g class="row" data-key="4">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海西餐厨师长</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 293)" ><g class="row" data-key="5">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州运营</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">周二</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+   <text x="0" y="-49" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >发起新搜索</text>
+   <text x="0" y="-21" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >新会话置顶，之前的结果仍可打开。</text></g>
+<g transform="translate(380 142)" ><rect x="0" y="0" width="328" height="380" rx="17" fill="#f7f7f8" stroke="#e0e3e4"/>
+   <text x="28" y="40" font-size="13.5" fill="#656a70" font-weight="500" text-anchor="start" >搜索会话</text>
+   <g transform="translate(4 63)" ><g class="row" data-key="0">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州产品经理</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">刚刚</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 109)" ><g class="row active" data-key="1">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海主厨</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">8 分钟</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 155)" ><g class="row" data-key="2">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">北京数据分析师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">1 小时</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 201)" ><g class="row" data-key="3">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">广州后端工程师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 247)" ><g class="row" data-key="4">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海西餐厨师长</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 293)" ><g class="row" data-key="5">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州运营</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">周二</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g><g transform="translate(151 153)" ><rect x="0" y="0" width="154" height="102" rx="14" fill="white" stroke="#e4e6e7" filter="url(#shadow)"/>
+    <g transform="translate(6 6)" class="menu-option"><rect class="surface" width="142" height="44" rx="9" fill="white"/><use xlink:href="#icon-pencil" transform="translate(12 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="41" y="27" font-size="14.5" fill="#202124" font-weight="500" text-anchor="start" >重命名</text></g>
+    <g transform="translate(6 52)" class="menu-option"><rect class="surface" width="142" height="44" rx="9" fill="white"/><use xlink:href="#icon-trash" transform="translate(12 13) scale(0.75)" stroke="#b82b27" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="41" y="27" font-size="14.5" fill="#b82b27" font-weight="500" text-anchor="start" >删除</text></g>
+    <path d="M16 51h122" stroke="#e5e6e8"/></g>
+   <text x="0" y="-49" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >切回历史会话</text>
+   <text x="0" y="-21" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >点名称查看结果，点「…」管理会话。</text></g>
+<g transform="translate(732 142)" ><rect x="0" y="0" width="328" height="380" rx="17" fill="#f7f7f8" stroke="#e0e3e4"/>
+   <text x="28" y="40" font-size="13.5" fill="#656a70" font-weight="500" text-anchor="start" >搜索会话</text>
+   <g transform="translate(4 63)" ><g class="row" data-key="0">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州产品经理</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">刚刚</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 109)" ><g class="row active" data-key="1">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海主厨</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">8 分钟</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 155)" ><g class="row" data-key="2">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">北京数据分析师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">1 小时</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 201)" ><g class="row" data-key="3">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">广州后端工程师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 247)" ><g class="row" data-key="4">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海西餐厨师长</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 293)" ><g class="row" data-key="5">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州运营</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">周二</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g><rect x="0" y="0" width="328" height="380" rx="17" fill="#111827" opacity=".20"/><g transform="translate(15 101)" ><rect x="0" y="0" width="298" height="204" rx="19" fill="white" filter="url(#shadow)"/>
+     <text x="22" y="37" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >重命名会话</text>
+     <use xlink:href="#icon-x" transform="translate(258.5 21.5) scale(0.79167)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+     <rect x="21" y="58" width="256" height="43" rx="10" fill="white" stroke="#08755b" stroke-width="1.6"/><text x="34" y="85" font-size="15" fill="#202124" font-weight="400" text-anchor="start" >上海酒店主厨</text><path d="M126 70v19" stroke="#006758" stroke-width="1.5"/><text x="22" y="125" font-size="13" fill="#656a70" font-weight="400" text-anchor="start" >仅修改名称，搜索条件不变。</text>
+     <rect x="121" y="146" width="72" height="39" rx="20" fill="white" stroke="#dadde0"/><text x="157" y="171" font-size="14" fill="#202124" font-weight="500" text-anchor="middle" >取消</text>
+     <rect x="203" y="146" width="74" height="39" rx="20" fill="#202124" /><text x="240" y="171" font-size="14" fill="white" font-weight="500" text-anchor="middle" >保存</text>
+     </g>
+   <text x="0" y="-49" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >重命名</text>
+   <text x="0" y="-21" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >名称可以修改，原来的筛选条件保留。</text></g>
+<g transform="translate(1084 142)" ><rect x="0" y="0" width="328" height="380" rx="17" fill="#f7f7f8" stroke="#e0e3e4"/>
+   <text x="28" y="40" font-size="13.5" fill="#656a70" font-weight="500" text-anchor="start" >搜索会话</text>
+   <g transform="translate(4 63)" ><g class="row" data-key="0">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州产品经理</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">刚刚</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 109)" ><g class="row active" data-key="1">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海酒店主厨</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">8 分钟</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 155)" ><g class="row" data-key="2">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">北京数据分析师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">1 小时</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 201)" ><g class="row" data-key="3">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">广州后端工程师</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 247)" ><g class="row" data-key="4">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海西餐厨师长</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g>
+<g transform="translate(4 293)" ><g class="row" data-key="5">
+    <rect x="12" y="1" width="296" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州运营</text>
+    <text x="262" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">周二</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(206 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="214" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M214 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="261" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(278 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    
+  </g></g><rect x="0" y="0" width="328" height="380" rx="17" fill="#111827" opacity=".20"/><g transform="translate(15 101)" ><rect x="0" y="0" width="298" height="204" rx="19" fill="white" filter="url(#shadow)"/>
+     <text x="22" y="37" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >删除会话？</text>
+     <use xlink:href="#icon-x" transform="translate(258.5 21.5) scale(0.79167)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+     <text x="22" y="77" font-size="14" fill="#202124" font-weight="400" text-anchor="start" class="delete-line">将删除「上海酒店主厨」及其搜索结果。</text><text x="22" y="104" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" >已保存的搜索和收藏不受影响。</text>
+     <rect x="121" y="146" width="72" height="39" rx="20" fill="white" stroke="#dadde0"/><text x="157" y="171" font-size="14" fill="#202124" font-weight="500" text-anchor="middle" >取消</text>
+     <rect x="203" y="146" width="74" height="39" rx="20" fill="#b82b27" /><text x="240" y="171" font-size="14" fill="white" font-weight="500" text-anchor="middle" >删除</text>
+     </g>
+   <text x="0" y="-49" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >删除确认</text>
+   <text x="0" y="-21" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >确认后移除会话，保留收藏和已保存的搜索。</text></g>
+
+</svg>

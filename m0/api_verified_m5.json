@@ -1,0 +1,540 @@
+{
+  "at": "2026-12-24T16:47:44.174095+00:00",
+  "queries": {
+    "BJ-SE": {
+      "query": "北京软件工程师",
+      "ms": 420,
+      "matches": 6,
+      "top10_title_hits": 6
+    },
+    "BJ-BE": {
+      "query": "北京后端开发",
+      "ms": 216,
+      "matches": 12,
+      "top10_title_hits": 10
+    },
+    "BJ-DA": {
+      "query": "北京数据分析",
+      "ms": 202,
+      "matches": 4,
+      "top10_title_hits": 4
+    },
+    "BJ-PM": {
+      "query": "北京产品经理",
+      "ms": 350,
+      "matches": 41,
+      "top10_title_hits": 10
+    },
+    "BJ-SA": {
+      "query": "北京销售",
+      "ms": 450,
+      "matches": 27,
+      "top10_title_hits": 10
+    },
+    "BJ-BD": {
+      "query": "北京商务拓展",
+      "ms": 224,
+      "matches": 7,
+      "top10_title_hits": 7
+    },
+    "BJ-CS": {
+      "query": "北京客户支持",
+      "ms": 263,
+      "matches": 3,
+      "top10_title_hits": 3
+    },
+    "BJ-OP": {
+      "query": "北京运营",
+      "ms": 380,
+      "matches": 39,
+      "top10_title_hits": 10
+    },
+    "BJ-SC": {
+      "query": "北京供应链与物流",
+      "ms": 283,
+      "matches": 12,
+      "top10_title_hits": 10
+    },
+    "BJ-QA": {
+      "query": "北京质量工程",
+      "ms": 305,
+      "matches": 5,
+      "top10_title_hits": 5
+    },
+    "SH-SE": {
+      "query": "上海软件工程师",
+      "ms": 267,
+      "matches": 61,
+      "top10_title_hits": 10
+    },
+    "SH-BE": {
+      "query": "上海后端开发",
+      "ms": 236,
+      "matches": 7,
+      "top10_title_hits": 7
+    },
+    "SH-DA": {
+      "query": "上海数据分析",
+      "ms": 169,
+      "matches": 12,
+      "top10_title_hits": 10
+    },
+    "SH-PM": {
+      "query": "上海产品经理",
+      "ms": 194,
+      "matches": 38,
+      "top10_title_hits": 10
+    },
+    "SH-SA": {
+      "query": "上海销售",
+      "ms": 250,
+      "matches": 35,
+      "top10_title_hits": 10
+    },
+    "SH-BD": {
+      "query": "上海商务拓展",
+      "ms": 195,
+      "matches": 9,
+      "top10_title_hits": 9
+    },
+    "SH-CS": {
+      "query": "上海客户支持",
+      "ms": 197,
+      "matches": 6,
+      "top10_title_hits": 6
+    },
+    "SH-OP": {
+      "query": "上海运营",
+      "ms": 256,
+      "matches": 109,
+      "top10_title_hits": 10
+    },
+    "SH-SC": {
+      "query": "上海供应链与物流",
+      "ms": 225,
+      "matches": 19,
+      "top10_title_hits": 10
+    },
+    "SH-QA": {
+      "query": "上海质量工程",
+      "ms": 224,
+      "matches": 12,
+      "top10_title_hits": 10
+    }
+  },
+  "single_filters": {
+    "salary": {
+      "ms": 1036,
+      "matches": 0,
+      "pending": 3424,
+      "excluded": 0
+    },
+    "employee_min": {
+      "ms": 1234,
+      "matches": 38,
+      "pending": 3383,
+      "excluded": 3
+    },
+    "experience": {
+      "ms": 1314,
+      "matches": 1,
+      "pending": 3423,
+      "excluded": 0
+    },
+    "work_options_any": {
+      "ms": 907,
+      "matches": 203,
+      "pending": 3221,
+      "excluded": 0
+    }
+  },
+  "health": [
+    {
+      "key": "cleanfeeds-cn",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:33:55.943747+00:00",
+      "valid": 9,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "demo-local",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 09:50:47.060136+00:00",
+      "valid": 4,
+      "runs": 2,
+      "successful": 2,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": []
+    },
+    {
+      "key": "demo-remote",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 09:50:47.084826+00:00",
+      "valid": 2,
+      "runs": 2,
+      "successful": 2,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": []
+    },
+    {
+      "key": "himalayas",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 14:52:10.134599+00:00",
+      "valid": 0,
+      "runs": 6,
+      "successful": 4,
+      "limited": 0,
+      "expired_cache": 1,
+      "parse_or_schema_failures": 1,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": [
+        "two_failures"
+      ]
+    },
+    {
+      "key": "jobsweep-cn",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:33:52.828480+00:00",
+      "valid": 16,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 0.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "stapply-apple",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 15:42:23.585261+00:00",
+      "valid": 257,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "stapply-ashby",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 15:42:26.669632+00:00",
+      "valid": 34,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 23.529,
+        "salary": 97.059,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "stapply-beisen",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 15:44:53.059635+00:00",
+      "valid": 20,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 55.0,
+        "profile": 50.0,
+        "experience": 95.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "stapply-bytedance",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 14:44:58.877167+00:00",
+      "valid": 1,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": []
+    },
+    {
+      "key": "stapply-eightfold",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:34:07.312122+00:00",
+      "valid": 492,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 0.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 98.984
+      },
+      "alerts": []
+    },
+    {
+      "key": "stapply-feishu-hire",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 14:45:06.468334+00:00",
+      "valid": 1334,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": []
+    },
+    {
+      "key": "stapply-google",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:34:03.120864+00:00",
+      "valid": 33,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 96.97
+      },
+      "alerts": []
+    },
+    {
+      "key": "stapply-lever",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 14:44:58.392053+00:00",
+      "valid": 19,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": []
+    },
+    {
+      "key": "stapply-pingan",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 14:46:00.586585+00:00",
+      "valid": 821,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": null,
+      "missing_pct": {},
+      "alerts": []
+    },
+    {
+      "key": "stapply-smartrecruiters",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 15:44:58.967105+00:00",
+      "valid": 10,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 0.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "storesignal-cn",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:33:58.960748+00:00",
+      "valid": 7,
+      "runs": 1,
+      "successful": 1,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "yubhub-beijing",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:44:16.758557+00:00",
+      "valid": 94,
+      "runs": 4,
+      "successful": 4,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 71.277,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "yubhub-guangzhou",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:44:24.651565+00:00",
+      "valid": 100,
+      "runs": 4,
+      "successful": 4,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 100.0,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "yubhub-hangzhou",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:44:20.694460+00:00",
+      "valid": 17,
+      "runs": 4,
+      "successful": 4,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 70.588,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "yubhub-shanghai",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:44:19.160699+00:00",
+      "valid": 93,
+      "runs": 4,
+      "successful": 4,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 71.739,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    },
+    {
+      "key": "yubhub-shenzhen",
+      "allowed": true,
+      "paused": false,
+      "checked": "2026-12-24 16:44:22.777324+00:00",
+      "valid": 94,
+      "runs": 4,
+      "successful": 4,
+      "limited": 0,
+      "expired_cache": 0,
+      "parse_or_schema_failures": 0,
+      "duplicate_ratio": 0.0,
+      "missing_pct": {
+        "mode": 88.298,
+        "salary": 100.0,
+        "profile": 100.0,
+        "experience": 100.0
+      },
+      "alerts": []
+    }
+  ]
+}

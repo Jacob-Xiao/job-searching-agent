@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-24T15:35:09.646754+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "logical_processors": 12,
+  "pg": 170011,
+  "rows": 50000,
+  "concurrency": 10,
+  "requests": 10,
+  "warmup": 10,
+  "condition": "role_any 20/50000, synthetic local POST through Django test client",
+  "median_s": 13.1964,
+  "p95_s": 14.8638,
+  "max_s": 14.8638
+}

@@ -1,0 +1,76 @@
+{
+  "utc": "2026-12-24T09:36:32.801217+00:00",
+  "boards": {
+    "BoschGroup": {
+      "identical_pages": 1,
+      "pool": 120,
+      "sample": 10,
+      "same_id_city": 10,
+      "salary": 0,
+      "sections": 10,
+      "apply_https": 10,
+      "posting_https": 10
+    },
+    "aecom2": {
+      "identical_pages": 2,
+      "pool": 4,
+      "sample": 4,
+      "same_id_city": 4,
+      "salary": 0,
+      "sections": 4,
+      "apply_https": 4,
+      "posting_https": 4
+    },
+    "AbbVie": {
+      "identical_pages": 2,
+      "pool": 39,
+      "sample": 10,
+      "same_id_city": 10,
+      "salary": 0,
+      "sections": 10,
+      "apply_https": 10,
+      "posting_https": 10
+    },
+    "WesternDigital": {
+      "identical_pages": 2,
+      "pool": 2,
+      "sample": 2,
+      "same_id_city": 2,
+      "salary": 0,
+      "sections": 2,
+      "apply_https": 2,
+      "posting_https": 2
+    },
+    "InterIKEAGroup": {
+      "identical_pages": 2,
+      "pool": 6,
+      "sample": 6,
+      "same_id_city": 6,
+      "salary": 0,
+      "sections": 6,
+      "apply_https": 6,
+      "posting_https": 6
+    },
+    "HMGroup": {
+      "identical_pages": 2,
+      "pool": 9,
+      "sample": 9,
+      "same_id_city": 9,
+      "salary": 0,
+      "sections": 9,
+      "apply_https": 9,
+      "posting_https": 9
+    },
+    "Ubisoft2": {
+      "identical_pages": 2,
+      "pool": 4,
+      "sample": 4,
+      "same_id_city": 4,
+      "salary": 0,
+      "sections": 4,
+      "apply_https": 4,
+      "posting_https": 4
+    }
+  },
+  "finished": "2026-12-24T09:38:21.941454+00:00"
+}

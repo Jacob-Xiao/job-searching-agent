@@ -1,0 +1,157 @@
+{
+  "started": "2026-12-24T10:02:26.840368+00:00",
+  "scope": "https://himalayas.app/jobs/api/search?country=CN&timezone=UTC%2B8&page=",
+  "pages": [
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:27 GMT",
+      "age": "3661",
+      "bytes": 107167,
+      "page": 1,
+      "rows": 20,
+      "eligible": 20,
+      "overlap": 0,
+      "ids_sha256": "77db7befd51f665eff0e374fe89abac3a40b43ba957a6def1f47b374b2728e43"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:29 GMT",
+      "age": "2988",
+      "bytes": 118934,
+      "page": 2,
+      "rows": 20,
+      "eligible": 20,
+      "overlap": 0,
+      "ids_sha256": "38263538c8752b54bdef827f004bb833bd00a3e051a4d50889b8f3466c81ef9f"
+    }
+  ],
+  "unique": 40,
+  "eligible": 40,
+  "safe_links": 40,
+  "lower_bound": 5,
+  "details": [
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:33 GMT",
+      "age": "245",
+      "bytes": 3266,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:35 GMT",
+      "age": null,
+      "bytes": 2698,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:38 GMT",
+      "age": null,
+      "bytes": 1649,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:40 GMT",
+      "age": null,
+      "bytes": 4745,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:42 GMT",
+      "age": null,
+      "bytes": 6818,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:45 GMT",
+      "age": null,
+      "bytes": 6329,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:47 GMT",
+      "age": null,
+      "bytes": 2471,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:49 GMT",
+      "age": null,
+      "bytes": 7052,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:52 GMT",
+      "age": null,
+      "bytes": 4261,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 10:02:54 GMT",
+      "age": null,
+      "bytes": 7884,
+      "identity": true,
+      "country_timezone": true,
+      "route": true,
+      "unchanged": true,
+      "unexpired": true,
+      "state": "verified"
+    }
+  ],
+  "verified": 10,
+  "complete_snapshot": false,
+  "finished": "2026-12-24T10:02:54.456333+00:00"
+}

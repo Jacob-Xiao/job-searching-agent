@@ -1,0 +1,8 @@
+{% extends "jobs/base.html" %}{% block content %}
+<article class="example"><div class="eyebrow">模拟招聘原文 · 不可投递</div>
+<h2>{{ job.title }}</h2><p>{{ job.company }}</p><hr>
+<p>工作地点为{{ job.city }}，{% if job.remote %}支持全远程工作。{% else %}需要到现场办公。{% endif %}</p>
+<p>岗位要求掌握 {{ job.skills|join:"、" }}。</p>
+<p>{{ job.pay }} · {{ job.mode }} · {{ job.profile }}</p>
+<p>本条为本地验收样本，没有真实的申请表或招聘联系人。</p><a href="{{ job.view }}">← 返回岗位详情</a></article>
+{% endblock %}

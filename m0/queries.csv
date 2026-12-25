@@ -1,0 +1,41 @@
+id,region,role,title_keyword,pattern,positive,negative
+BJ-SE,BJ,软件工程师,software engineer,software (?:development )?engineer|软件(?:开发)?工程师,Software Engineer,Software Sales
+BJ-BE,BJ,后端开发,backend,back[ -]?end|后端,Back-end Engineer,Frontend Engineer
+BJ-DA,BJ,数据分析,data analyst,data analy(?:st|tics)|数据分析,Data Analytics Lead,Data Center
+BJ-PM,BJ,产品经理,product manager,product manager|产品经理,Product Manager,Project Manager
+BJ-SA,BJ,销售,sales,sales|account executive|销售|业务代表,Account Executive,Marketing
+BJ-BD,BJ,商务拓展,business development,business development|商务拓展|业务拓展,Business Development,Business Analyst
+BJ-CS,BJ,客户支持,support,support|customer service|客服|客户支持,Customer Service,Software Engineer
+BJ-OP,BJ,运营,operations,operations|运营,Operations Manager,Sales Representative
+BJ-SC,BJ,供应链与物流,supply chain,supply chain|logistics|procurement|供应链|物流|采购,Logistics Planner,Supply Teacher
+BJ-QA,BJ,质量工程,quality,quality|\bqa\b|质量工程|测试工程,QA Engineer,Software Developer
+SH-SE,SH,软件工程师,software engineer,software (?:development )?engineer|软件(?:开发)?工程师,Software Engineer,Software Sales
+SH-BE,SH,后端开发,backend,back[ -]?end|后端,Back-end Engineer,Frontend Engineer
+SH-DA,SH,数据分析,data analyst,data analy(?:st|tics)|数据分析,Data Analytics Lead,Data Center
+SH-PM,SH,产品经理,product manager,product manager|产品经理,Product Manager,Project Manager
+SH-SA,SH,销售,sales,sales|account executive|销售|业务代表,Account Executive,Marketing
+SH-BD,SH,商务拓展,business development,business development|商务拓展|业务拓展,Business Development,Business Analyst
+SH-CS,SH,客户支持,support,support|customer service|客服|客户支持,Customer Service,Software Engineer
+SH-OP,SH,运营,operations,operations|运营,Operations Manager,Sales Representative
+SH-SC,SH,供应链与物流,supply chain,supply chain|logistics|procurement|供应链|物流|采购,Logistics Planner,Supply Teacher
+SH-QA,SH,质量工程,quality,quality|\bqa\b|质量工程|测试工程,QA Engineer,Software Developer
+US-SE,US,软件工程师,software engineer,software (?:development )?engineer|软件(?:开发)?工程师,Software Engineer,Software Sales
+US-BE,US,后端开发,backend,back[ -]?end|后端,Back-end Engineer,Frontend Engineer
+US-DA,US,数据分析,data analyst,data analy(?:st|tics)|数据分析,Data Analytics Lead,Data Center
+US-PM,US,产品经理,product manager,product manager|产品经理,Product Manager,Project Manager
+US-SA,US,销售,sales,sales|account executive|销售|业务代表,Account Executive,Marketing
+US-BD,US,商务拓展,business development,business development|商务拓展|业务拓展,Business Development,Business Analyst
+US-CS,US,客户支持,support,support|customer service|客服|客户支持,Customer Service,Software Engineer
+US-OP,US,运营,operations,operations|运营,Operations Manager,Sales Representative
+US-SC,US,供应链与物流,supply chain,supply chain|logistics|procurement|供应链|物流|采购,Logistics Planner,Supply Teacher
+US-QA,US,质量工程,quality,quality|\bqa\b|质量工程|测试工程,QA Engineer,Software Developer
+RM-SE,RM,软件工程师,software engineer,software (?:development )?engineer|软件(?:开发)?工程师,Software Engineer,Software Sales
+RM-BE,RM,后端开发,backend,back[ -]?end|后端,Back-end Engineer,Frontend Engineer
+RM-DA,RM,数据分析,data analyst,data analy(?:st|tics)|数据分析,Data Analytics Lead,Data Center
+RM-PM,RM,产品经理,product manager,product manager|产品经理,Product Manager,Project Manager
+RM-SA,RM,销售,sales,sales|account executive|销售|业务代表,Account Executive,Marketing
+RM-BD,RM,商务拓展,business development,business development|商务拓展|业务拓展,Business Development,Business Analyst
+RM-CS,RM,客户支持,support,support|customer service|客服|客户支持,Customer Service,Software Engineer
+RM-OP,RM,运营,operations,operations|运营,Operations Manager,Sales Representative
+RM-SC,RM,供应链与物流,supply chain,supply chain|logistics|procurement|供应链|物流|采购,Logistics Planner,Supply Teacher
+RM-QA,RM,质量工程,quality,quality|\bqa\b|质量工程|测试工程,QA Engineer,Software Developer

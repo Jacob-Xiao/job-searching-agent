@@ -1,0 +1,525 @@
+{
+  "checked_at": "2026-12-24T14:46:08.223726+00:00",
+  "credit": "Data by YubHub (https://yubhub.co)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "normalized sample, filters, URL deduplication and counts",
+  "dataset": "https://www.stapply.ai/terms",
+  "states": [
+    {
+      "name": "Stapply · 字节跳动",
+      "temporary": false,
+      "count": 1,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "Stapply · 飞书招聘",
+      "temporary": false,
+      "count": 1334,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "Stapply · Lever",
+      "temporary": false,
+      "count": 19,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "Stapply · 平安",
+      "temporary": false,
+      "count": 821,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "YubHub · 北京",
+      "temporary": false,
+      "count": 94,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "YubHub · 广州",
+      "temporary": false,
+      "count": 77,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "YubHub · 杭州",
+      "temporary": false,
+      "count": 16,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "YubHub · 上海",
+      "temporary": false,
+      "count": 92,
+      "paused": false,
+      "degraded": false
+    },
+    {
+      "name": "YubHub · 深圳",
+      "temporary": false,
+      "count": 90,
+      "paused": false,
+      "degraded": false
+    }
+  ],
+  "cohorts": {
+    "YubHub": {
+      "rows": 395,
+      "unique": 369,
+      "links": 369,
+      "companies": 54,
+      "fields": {
+        "employment": 0,
+        "posted_at": 0,
+        "profile": 0,
+        "experience": 0,
+        "skills": 367,
+        "mode": 67,
+        "salary": 0
+      },
+      "cities": {
+        "CN-Beijing": 94,
+        "CN-Guangzhou": 77,
+        "CN-Hangzhou": 16,
+        "CN-Shanghai": 92,
+        "CN-Shenzhen": 90
+      },
+      "measurements": {
+        "BJ-SE": {
+          "literal": 1,
+          "frozen_regex": 1,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 1
+        },
+        "BJ-BE": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "BJ-DA": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "BJ-PM": {
+          "literal": 1,
+          "frozen_regex": 2,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "BJ-SA": {
+          "literal": 2,
+          "frozen_regex": 3,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "BJ-BD": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "BJ-CS": {
+          "literal": 1,
+          "frozen_regex": 1,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "BJ-OP": {
+          "literal": 2,
+          "frozen_regex": 3,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "BJ-SC": {
+          "literal": 2,
+          "frozen_regex": 2,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "BJ-QA": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "SH-SE": {
+          "literal": 3,
+          "frozen_regex": 3,
+          "explicit_local": 3,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "SH-BE": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "SH-DA": {
+          "literal": 1,
+          "frozen_regex": 1,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 1
+        },
+        "SH-PM": {
+          "literal": 2,
+          "frozen_regex": 2,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "SH-SA": {
+          "literal": 3,
+          "frozen_regex": 5,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 5
+        },
+        "SH-BD": {
+          "literal": 1,
+          "frozen_regex": 1,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 1
+        },
+        "SH-CS": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "SH-OP": {
+          "literal": 5,
+          "frozen_regex": 5,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 5
+        },
+        "SH-SC": {
+          "literal": 0,
+          "frozen_regex": 1,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "SH-QA": {
+          "literal": 2,
+          "frozen_regex": 2,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        }
+      },
+      "at_least_3": {
+        "literal": 3,
+        "frozen_regex": 5,
+        "explicit_local": 1,
+        "m3_top10_matching_frozen_pattern": 5
+      }
+    },
+    "Stapply": {
+      "rows": 2175,
+      "unique": 2175,
+      "links": 2175,
+      "companies": 164,
+      "fields": {
+        "employment": 1193,
+        "posted_at": 1353,
+        "profile": 0,
+        "experience": 0,
+        "skills": 15,
+        "mode": 19,
+        "salary": 0
+      },
+      "cities": {
+        "CN-Beijing": 410,
+        "CN-Guangzhou": 381,
+        "CN-Hangzhou": 167,
+        "CN-Shanghai": 611,
+        "CN-Shenzhen": 606
+      },
+      "measurements": {
+        "BJ-SE": {
+          "literal": 0,
+          "frozen_regex": 0,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 0
+        },
+        "BJ-BE": {
+          "literal": 1,
+          "frozen_regex": 12,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-DA": {
+          "literal": 0,
+          "frozen_regex": 3,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "BJ-PM": {
+          "literal": 0,
+          "frozen_regex": 36,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-SA": {
+          "literal": 0,
+          "frozen_regex": 14,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-BD": {
+          "literal": 0,
+          "frozen_regex": 2,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "BJ-CS": {
+          "literal": 0,
+          "frozen_regex": 3,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "BJ-OP": {
+          "literal": 0,
+          "frozen_regex": 35,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-SC": {
+          "literal": 0,
+          "frozen_regex": 10,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-QA": {
+          "literal": 0,
+          "frozen_regex": 2,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "SH-SE": {
+          "literal": 0,
+          "frozen_regex": 2,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "SH-BE": {
+          "literal": 0,
+          "frozen_regex": 5,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 5
+        },
+        "SH-DA": {
+          "literal": 0,
+          "frozen_regex": 9,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 9
+        },
+        "SH-PM": {
+          "literal": 0,
+          "frozen_regex": 28,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-SA": {
+          "literal": 0,
+          "frozen_regex": 12,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-BD": {
+          "literal": 2,
+          "frozen_regex": 4,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 4
+        },
+        "SH-CS": {
+          "literal": 0,
+          "frozen_regex": 6,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 6
+        },
+        "SH-OP": {
+          "literal": 0,
+          "frozen_regex": 88,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-SC": {
+          "literal": 0,
+          "frozen_regex": 13,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-QA": {
+          "literal": 0,
+          "frozen_regex": 8,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 8
+        }
+      },
+      "at_least_3": {
+        "literal": 0,
+        "frozen_regex": 16,
+        "explicit_local": 0,
+        "m3_top10_matching_frozen_pattern": 16
+      }
+    },
+    "union": {
+      "rows": 2570,
+      "unique": 2543,
+      "links": 2543,
+      "companies": 217,
+      "fields": {
+        "employment": 1193,
+        "posted_at": 1353,
+        "profile": 0,
+        "experience": 0,
+        "skills": 382,
+        "mode": 85,
+        "salary": 0
+      },
+      "cities": {
+        "CN-Beijing": 504,
+        "CN-Guangzhou": 458,
+        "CN-Hangzhou": 183,
+        "CN-Shanghai": 703,
+        "CN-Shenzhen": 695
+      },
+      "measurements": {
+        "BJ-SE": {
+          "literal": 1,
+          "frozen_regex": 1,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 1
+        },
+        "BJ-BE": {
+          "literal": 1,
+          "frozen_regex": 12,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-DA": {
+          "literal": 0,
+          "frozen_regex": 3,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "BJ-PM": {
+          "literal": 1,
+          "frozen_regex": 38,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-SA": {
+          "literal": 2,
+          "frozen_regex": 17,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-BD": {
+          "literal": 0,
+          "frozen_regex": 2,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "BJ-CS": {
+          "literal": 1,
+          "frozen_regex": 4,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 3
+        },
+        "BJ-OP": {
+          "literal": 2,
+          "frozen_regex": 38,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-SC": {
+          "literal": 2,
+          "frozen_regex": 12,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "BJ-QA": {
+          "literal": 0,
+          "frozen_regex": 2,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 2
+        },
+        "SH-SE": {
+          "literal": 3,
+          "frozen_regex": 5,
+          "explicit_local": 3,
+          "m3_top10_matching_frozen_pattern": 5
+        },
+        "SH-BE": {
+          "literal": 0,
+          "frozen_regex": 5,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 5
+        },
+        "SH-DA": {
+          "literal": 1,
+          "frozen_regex": 10,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-PM": {
+          "literal": 2,
+          "frozen_regex": 30,
+          "explicit_local": 1,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-SA": {
+          "literal": 3,
+          "frozen_regex": 17,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-BD": {
+          "literal": 3,
+          "frozen_regex": 5,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 5
+        },
+        "SH-CS": {
+          "literal": 0,
+          "frozen_regex": 6,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 6
+        },
+        "SH-OP": {
+          "literal": 5,
+          "frozen_regex": 93,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-SC": {
+          "literal": 0,
+          "frozen_regex": 14,
+          "explicit_local": 2,
+          "m3_top10_matching_frozen_pattern": 10
+        },
+        "SH-QA": {
+          "literal": 2,
+          "frozen_regex": 10,
+          "explicit_local": 0,
+          "m3_top10_matching_frozen_pattern": 8
+        }
+      },
+      "at_least_3": {
+        "literal": 4,
+        "frozen_regex": 17,
+        "explicit_local": 1,
+        "m3_top10_matching_frozen_pattern": 17
+      }
+    }
+  },
+  "seconds": 0.86
+}

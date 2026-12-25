@@ -1,0 +1,54 @@
+{
+  "before": {
+    "rows": 3450,
+    "links": 3325,
+    "multiple": 98,
+    "jobs": 3423
+  },
+  "after": {
+    "rows": 3450,
+    "links": 3325,
+    "multiple": 2,
+    "jobs": 3326
+  },
+  "yubhub-beijing": {
+    "old": 94,
+    "now": 94,
+    "overlap": 94,
+    "added": 0,
+    "changed": 19,
+    "missing": 0
+  },
+  "yubhub-shanghai": {
+    "old": 92,
+    "now": 92,
+    "overlap": 92,
+    "added": 0,
+    "changed": 21,
+    "missing": 0
+  },
+  "yubhub-hangzhou": {
+    "old": 17,
+    "now": 17,
+    "overlap": 17,
+    "added": 0,
+    "changed": 1,
+    "missing": 0
+  },
+  "yubhub-shenzhen": {
+    "old": 94,
+    "now": 94,
+    "overlap": 94,
+    "added": 0,
+    "changed": 11,
+    "missing": 0
+  },
+  "yubhub-guangzhou": {
+    "old": 100,
+    "now": 100,
+    "overlap": 100,
+    "added": 0,
+    "changed": 72,
+    "missing": 0
+  }
+}

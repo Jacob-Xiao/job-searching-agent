@@ -1,0 +1,105 @@
+[
+  {
+    "name": "北京市国资委 · 国企招聘",
+    "url": "https://gzw.beijing.gov.cn/yggq/gqzp/index.html",
+    "at": "2026-12-24T15:42:34.977466+00:00",
+    "status": 200,
+    "bytes": 29298,
+    "dates": [
+      "2026-11-29",
+      "2026-12-03",
+      "2026-12-12",
+      "2026-12-13",
+      "2026-12-19",
+      "2026-12-20"
+    ],
+    "recruitment": true,
+    "salary": 0,
+    "monthly": 0,
+    "year_mentions": 0,
+    "outlinks": 15
+  },
+  {
+    "name": "盐田区企业招聘信息",
+    "url": "https://www.yantian.gov.cn/cn/zwgk/zdlyxxgk/jycy/zpxx/index.html",
+    "at": "2026-12-24T15:42:37.955305+00:00",
+    "error": "URLError",
+    "status": null
+  },
+  {
+    "name": "广州市人社局 · 四季度招聘会",
+    "url": "https://rsj.gz.gov.cn/ywzt/ldgx/ldlscjg/jy/content/post_11033305.html",
+    "at": "2026-12-24T15:42:39.688805+00:00",
+    "status": 200,
+    "bytes": 23511,
+    "dates": [
+      "2026-10-09"
+    ],
+    "recruitment": true,
+    "salary": 0,
+    "monthly": 0,
+    "year_mentions": 0,
+    "outlinks": 0
+  },
+  {
+    "name": "中国银行",
+    "url": "https://www.bankofchina.com/aboutboc/bi4/",
+    "at": "2026-12-24T15:42:43.668608+00:00",
+    "status": 200,
+    "bytes": 32353,
+    "dates": [
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "recruitment": true,
+    "salary": 0,
+    "monthly": 0,
+    "year_mentions": 0,
+    "outlinks": 0
+  },
+  {
+    "name": "中国银行社招",
+    "url": "https://www.bankofchina.com/aboutboc/bi4/202612/t20261221_25713766.html",
+    "at": "2026-12-24T15:42:47.146644+00:00",
+    "status": 200,
+    "bytes": 32023,
+    "dates": [
+      "2026-12-21"
+    ],
+    "recruitment": true,
+    "salary": 0,
+    "monthly": 0,
+    "year_mentions": 0,
+    "outlinks": 0
+  },
+  {
+    "name": "闵行区两期周报",
+    "url": "https://www.shanghai.gov.cn/nw17239/20261214/89accefe500f47ae96f58475d2dfcacd.html",
+    "at": "2026-12-24T15:42:51.904734+00:00",
+    "status": 200,
+    "bytes": 21984,
+    "dates": [
+      "2026-12-14"
+    ],
+    "recruitment": true,
+    "salary": 7,
+    "monthly": 6,
+    "year_mentions": 1,
+    "outlinks": 0
+  },
+  {
+    "name": "闵行招聘周报",
+    "url": "https://www.shanghai.gov.cn/nw17239/20261221/b2799e17bb7c4eeea8c8f637a9a40c2a.html",
+    "at": "2026-12-24T15:42:55.644520+00:00",
+    "status": 200,
+    "bytes": 26257,
+    "dates": [
+      "2026-12-21"
+    ],
+    "recruitment": true,
+    "salary": 8,
+    "monthly": 7,
+    "year_mentions": 5,
+    "outlinks": 0
+  }
+]

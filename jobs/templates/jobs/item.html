@@ -1,0 +1,6 @@
+<a class="item{% if pending %} pending{% endif %}" href="{{ row.view }}#detail" {% if row.id == selected.id %}aria-current="true"{% endif %}>
+  <span aria-hidden="true" class="avatar">{{ row.company|first|upper }}</span>
+  <strong>{{ row.title }}{% if row.favorite %} <span aria-label="已收藏">★</span>{% endif %}</strong>
+  <span class="amount">{{ row.short_pay }}</span>
+  <small>{{ row.company }} · {{ row.city }} · {{ row.mode }}</small>
+</a>

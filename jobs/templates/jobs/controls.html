@@ -1,0 +1,66 @@
+<div popover id="more" class="menu">
+  <form method="post" action="{{ root }}" data-search>{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <button name="action" value="refresh"><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg>刷新结果</button>
+    {% if live %}<button name="action" value="supplement"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>在线补查</button>{% endif %}
+    {% if can_undo %}<button name="action" value="undo"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>撤销上次修改</button>{% endif %}
+  </form>
+  <button popovertarget="advanced"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg>组合筛选</button>
+  <button popovertarget="sources"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>来源状态</button>
+  <a href="/"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>新搜索</a>
+</div>
+{% if query %}
+<section class="conditions" aria-label="当前搜索">
+  <button class="all-filters" popovertarget="conditions"><svg class="ic" aria-hidden="true"><use href="#i-filter"/></svg><span class="wide">必须满足</span><span class="compact">筛选 {{ fields|length }}</span></button>
+  <div class="chips">
+    {% for field,label in fields.items %}
+    <form class="chip-{{ field }}" action="{{ root }}" method="post">{% csrf_token %}
+      <input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="field" value="{{ field }}">
+      <button title="试算移除这项条件" name="action" value="preview">{{ label }} <svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </form>
+    {% endfor %}
+    {% if preferences %}<button popovertarget="conditions">优先 {{ preferences|join:"、" }}</button>{% endif %}
+    {% if exclusions %}<button popovertarget="conditions">排除 {{ exclusions|join:"、" }}</button>{% endif %}
+    {% if query.candidate.experience %}<button popovertarget="conditions">我的经历 · {% if query.candidate.check_declared_experience %}已核对{% else %}未核对{% endif %}</button>{% endif %}
+  </div>
+  <a class="wide" href="{{ base }}">清空</a>
+  <button class="source-button wide" popovertarget="sources"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>来源状态 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+</section>
+{% if not error and not preview %}
+<section popover id="save" class="panel">
+  <div class="panel-title"><h2>保存搜索</h2><button class="icon-only" popovertarget="save" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  {% if user.is_authenticated %}
+    <p>{{ fields.values|join:" · " }}</p>
+    <p>{% if china %}仅跟踪获准的 Stapply 文件。联网结果仅保留在历史会话中，不参与跟踪。{% else %}此来源仅支持手动重查。{% endif %}首次建立基线，不提示已有岗位。</p>
+    <form method="post" action="/api/v1/saved-searches">{% csrf_token %}
+      <input type="hidden" name="search" value="{{ id }}"><input type="hidden" name="revision" value="{{ revision }}">
+      <button class="primary">保存这组条件</button>
+    </form>
+    {% if saved_choices %}<details><summary>替换已有搜索并重建基线 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+    {% for sid, rev, name in saved_choices %}<form method="post" action="/api/v1/saved-searches/{{ sid }}">{% csrf_token %}
+      <input type="hidden" name="search" value="{{ id }}"><input type="hidden" name="revision" value="{{ rev }}"><input type="hidden" name="search_revision" value="{{ revision }}">
+      <button name="action" value="edit">替换 · {{ name|default:"组合搜索" }}（第 {{ rev }} 版）</button>
+    </form>{% endfor %}</details>{% endif %}
+  {% else %}
+    <p>登录后即可保存条件、收藏本地岗位和纠错。</p><a class="primary" href="/accounts/login/{% if persistent %}?next={{ root }}{% endif %}">登录我的求职</a>
+  {% endif %}
+</section>
+{% endif %}
+{% endif %}
+<div class="messages">
+  {% if error %}<p role="alert" class="notice">{{ error }}</p>{% endif %}
+  {% if live and not china %}<p>中国大陆 · UTC+8　仅预览 Himalayas 缓存，实际聘用资格请向雇主核实。</p>{% endif %}
+  {% if preview %}<form class="notice" method="post" action="{{ root }}">{% csrf_token %}本轮缓存预计新增 {{ preview.added }} 个符合岗位。{% if preview.partial %}范围不完整。{% endif %}条件尚未改变。<input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="field" value="{{ preview.field }}"><button name="action" value="remove">确认移除</button> <a href="{{ root }}">取消</a></form>{% endif %}
+  {% if updates %}<p class="notice">来源数据已变化，失效项已隐藏。刷新后查看新排名。</p>{% endif %}
+  {% if supplement != "disabled" %}<p class="notice">{% if supplement == "partial" %}已检查一个来源切片，覆盖仍不完整。{% elif supplement == "timeout" %}补查超时，继续使用有效缓存。{% elif supplement == "failed" %}补查失败，继续使用有效缓存。{% elif supplement == "uncovered" %}尚无已启用的在线来源。{% else %}正在更新或未到下次复查时间。{% endif %}</p>{% endif %}
+  {% if refresh_failed %}<p class="notice" role="status">联网刷新未成功，仍显示上次的联网结果。</p>{% endif %}
+  {% if expired_web %}
+  <form class="notice" method="post" action="{{ root }}" data-search>{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ revision }}">
+    这次会话未保存联网结果，搜索条件已保留。{% if online %}<button name="action" value="refresh">重新搜索</button>{% else %}启用联网后可重新搜索。{% endif %}
+  </form>
+  {% endif %}
+  {% if web.status == "failed" %}<p class="notice">联网搜索暂时失败，已保留本地结果。刷新结果可重试。</p>
+  {% elif web.status == "limited" %}<p class="notice">联网搜索额度已用完，仅显示本地结果。</p>
+  {% elif web.status == "disabled" %}<p>本次仅查询本地岗位。</p>{% endif %}
+</div>

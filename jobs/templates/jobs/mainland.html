@@ -1,0 +1,7 @@
+{% extends "jobs/base.html" %}{% block content %}
+<section class="hero"><h1>中国大陆招聘入口</h1><div class="intro"><p>选择城市服务或企业官网，前往原站查询和申请。以下入口未计入可搜索的在招岗位。</p></div>
+<div class="quick"><a class="tag" href="/china/">搜索大陆岗位 →</a><a class="tag" href="#public">公共服务与平台</a><a class="tag" href="#domestic">国内企业</a><a class="tag" href="#global">跨国企业</a></div></section>
+<section id="public"><div class="results-head"><h2>公共服务与招聘平台</h2></div>{% include "jobs/links.html" with links=public %}</section>
+<section id="domestic"><div class="results-head"><h2>国内企业官网</h2></div>{% include "jobs/links.html" with links=domestic %}</section>
+<section id="global"><div class="results-head"><h2>跨国企业中国区</h2></div><p>请在企业招聘页选择 China 或对应城市。部分入口会跳转到企业自有招聘系统。</p><br>{% include "jobs/links.html" with links=enterprises %}</section>
+{% endblock %}

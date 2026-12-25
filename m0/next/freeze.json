@@ -1,0 +1,43 @@
+{
+  "at": "2026-12-24T18:43:14.906787+00:00",
+  "rules": {
+    "m0/next/benchmark.py": "2c063db13817acb25972b67cf2d6ef4b3b7de785284011c69893be59ac686590",
+    "m0/next/queries.csv": "2daf0f14c72eeaf6a128487a71703de504dcdd56028e6cb52734732905f3b42e",
+    "m0/next/exclusions.txt": "0a5c5761fb60d7fe643f4670ab369c4353620e76d1f998f0be128d50d36b3461",
+    "m0/next/pairs.py": "8eea3501a17889c35bcb43d2e7628b3f4186368dea2cb44b2969cf86d09f8aa8",
+    "m0/next/prior_pairs.txt": "c5f0235ba5be4c9ad2b0cda22925ac51392c5addcd47db4db9037801f5f027ab",
+    "m0/next/entry_checks.json": "4d113adec5790fbd4a49df12f75991586d737452bfa906cb6829ffc3dc90749c",
+    "m0/next/releases.json": "1fa0f1db10c4c7af69e95a313b3f2d350d7fb1d52fa61a2ff16c9680c933e4b4",
+    "jobs/search.py": "16e0466a54d24c954db25a344c954666ca8df72443768e36cfa1483d61ffcdf7",
+    "jobs/ranking.py": "17663f395b705812a406ce357f379b0eecb09f5e2c4a23c7cc5de945a429e3c2",
+    "jobs/matching.py": "7134dbbeb72e5beffed31ec2e260898e072c1a7d6b1f8314a6ea682d06144dea",
+    "jobs/facts.py": "92764b0efc43fb347d65dffbabc746975fed69005a7760c716e6a97bc387e53e",
+    "jobs/natural.py": "7fe2dfd184d7498601c4a8d5180ed03e5ce2f7a8873f2b12d6ec42169a493af6",
+    "jobs/contracts.py": "cd8a03ec33ce3f562a000c082132ff5468cb55baf8984fb41e55e58ec1eb6f04",
+    "jobs/lifecycle.py": "45d8175af0b5147f0241a4a576767745e582991ac5fc7f9b42d4fbee6d26869a",
+    "jobs/stapply.py": "c693abac8bd3b4d59c65266e0f4ec4b8e88ca51bb7f8212125e2f3a40553470f",
+    "jobs/openjobdata.py": "c823b754503a6d36d04a3235da9410e89210f53ec26c9bded1d5a095eab76042",
+    "jobs/approvals.py": "e3f52b1da6839a228e78e1bfa9c1a5d5ff8099e45970796f01f7fa30d09dc292",
+    "jobs/yubhub.py": "e50554e0bc3f81aaba36c55e7b449d8756b79fc99fa3b50494403f67c7a273fa",
+    "jobs/partners.py": "58285262448eb848aa3bd391b7240a43bc2fa96ce2a6e93eab34f46dfc376e0a",
+    "jobs/ingestion.py": "ad37ed7fbd0ae019777a18cee0fb934787375807f5e549b66071b43066cbb30d",
+    "m0/blind/evaluate.py": "8da194ca56bd5ba84970d44cd0c56f9fb73cdcbf4f65897d85daafb6a4ff5bc2",
+    "m0/blind/pairs.py": "935f6e6bdfa76c3914e7ad8a996ffc70cc7e585bf8aa2e1f575c030621cbc32a",
+    "m0/blind/pairs.json": "5c3a3e79835168e38b246e55d1af9615f7afbd0835192d257ec47f7234395621",
+    "m0/blind/confirm.json": "ff2e0846ed765fe5f80a2ee7f0fd20299e69682552fcac2357a8c70aacf05acf",
+    "m0/entries_m5.json": "3cac4970b0936452b2c6dcaa12f548a50de6524fffdfe1c7f9fd7dc07f41859d",
+    "m0/next/collect.py": "ce02d278507a9889fa2aa45f4e50c5448d537dd4162b6b269ab3c3f029a368aa"
+  },
+  "inputs": {
+    "tech-jobs": [
+      "65c6f88fe68ba36a4f29301c5af2eb9a5edf1957",
+      48962572,
+      "12c8391439d58ce24698c17e88b7c63bcccfdfbf7a1001cafce55a663c084a1e"
+    ],
+    "remote-jobs": [
+      "3f2adbf5a124264972a8e666a39a33216353de36",
+      31495237,
+      "c377fe06e16948391b83454844860c4b94e1864d23069b71de0759962d475e11"
+    ]
+  }
+}

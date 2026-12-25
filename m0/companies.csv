@@ -1,0 +1,41 @@
+seed,name,provider,site,sector
+BJ,Cloudflare,gh,cloudflare,互联网
+BJ,Sensor Tower,ash,sensor-tower,数据分析
+BJ,Moloco,gh,moloco,广告
+BJ,Fusion Worldwide,gh,fusionworldwide,供应链
+BJ,Canonical,gh,canonical,软件
+BJ,BJAK,ash,bjakcareer,金融科技
+BJ,Conviva,gh,conviva,数据分析
+BJ,Xsolla,lever,xsolla,游戏
+BJ,百度,portal,https://talent.baidu.com/,互联网
+BJ,字节跳动,portal,https://jobs.bytedance.com/,互联网
+SH,Flexport,gh,flexport,物流
+SH,Kong,ash,kong,软件
+SH,Overview,ash,overview,制造
+SH,Quince,gh,quince,零售
+SH,Castrol,gh,castrol,制造
+SH,Veeva,lever,veeva,软件
+SH,e.l.f. Beauty,lever,elfbeauty,零售
+SH,Commodity Supplies,gh,commoditysupplies,物流
+SH,蔚来,portal,https://www.nio.cn/careers,汽车
+SH,腾讯,portal,https://careers.tencent.com/,互联网
+US,Stripe,gh,stripe,金融科技
+US,Airbnb,gh,airbnb,旅游
+US,Datadog,gh,datadog,软件
+US,Discord,gh,discord,互联网
+US,SpaceX,gh,spacex,制造
+US,DoorDash,gh,doordashusa,物流
+US,Anduril,gh,andurilindustries,制造
+US,GitLab,gh,gitlab,软件
+US,Figma,gh,figma,设计
+US,Reddit,gh,reddit,互联网
+US,Anthropic,gh,anthropic,软件
+US,Notion,ash,notion,软件
+US,Linear,ash,linear,软件
+US,OpenAI,ash,openai,软件
+US,Ramp,ash,ramp,金融科技
+US,PostHog,ash,posthog,数据分析
+US,Palantir,lever,palantir,软件
+US,Spotify,lever,spotify,音乐科技
+US,Zoox,lever,zoox,汽车
+US,Plaid,lever,plaid,金融科技

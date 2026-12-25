@@ -1,0 +1,31 @@
+{
+  "at": "2026-12-24T15:55:18.546010+00:00",
+  "pages": [
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 15:55:18 GMT",
+      "age": "4301",
+      "bytes": 124701,
+      "count": 20
+    }
+  ],
+  "error": "ValueError",
+  "seconds": 0.359,
+  "health": {
+    "key": "himalayas",
+    "allowed": true,
+    "paused": false,
+    "checked": "2026-12-24 14:52:10.134599+00:00",
+    "valid": 0,
+    "runs": 6,
+    "successful": 4,
+    "limited": 0,
+    "expired_cache": 1,
+    "parse_or_schema_failures": 1,
+    "duplicate_ratio": null,
+    "missing_pct": {},
+    "alerts": [
+      "two_failures"
+    ]
+  }
+}

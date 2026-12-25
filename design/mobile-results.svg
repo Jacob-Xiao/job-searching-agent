@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844" xml:lang="zh-CN" role="img" aria-labelledby="page-title page-desc">
+  <title id="page-title">寻岗 · 手机搜索结果</title>
+  <desc id="page-desc">当前搜索的本地岗位分为符合与需确认两组。联网结果另列，底部保留追加条件入口。（示例数据，静态设计稿）</desc>
+  <defs>
+    <style>text { font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; }</style>
+    <filter id="lift" x="-15%" y="-50%" width="130%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#172528" flood-opacity=".065"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.1" flood-color="#172528" flood-opacity=".04"/>
+    </filter>
+    <g id="icon-menu"><path d="M3 6.5h18M3 12h18M3 17.5h12"/></g>
+    <g id="icon-addFolder"><path d="M2.5 6.5a2 2 0 0 1 2-2H10l2.2 2.6h7.3a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2ZM9 13.5h6M12 10.5v6"/></g>
+    <g id="icon-more"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.4"/></g>
+    <g id="icon-filter"><circle cx="9" cy="7" r="2.6"/><circle cx="15" cy="17" r="2.6"/><path d="M3 7h3.4m5.2 0H21M3 17h9.4m5.2 0H21"/></g>
+    <g id="icon-sort"><path d="M7 20V4M3 8l4-4 4 4m6-4v16m-4-4 4 4 4-4"/></g>
+    <g id="icon-checked"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.8 5.6-5.6" stroke-width="2"/></g>
+    <g id="icon-info"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4" stroke-width="2.1"/></g>
+    <g id="icon-down"><path d="m6 9 6 6 6-6"/></g>
+    <g id="icon-send"><path d="M12 20V4M5 11l7-7 7 7" stroke-width="2.15"/></g>
+  </defs>
+  <rect x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+  <g id="top-bar">
+    <use xlink:href="#icon-menu" transform="translate(18.5 21.5) scale(0.875)" fill="none" stroke="#202124" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="60" y="38" font-size="17" fill="#202124" font-weight="600">Python 后端</text>
+    <use xlink:href="#icon-addFolder" transform="translate(272 23) scale(0.75)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="297" y="37" font-size="14" fill="#202124" font-weight="500">保存</text>
+    <use xlink:href="#icon-more" transform="translate(349.5 21.5) scale(0.875)" fill="none" stroke="#202124" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- 窄屏默认摘要显示城市和薪资。展开筛选显示原始条件和放宽试算，返回列表保留滚动位置。 -->
+  <g id="filters">
+    <title>展开可查看全部四个条件。</title>
+    <rect x="20" y="66" width="86" height="34" rx="10" fill="#F2F3F4"/>
+    <use xlink:href="#icon-filter" transform="translate(30 75) scale(0.66667)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="88" font-size="13.5" fill="#202124" font-weight="500">筛选 4</text>
+    <rect x="113" y="66" width="92" height="34" rx="10" fill="#F2F3F4"/>
+    <text x="159" y="88" font-size="13.5" fill="#494D52" text-anchor="middle">上海或杭州</text>
+    <rect x="212" y="66" width="158" height="34" rx="10" fill="#F2F3F4"/>
+    <text x="291" y="88" font-size="13.5" fill="#494D52" text-anchor="middle">月基本工资 ≥ ¥25,000</text>
+  </g>
+  <!-- home.html · 本地数字使用 total。联网数字只取 web.items 长度，在独立页签显示原站链接与索引日期。失败或额度受限时显示状态，有结果的分组优先展示。 -->
+  <g id="source-tabs">
+    <title>联网结果是独立的原站链接，未计入本地岗位，也不参与收藏与复查。</title>
+    <text x="20" y="141" font-size="15" fill="#202124" font-weight="600">本地岗位</text>
+    <text x="88" y="141" font-size="14" fill="#494D52" font-weight="600">5</text>
+    <text x="125" y="141" font-size="15" fill="#64686E">联网结果</text>
+    <text x="193" y="141" font-size="14" fill="#64686E">6</text>
+    <use xlink:href="#icon-sort" transform="translate(304 128) scale(0.66667)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="370" y="141" font-size="13.5" fill="#494D52" text-anchor="end">相关度</text>
+    <path d="M0 162.5H390" fill="none" stroke="#E8E9EB" stroke-width="1"/>
+    <rect x="20" y="160" width="77" height="2.5" rx="1.25" fill="#202124"/>
+  </g>
+  <!-- item.html · matches 和 uncertain 沿用服务端顺序与分页。较长的标题可换行，保留薪资币种、周期和口径。用 funnel.conflicts 展开排除原因。 -->
+  <g id="jobs">
+    <use xlink:href="#icon-checked" transform="translate(19.5 180.5) scale(0.70833)" fill="none" stroke="#08755B" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="43" y="194" font-size="14" fill="#08755B" font-weight="600">符合  3</text>
+    <g id="match-1">
+      <rect x="20" y="233.5" width="38" height="38" rx="11" fill="#D6EBE4"/>
+      <text x="39" y="258.5" font-size="17" fill="#156754" font-weight="600" text-anchor="middle">云</text>
+      <text x="71" y="248.5" font-size="15.5" fill="#202124" font-weight="600">Python 后端工程师</text>
+      <text x="71" y="272.5" font-size="13" fill="#64686E">云岫科技  ·  上海  ·  现场办公</text>
+      <text x="370" y="248.5" font-size="13" fill="#202124" font-weight="600" text-anchor="end">26–35K/月</text>
+    </g>
+    <g id="match-2">
+      <path d="M72 383.5H370" fill="none" stroke="#EDEEF0" stroke-width="1"/>
+      <rect x="20" y="320.5" width="38" height="38" rx="11" fill="#E7EBF9"/>
+      <text x="39" y="345.5" font-size="17" fill="#465EA0" font-weight="600" text-anchor="middle">松</text>
+      <text x="71" y="335.5" font-size="15.5" fill="#202124" font-weight="600">高级后端工程师</text>
+      <text x="71" y="359.5" font-size="13" fill="#64686E">松石数据  ·  杭州  ·  混合办公</text>
+      <text x="370" y="335.5" font-size="13" fill="#202124" font-weight="600" text-anchor="end">30–42K/月</text>
+    </g>
+    <g id="match-3">
+      <rect x="20" y="407.5" width="38" height="38" rx="11" fill="#F4E8D9"/>
+      <text x="39" y="432.5" font-size="17" fill="#925A2A" font-weight="600" text-anchor="middle">序</text>
+      <text x="71" y="422.5" font-size="15.5" fill="#202124" font-weight="600">后端开发工程师</text>
+      <text x="71" y="446.5" font-size="13" fill="#64686E">序光智能  ·  上海  ·  现场办公</text>
+      <text x="370" y="422.5" font-size="13" fill="#202124" font-weight="600" text-anchor="end">25–32K/月</text>
+    </g>
+    <use xlink:href="#icon-info" transform="translate(19.5 489.5) scale(0.70833)" fill="none" stroke="#996014" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="43" y="503" font-size="14" fill="#996014" font-weight="600">需确认  2</text>
+    <g id="uncertain-4">
+      <path d="M72 605.5H370" fill="none" stroke="#EDEEF0" stroke-width="1"/>
+      <rect x="20" y="542.5" width="38" height="38" rx="11" fill="#EBE7F8"/>
+      <text x="39" y="567.5" font-size="17" fill="#695499" font-weight="600" text-anchor="middle">渡</text>
+      <text x="71" y="557.5" font-size="15.5" fill="#202124" font-weight="600">Python 后端工程师</text>
+      <text x="71" y="581.5" font-size="13" fill="#64686E">渡川科技  ·  上海  ·  混合办公</text>
+      <text x="370" y="557.5" font-size="13" fill="#996014" font-weight="600" text-anchor="end">20–30K/月</text>
+    </g>
+    <g id="uncertain-5">
+      <rect x="20" y="629.5" width="38" height="38" rx="11" fill="#E2EDE1"/>
+      <text x="39" y="654.5" font-size="17" fill="#486947" font-weight="600" text-anchor="middle">青</text>
+      <text x="71" y="644.5" font-size="15.5" fill="#202124" font-weight="600">后端工程师</text>
+      <text x="71" y="668.5" font-size="13" fill="#64686E">青禾网络  ·  杭州  ·  现场办公</text>
+      <text x="370" y="644.5" font-size="13" fill="#996014" font-weight="500" text-anchor="end">薪资待核实</text>
+    </g>
+    <text x="20" y="720" font-size="13" fill="#6B7076">已排除 7 个岗位</text>
+    <use xlink:href="#icon-down" transform="translate(116 708) scale(0.58333)" fill="none" stroke="#6B7076" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M0 734.5H390" fill="none" stroke="#E8E9EB" stroke-width="1"/>
+  <!-- controls.html · 提交 edit、revision 和 text。保留原条件，底部输入框固定，列表末尾留出同等高度。联网提示根据启用状态显示。 -->
+  <g id="refine-search">
+    <title>沿用已有搜索条件，提交后更新结果。筛选按钮打开当前条件，移除前先试算。</title>
+    <rect x="16" y="750" width="358" height="54" rx="19" fill="#FFFFFF" stroke="#D7D9DC" filter="url(#lift)"/>
+    <use xlink:href="#icon-filter" transform="translate(32.5 767.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M61.5 768V786" fill="none" stroke="#DDDFE1" stroke-width="1"/>
+    <text x="75" y="782" font-size="14" fill="#6B7076">追加条件，例如“只看上海”</text>
+    <circle cx="347" cy="777" r="17" fill="#1F2022"/>
+    <use xlink:href="#icon-send" transform="translate(337 767) scale(0.83333)" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="195" y="829" font-size="12.5" fill="#6B7076" text-anchor="middle">DeepSeek 会收到关键词和职位标题，请勿填个人信息</text>
+  </g>
+</svg>

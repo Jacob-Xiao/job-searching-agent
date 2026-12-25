@@ -1,0 +1,313 @@
+{
+  "started": "2026-12-24T18:38:57.441535+00:00",
+  "attribution": "Data by YubHub (https://yubhub.co)",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "filtered, normalized and aggregated",
+  "cities": {
+    "beijing": {
+      "url": "https://feeds.yubhub.co/facet/city/beijing.json",
+      "rights_ok": true,
+      "shape_ok": true,
+      "returned": 100,
+      "raw_modes": {
+        "unknown": 71,
+        "onsite": 16,
+        "remote": 2,
+        "hybrid": 11
+      },
+      "eligible_address_and_link": 94,
+      "delta": {
+        "prior_valid": 94,
+        "same_id": 94,
+        "new_to_sample": 0,
+        "absent_from_page": 0,
+        "changed_payload": 19
+      },
+      "checked": "2026-12-24T18:38:58.316496+00:00",
+      "accepted": 94,
+      "unique_links": 94,
+      "opportunities": 94,
+      "companies": 29,
+      "with_skills": 93,
+      "modes": {
+        "unknown": 67,
+        "onsite": 16,
+        "hybrid": 11
+      },
+      "domains": {
+        "job-boards.greenhouse.io": 4,
+        "portal.careers.hsbc.com": 22,
+        "icon.wd3.myworkdayjobs.com": 13,
+        "fortrea.wd1.myworkdayjobs.com": 11,
+        "iqvia.wd1.myworkdayjobs.com": 7,
+        "jobs.smartrecruiters.com": 5,
+        "visa.wd5.myworkdayjobs.com": 5,
+        "hp.wd5.myworkdayjobs.com": 4,
+        "paypal.wd1.myworkdayjobs.com": 1,
+        "lseg.wd3.myworkdayjobs.com": 2,
+        "hpe.wd5.myworkdayjobs.com": 1,
+        "spgi.wd5.myworkdayjobs.com": 1,
+        "pfizer.wd1.myworkdayjobs.com": 9,
+        "autodesk.wd1.myworkdayjobs.com": 1,
+        "nvidia.wd5.myworkdayjobs.com": 1,
+        "thomsonreuters.wd5.myworkdayjobs.com": 1,
+        "transperfect.wd5.myworkdayjobs.com": 1,
+        "cisco.wd5.myworkdayjobs.com": 1,
+        "jobs.ashbyhq.com": 1,
+        "hitachi.wd1.myworkdayjobs.com": 1,
+        "db.wd3.myworkdayjobs.com": 1,
+        "shell.wd3.myworkdayjobs.com": 1
+      },
+      "title_only": {
+        "BJ-SE": {
+          "all": 1,
+          "confirmed_local": 1
+        },
+        "BJ-BE": {
+          "all": 0,
+          "confirmed_local": 0
+        },
+        "BJ-DA": {
+          "all": 0,
+          "confirmed_local": 0
+        },
+        "BJ-PM": {
+          "all": 2,
+          "confirmed_local": 1
+        },
+        "BJ-SA": {
+          "all": 3,
+          "confirmed_local": 1
+        },
+        "BJ-BD": {
+          "all": 0,
+          "confirmed_local": 0
+        },
+        "BJ-CS": {
+          "all": 1,
+          "confirmed_local": 1
+        },
+        "BJ-OP": {
+          "all": 3,
+          "confirmed_local": 0
+        },
+        "BJ-SC": {
+          "all": 2,
+          "confirmed_local": 1
+        },
+        "BJ-QA": {
+          "all": 0,
+          "confirmed_local": 0
+        }
+      }
+    },
+    "shanghai": {
+      "url": "https://feeds.yubhub.co/facet/city/shanghai.json",
+      "rights_ok": true,
+      "shape_ok": true,
+      "returned": 100,
+      "raw_modes": {
+        "onsite": 15,
+        "hybrid": 15,
+        "remote": 4,
+        "unknown": 66
+      },
+      "eligible_address_and_link": 92,
+      "delta": {
+        "prior_valid": 92,
+        "same_id": 92,
+        "new_to_sample": 0,
+        "absent_from_page": 0,
+        "changed_payload": 21
+      },
+      "checked": "2026-12-24T18:38:59.127063+00:00",
+      "accepted": 92,
+      "unique_links": 92,
+      "opportunities": 92,
+      "companies": 28,
+      "with_skills": 92,
+      "modes": {
+        "onsite": 12,
+        "unknown": 66,
+        "hybrid": 14
+      },
+      "domains": {
+        "jobs.ashbyhq.com": 5,
+        "pfizer.wd1.myworkdayjobs.com": 6,
+        "thomsonreuters.wd5.myworkdayjobs.com": 1,
+        "portal.careers.hsbc.com": 30,
+        "shell.wd3.myworkdayjobs.com": 3,
+        "iqvia.wd1.myworkdayjobs.com": 13,
+        "job-boards.greenhouse.io": 8,
+        "logitech.wd5.myworkdayjobs.com": 3,
+        "lseg.wd3.myworkdayjobs.com": 2,
+        "fortrea.wd1.myworkdayjobs.com": 7,
+        "hp.wd5.myworkdayjobs.com": 4,
+        "visa.wd5.myworkdayjobs.com": 2,
+        "icon.wd3.myworkdayjobs.com": 2,
+        "db.wd3.myworkdayjobs.com": 1,
+        "hoganlovells.wd3.myworkdayjobs.com": 1,
+        "nvidia.wd5.myworkdayjobs.com": 3,
+        "accenture.wd103.myworkdayjobs.com": 1
+      },
+      "title_only": {
+        "SH-SE": {
+          "all": 3,
+          "confirmed_local": 3
+        },
+        "SH-BE": {
+          "all": 0,
+          "confirmed_local": 0
+        },
+        "SH-DA": {
+          "all": 1,
+          "confirmed_local": 0
+        },
+        "SH-PM": {
+          "all": 2,
+          "confirmed_local": 1
+        },
+        "SH-SA": {
+          "all": 6,
+          "confirmed_local": 3
+        },
+        "SH-BD": {
+          "all": 1,
+          "confirmed_local": 0
+        },
+        "SH-CS": {
+          "all": 0,
+          "confirmed_local": 0
+        },
+        "SH-OP": {
+          "all": 5,
+          "confirmed_local": 2
+        },
+        "SH-SC": {
+          "all": 1,
+          "confirmed_local": 1
+        },
+        "SH-QA": {
+          "all": 2,
+          "confirmed_local": 0
+        }
+      }
+    },
+    "hangzhou": {
+      "url": "https://feeds.yubhub.co/facet/city/hangzhou.json",
+      "rights_ok": true,
+      "shape_ok": true,
+      "returned": 17,
+      "raw_modes": {
+        "unknown": 12,
+        "hybrid": 2,
+        "onsite": 3
+      },
+      "eligible_address_and_link": 17,
+      "delta": {
+        "prior_valid": 17,
+        "same_id": 17,
+        "new_to_sample": 0,
+        "absent_from_page": 0,
+        "changed_payload": 1
+      },
+      "checked": "2026-12-24T18:39:00.097493+00:00",
+      "accepted": 17,
+      "unique_links": 17,
+      "opportunities": 17,
+      "companies": 8,
+      "with_skills": 16,
+      "modes": {
+        "unknown": 12,
+        "hybrid": 2,
+        "onsite": 3
+      },
+      "domains": {
+        "portal.careers.hsbc.com": 4,
+        "icon.wd3.myworkdayjobs.com": 2,
+        "hp.wd5.myworkdayjobs.com": 1,
+        "jobs.ashbyhq.com": 1,
+        "pfizer.wd1.myworkdayjobs.com": 7,
+        "3m.wd1.myworkdayjobs.com": 1,
+        "fortrea.wd1.myworkdayjobs.com": 1
+      }
+    },
+    "shenzhen": {
+      "url": "https://feeds.yubhub.co/facet/city/shenzhen.json",
+      "rights_ok": true,
+      "shape_ok": true,
+      "returned": 99,
+      "raw_modes": {
+        "unknown": 84,
+        "onsite": 11,
+        "hybrid": 2,
+        "remote": 2
+      },
+      "eligible_address_and_link": 93,
+      "delta": {
+        "prior_valid": 94,
+        "same_id": 93,
+        "new_to_sample": 0,
+        "absent_from_page": 1,
+        "changed_payload": 11
+      },
+      "checked": "2026-12-24T18:39:00.871822+00:00",
+      "accepted": 93,
+      "unique_links": 90,
+      "opportunities": 90,
+      "companies": 21,
+      "with_skills": 93,
+      "modes": {
+        "unknown": 82,
+        "onsite": 9,
+        "hybrid": 2
+      },
+      "domains": {
+        "hp.wd5.myworkdayjobs.com": 2,
+        "razer.wd3.myworkdayjobs.com": 3,
+        "jobs.ashbyhq.com": 6,
+        "job-boards.greenhouse.io": 6,
+        "pfizer.wd1.myworkdayjobs.com": 5,
+        "nvidia.wd5.myworkdayjobs.com": 23,
+        "jobs.workable.com": 8,
+        "hkex.wd3.myworkdayjobs.com": 20,
+        "cisco.wd5.myworkdayjobs.com": 2,
+        "portal.careers.hsbc.com": 13,
+        "logitech.wd5.myworkdayjobs.com": 2,
+        "jobs.lever.co": 2,
+        "jobs.smartrecruiters.com": 1
+      }
+    },
+    "guangzhou": {
+      "url": "https://feeds.yubhub.co/facet/city/guangzhou.json",
+      "rights_ok": true,
+      "shape_ok": true,
+      "returned": 100,
+      "raw_modes": {
+        "unknown": 100
+      },
+      "eligible_address_and_link": 100,
+      "delta": {
+        "prior_valid": 100,
+        "same_id": 100,
+        "new_to_sample": 0,
+        "absent_from_page": 0,
+        "changed_payload": 72
+      },
+      "checked": "2026-12-24T18:39:01.842861+00:00",
+      "accepted": 100,
+      "unique_links": 77,
+      "opportunities": 77,
+      "companies": 9,
+      "with_skills": 100,
+      "modes": {
+        "unknown": 100
+      },
+      "domains": {
+        "portal.careers.hsbc.com": 97,
+        "hp.wd5.myworkdayjobs.com": 1,
+        "icon.wd3.myworkdayjobs.com": 2
+      }
+    }
+  }
+}

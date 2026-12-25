@@ -1,0 +1,12 @@
+<section popover id="sources" class="panel">
+  <div class="panel-title"><h2>来源状态</h2><button class="icon-only" popovertarget="sources" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  {% if china %}<p>城市与企业招聘列表可能共用分发渠道。申请以雇主原站为准。</p>
+  <div class="credit"><span><a href="https://yubhub.co/" target="_blank" rel="noopener noreferrer">Data by YubHub (https://yubhub.co)</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>　/　<a href="https://www.stapply.ai/terms" rel="noreferrer" target="_blank">Stapply · CC0</a>　/　<a href="https://jobsweep.works/" rel="noreferrer">JobSweep</a>　/　<a href="https://huggingface.co/datasets/cleanfeeds/tech-jobs-daily" rel="noreferrer">CleanFeeds</a>、<a href="https://huggingface.co/datasets/storesignalhq/fresh-jobs-sample" rel="noreferrer">StoreSignal fresh jobs sample</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>　/　<a href="https://huggingface.co/datasets/scholarweave/Jobs-Dataset-v2" rel="noreferrer">OpenJobData</a> · <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noreferrer">Apache 2.0</a> · 已筛选并规范化字段</span><a href="/mainland/">更多招聘入口 →</a></div>
+  {% elif live %}<p>远程岗位仅预览 Himalayas 公开缓存。请向雇主核实聘用资格。</p>{% endif %}
+  <h3>本地缓存 · {{ sources|length }} 个入口</h3>
+  {% for s in sources %}
+  <div class="source-row"><span>{{ s.name }} · {{ s.count }} 个</span><small>
+    {% if s.last_check %}{{ s.last_check|slice:":10" }}{% endif %}{% if s.paused %} 已暂停更新{% endif %}{% if s.temporary %} 仅临时{% endif %}{% if s.degraded %} 更新失败{% endif %}
+  </small></div>
+  {% empty %}<p>当前没有可用的本地来源。</p>{% endfor %}
+</section>

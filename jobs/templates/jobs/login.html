@@ -1,0 +1,21 @@
+{% extends "jobs/base.html" %}
+{% block content %}
+<section class="login">
+  <h1>登录我的求职</h1>
+  <p>使用本机账号查看搜索会话和收藏。首次使用请先按项目 README 创建本机账号。</p>
+  {% if not user.is_authenticated %}
+  {% if sessions or favorite_count %}
+  <div class="login-merge">
+    <strong><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>登录后自动合并</strong>
+    此浏览器的 {% if sessions %}{{ sessions|length }} 个会话{% if favorite_count %}和 {% endif %}{% endif %}{% if favorite_count %}{{ favorite_count }} 个收藏{% endif %}将合并到账号。
+    <span>{% if sessions %}同名会话分别保留，已保存的联网结果不变。{% endif %}{% if favorite_count %}重复收藏只留一份。{% endif %}</span>
+  </div>
+  {% endif %}
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{% if next %}{{ next }}{% elif sessions and not user.is_authenticated %}{{ sessions.0.root }}{% if sessions.0.web_at %}?channel=web{% endif %}{% elif favorite_count %}/library/favorites/{% endif %}">
+    <button>登录</button>
+  </form>
+</section>
+{% endblock %}

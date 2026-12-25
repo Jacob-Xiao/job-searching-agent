@@ -1,0 +1,47 @@
+<div id="web">
+  <section class="web-results" aria-label="联网搜索结果">
+    {% if web.platforms %}<a class="platform-link" href="#platforms">查看分站统计 ↓</a>{% endif %}
+    {% if web.items or web.status == "empty" %}
+    <p class="hint"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg><span>{% if persistent and web_at %}<time datetime="{{ web_at|date:'c' }}">{{ web_at|date:"Y-m-d H:i" }}</time> 搜索 · {% endif %}仅核对职位和城市。薪资、经验和在招状态请到原站确认。</span></p>
+    {% endif %}
+    {% if web.items %}
+    {% for job in web_cards %}
+    <div class="web-card">
+      <a class="web-entry" href="{{ job.url }}" target="_blank" rel="noopener noreferrer">
+        <strong>{{ job.title }} <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg></strong>
+        {% if job.company %}<small>{{ job.company }}</small>{% endif %}
+        <small>{% if job.location %}{{ job.location }} · {% endif %}{{ job.source }} · {{ job.page_date }} 索引</small>
+        {% if job.verified %}<span class="verified"><svg class="ic" aria-hidden="true"><use href="#i-checked"/></svg>已核对原站详情</span>{% else %}<span class="pending"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>原站详情待核实</span>{% endif %}
+      </a>
+      {% if persistent %}
+      <form data-bookmark action="/library/favorites/" method="post">{% csrf_token %}
+        <input type="hidden" name="search" value="{{ id }}"><input type="hidden" name="stamp" value="{{ snapshot }}">
+        <input type="hidden" name="url" value="{{ job.url }}"><input type="hidden" name="kind" value="web">
+        <input type="hidden" name="id" value="{{ job.bookmark|default:'' }}">
+        <input type="hidden" name="action" value="{% if job.bookmark %}remove{% else %}add{% endif %}">
+        <button class="bookmark" aria-pressed="{{ job.bookmark|yesno:'true,false' }}"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg><span>{% if job.bookmark %}已收藏{% else %}收藏{% endif %}</span></button>
+      </form>
+      {% endif %}
+      {% for alt in job.alternatives %}<a class="alternate" href="{{ alt.url }}" target="_blank" rel="noopener noreferrer">同岗入口 · {{ alt.source }} ↗</a>{% endfor %}
+    </div>
+    {% endfor %}
+    {% else %}<p class="empty">{% if web.status == "empty" %}未找到符合关键词的单个职位页面。{% elif web.status == "limited" %}联网搜索额度已用完。{% else %}联网暂时不可用，请稍后刷新。{% endif %}</p>{% endif %}
+  </section>
+  {% if web.platforms %}
+  <section id="platforms" tabindex="-1" aria-label="各平台搜索统计">
+    <h2>分站统计 <small>{{ web.platforms|length }} 个平台</small></h2>
+    <p>搜索时近 30 天共返回 {{ web_total }} 条网页，合并和过滤后展示 {{ web.items|length }} 个职位。</p>
+    <small>{% if web.semantic %}DeepSeek 语义识别 + 关键词{% else %}关键词识别{% endif %}</small>
+    <div class="table-scroll" tabindex="0">
+    <table>
+    <thead><tr><th>平台</th><th>返回</th><th>核验尝试</th><th>展示</th><th>已核对</th><th>过滤原因与状态</th></tr></thead>
+    <tbody>{% for site in web.platforms %}
+    <tr><th scope="row">{{ site.name }}</th><td>{{ site.returned }}</td><td>{{ site.attempted }}</td><td>{{ site.shown }}</td><td>{{ site.verified }}</td>
+    <td>{% for reason,count in site.reasons.items %}<span>{{ reason }} {{ count }}</span>{% empty %}{{ site.state }}{% endfor %}</td></tr>
+    {% endfor %}</tbody></table>
+    </div>
+    <small>返回数包含列表页。核验尝试统计所有通过初筛的单岗链接，含访问失败和后续被过滤的岗位。已核对仅统计展示中原站标题和所选城市核对一致的岗位。重复岗位保留其他来源链接。</small>
+    <p>日期来自搜索索引，可能与岗位发布日期不同。收藏仅保存职位信息和链接，不自动复查。</p>
+  </section>
+  {% endif %}
+</div>

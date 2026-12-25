@@ -1,0 +1,2268 @@
+{
+  "start": "2026-12-24T08:51:59.961046+00:00",
+  "inputs": {
+    "companies.csv": "022e30d3e4c55dd9726877c9dfe41cb8cffcbff056fabb198b3bec45f1854a21",
+    "queries.csv": "186065c9d096801d15f0e0ef5fbb79eb933329528b145fb065f9fb39d97fcf8a"
+  },
+  "sources": [
+    {
+      "kind": "gh",
+      "name": "Cloudflare",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/cloudflare/jobs?content=true",
+      "time": "2026-12-24T08:51:59+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:00 GMT",
+      "age": null,
+      "bytes": 9771663,
+      "digest": "02f570adabde31fbedb477365e00796efe90bd248cfcc744db6ed0cf023ae47e",
+      "ms": 545,
+      "rows": 544,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "d84ba45d154c7707914980fa800274c7ae533df67f75edd7f5011b3df2c099ee",
+      "stats": {
+        "n": 544,
+        "title": 544,
+        "place": 544,
+        "body": 544,
+        "pay": 0,
+        "years": 349,
+        "skill": 388,
+        "size": 0,
+        "link": 544,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 2
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Moloco",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/moloco/jobs?content=true",
+      "time": "2026-12-24T08:52:02+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:02 GMT",
+      "age": null,
+      "bytes": 703319,
+      "digest": "0495dfc3aa2bb4bd6ceb995cb50f77ae4c637cf2f94225e641730e24d61fd858",
+      "ms": 518,
+      "rows": 45,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "d7df95ca60ead79d6b84c86452bc59b38fc21fce041f0fdae666997cc7748786",
+      "stats": {
+        "n": 45,
+        "title": 45,
+        "place": 45,
+        "body": 45,
+        "pay": 0,
+        "years": 36,
+        "skill": 19,
+        "size": 0,
+        "link": 45,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 2,
+        "SH": 0,
+        "US": 34,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Fusion Worldwide",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/fusionworldwide/jobs?content=true",
+      "time": "2026-12-24T08:52:04+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:04 GMT",
+      "age": null,
+      "bytes": 385738,
+      "digest": "bdd21942ffd96773ff27ea5a387a60047532054137366d3ff451bd6a9db14dc6",
+      "ms": 224,
+      "rows": 33,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "d33d23066162bb4cc14dfa9fff2138a6bbdfb9500bd3e574f3e17d395096a10c",
+      "stats": {
+        "n": 33,
+        "title": 33,
+        "place": 33,
+        "body": 33,
+        "pay": 0,
+        "years": 30,
+        "skill": 8,
+        "size": 0,
+        "link": 33,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 1,
+        "SH": 0,
+        "US": 8,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Canonical",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/canonical/jobs?content=true",
+      "time": "2026-12-24T08:52:05+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:05 GMT",
+      "age": null,
+      "bytes": 3575356,
+      "digest": "bbb04c03242c2527a86ca4477ed9788e04f825e864ffc2af4f67e06a3794c820",
+      "ms": 311,
+      "rows": 319,
+      "full": true,
+      "filtered": 1,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "b5edacf2546abaf0ac40fdd7b3052e7bc6ec301fc9c2b776d556bc583a781616",
+      "stats": {
+        "n": 318,
+        "title": 318,
+        "place": 318,
+        "body": 318,
+        "pay": 0,
+        "years": 27,
+        "skill": 258,
+        "size": 0,
+        "link": 318,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 9,
+        "SH": 1,
+        "US": 0,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Conviva",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/conviva/jobs?content=true",
+      "time": "2026-12-24T08:52:07+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:07 GMT",
+      "age": null,
+      "bytes": 152583,
+      "digest": "6d0d91b61fb9677948795053fc06966e3fafa720a235513a00c3c4ff55f19e59",
+      "ms": 205,
+      "rows": 19,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "a8064ee341b6f931a998fd7a0b637e7c3f64d2cd9d524d2045268dae08f8c4c8",
+      "stats": {
+        "n": 19,
+        "title": 19,
+        "place": 19,
+        "body": 19,
+        "pay": 0,
+        "years": 15,
+        "skill": 15,
+        "size": 0,
+        "link": 19,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 3,
+        "SH": 0,
+        "US": 8,
+        "RM": 1
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Flexport",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/flexport/jobs?content=true",
+      "time": "2026-12-24T08:52:08+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:08 GMT",
+      "age": null,
+      "bytes": 2938608,
+      "digest": "bd2b05052138226a7854d505167765a2d453f7b0cf0a96ac7ef968f783bb70e0",
+      "ms": 323,
+      "rows": 229,
+      "full": true,
+      "filtered": 3,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "a460864cde0a67d53bb461e7b3f569acc3b8d45b17bd216ebc710e2ce1ada45d",
+      "stats": {
+        "n": 226,
+        "title": 226,
+        "place": 226,
+        "body": 226,
+        "pay": 0,
+        "years": 197,
+        "skill": 91,
+        "size": 0,
+        "link": 226,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 11,
+        "US": 102,
+        "RM": 4
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Quince",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/quince/jobs?content=true",
+      "time": "2026-12-24T08:52:10+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:10 GMT",
+      "age": null,
+      "bytes": 2309818,
+      "digest": "1bed0babbca1a9b9480a2db9c8fc9888d7a0c74cbab3cab1b3a0cd7ba4253545",
+      "ms": 905,
+      "rows": 149,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "f8c9d84535b5c25d2cea483f356b5690411a26942ed72c9ba0b738506bd500de",
+      "stats": {
+        "n": 149,
+        "title": 149,
+        "place": 149,
+        "body": 149,
+        "pay": 0,
+        "years": 136,
+        "skill": 55,
+        "size": 0,
+        "link": 149,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 12,
+        "US": 67,
+        "RM": 9
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Castrol",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/castrol/jobs?content=true",
+      "time": "2026-12-24T08:52:12+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:13 GMT",
+      "age": null,
+      "bytes": 2473661,
+      "digest": "ef6768389784715b16d89f28070f5bada7c9457699ce290145a4f870657f9b6a",
+      "ms": 356,
+      "rows": 173,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "dac9abd6d0cf8e1983808efb41435b518bfce368222d8a45ccf95920b810b8db",
+      "stats": {
+        "n": 173,
+        "title": 173,
+        "place": 173,
+        "body": 173,
+        "pay": 0,
+        "years": 98,
+        "skill": 77,
+        "size": 0,
+        "link": 173,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 27,
+        "US": 10,
+        "RM": 8
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Commodity Supplies",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/commoditysupplies/jobs?content=true",
+      "time": "2026-12-24T08:52:14+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:14 GMT",
+      "age": null,
+      "bytes": 74349,
+      "digest": "9ff6dc18a6cbf19a8442234c1cc96860f22f2a43c34fba5bd8def0a07d41c689",
+      "ms": 151,
+      "rows": 11,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "7f97946be1f42000aa1f39bfb48714c60c8323dc59e61ad9e8085024eef4f31c",
+      "stats": {
+        "n": 11,
+        "title": 11,
+        "place": 11,
+        "body": 11,
+        "pay": 0,
+        "years": 9,
+        "skill": 7,
+        "size": 0,
+        "link": 11,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 3,
+        "US": 1,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Stripe",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/stripe/jobs?content=true",
+      "time": "2026-12-24T08:52:15+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:15 GMT",
+      "age": null,
+      "bytes": 5723905,
+      "digest": "865aa831694e650a54dd6a88baa7b4bff71ae730fb4b6d5f6a4a38e4d013b9d2",
+      "ms": 416,
+      "rows": 725,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "c6a5f999de8ea57dc3430c59782078a997ed29267c3df3577b108ec3034d1682",
+      "stats": {
+        "n": 725,
+        "title": 725,
+        "place": 725,
+        "body": 725,
+        "pay": 0,
+        "years": 657,
+        "skill": 323,
+        "size": 0,
+        "link": 725,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 201,
+        "RM": 113
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Airbnb",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/airbnb/jobs?content=true",
+      "time": "2026-12-24T08:52:18+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:18 GMT",
+      "age": null,
+      "bytes": 2847133,
+      "digest": "d60d82002cb9c2b4f7ac217a6192266bfd84bfb29e23f686ecf3bd1f08f5bc3d",
+      "ms": 304,
+      "rows": 198,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "df51ac8c5c0469729b5cd290977a65ea304e8360c6a875db7cfe28c66f370f9c",
+      "stats": {
+        "n": 198,
+        "title": 198,
+        "place": 198,
+        "body": 198,
+        "pay": 0,
+        "years": 178,
+        "skill": 105,
+        "size": 0,
+        "link": 198,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 2,
+        "SH": 0,
+        "US": 80,
+        "RM": 11
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Datadog",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/datadog/jobs?content=true",
+      "time": "2026-12-24T08:52:20+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:19 GMT",
+      "age": null,
+      "bytes": 4712482,
+      "digest": "92edf5fccd70640ff19e1721344c72903b6fafc1b20c7abe17f1a7fb6663f262",
+      "ms": 363,
+      "rows": 379,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "ec1c1386025d832309ef36a6f1dd2bd3e07b88a8ec83d0d5cb41e0037fd641ff",
+      "stats": {
+        "n": 379,
+        "title": 379,
+        "place": 379,
+        "body": 379,
+        "pay": 0,
+        "years": 268,
+        "skill": 135,
+        "size": 0,
+        "link": 379,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 144,
+        "RM": 70
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Discord",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/discord/jobs?content=true",
+      "time": "2026-12-24T08:52:21+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:21 GMT",
+      "age": null,
+      "bytes": 279941,
+      "digest": "feade0101a99d1188cdead3963e55b7b8ecac0d34b8d9d0415118aa47d994c3b",
+      "ms": 204,
+      "rows": 27,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "167340d620e040d4bbcde886f0b9ec0ed3d3d31a7b7204100375e1337281c8af",
+      "stats": {
+        "n": 27,
+        "title": 27,
+        "place": 27,
+        "body": 27,
+        "pay": 0,
+        "years": 26,
+        "skill": 15,
+        "size": 0,
+        "link": 27,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 24,
+        "RM": 3
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "SpaceX",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/spacex/jobs?content=true",
+      "time": "2026-12-24T08:52:23+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:23 GMT",
+      "age": null,
+      "bytes": 42682000,
+      "digest": "5f0c8848a78f3033f63f7eb0655868355d34071f6afba1f595edfd2ed0ff5829",
+      "ms": 1384,
+      "rows": 3638,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "8542ceec653ebc780a230048ac3223576d48e036062dbc8ba57874cb1ed1f0bc",
+      "stats": {
+        "n": 3638,
+        "title": 3638,
+        "place": 3638,
+        "body": 3638,
+        "pay": 0,
+        "years": 3502,
+        "skill": 2288,
+        "size": 0,
+        "link": 3638,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 3608,
+        "RM": 17
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "DoorDash",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/doordashusa/jobs?content=true",
+      "time": "2026-12-24T08:52:29+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:29 GMT",
+      "age": null,
+      "bytes": 6802601,
+      "digest": "6216f9b3e1c2403be196b39a37fa0d82b233bc31bf4e9ed6d92bf2c43613a889",
+      "ms": 422,
+      "rows": 393,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "ac68c848a1e3135f426adc3e30852dedb432cab560c04c3097cbdbde00144571",
+      "stats": {
+        "n": 393,
+        "title": 393,
+        "place": 393,
+        "body": 393,
+        "pay": 0,
+        "years": 334,
+        "skill": 393,
+        "size": 0,
+        "link": 393,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 355,
+        "RM": 36
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Anduril",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/andurilindustries/jobs?content=true",
+      "time": "2026-12-24T08:52:31+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:32 GMT",
+      "age": null,
+      "bytes": 47566788,
+      "digest": "d049fb0925ece50516912bd3bdda9690e09e1c3321f26823602dfa04f66865eb",
+      "ms": 1861,
+      "rows": 2650,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "f187a5ba46e602dc2bd946480cdf7cae52c18e7b15ec4f95d5b494ab4901addd",
+      "stats": {
+        "n": 2650,
+        "title": 2650,
+        "place": 2650,
+        "body": 2650,
+        "pay": 0,
+        "years": 2244,
+        "skill": 1718,
+        "size": 0,
+        "link": 2650,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 2502,
+        "RM": 22
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "GitLab",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/gitlab/jobs?content=true",
+      "time": "2026-12-24T08:52:39+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:38 GMT",
+      "age": null,
+      "bytes": 3697883,
+      "digest": "4b675809bb00fbabb2fc5f2202e29d282e5677ecca12d6aeb7927f31bcbade5c",
+      "ms": 321,
+      "rows": 243,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "565160ffc35516ca63550f11309afed048a6c0e80bfe18fb4bbe2f8c1598fa71",
+      "stats": {
+        "n": 243,
+        "title": 243,
+        "place": 243,
+        "body": 243,
+        "pay": 0,
+        "years": 17,
+        "skill": 109,
+        "size": 0,
+        "link": 243,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 230
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Figma",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/figma/jobs?content=true",
+      "time": "2026-12-24T08:52:40+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:40 GMT",
+      "age": null,
+      "bytes": 1775687,
+      "digest": "6a71a844368f696c644d710e7e64eb89cf2126b8947544a88100184f2d32e998",
+      "ms": 290,
+      "rows": 152,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "7f856065ec5b71bc20af3a19f88196a6b695449503e32a5fbefd16ef7b67f8e2",
+      "stats": {
+        "n": 152,
+        "title": 152,
+        "place": 152,
+        "body": 152,
+        "pay": 0,
+        "years": 104,
+        "skill": 152,
+        "size": 0,
+        "link": 152,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 100,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Reddit",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/reddit/jobs?content=true",
+      "time": "2026-12-24T08:52:42+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:42 GMT",
+      "age": null,
+      "bytes": 2162165,
+      "digest": "80a99ef589a55fb3d9410867453016ec90f902e92314799508a18a09bf34501a",
+      "ms": 278,
+      "rows": 170,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "02487946530dbb9b8ea276d9ae8956cc95c8a2f106987fafe824de57cefa3194",
+      "stats": {
+        "n": 170,
+        "title": 170,
+        "place": 170,
+        "body": 170,
+        "pay": 0,
+        "years": 151,
+        "skill": 94,
+        "size": 0,
+        "link": 170,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 47,
+        "RM": 107
+      }
+    },
+    {
+      "kind": "gh",
+      "name": "Anthropic",
+      "endpoint": "https://boards-api.greenhouse.io/v1/boards/anthropic/jobs?content=true",
+      "time": "2026-12-24T08:52:44+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:44 GMT",
+      "age": null,
+      "bytes": 11189531,
+      "digest": "a64a80ca7593962d6016dca892d86b50ce3f8b53be7e965fee1ad7d48703d714",
+      "ms": 573,
+      "rows": 736,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "6ebeabe6aea270e06128100b13f6ad1ca1d6b96e014b15daa4bfd32da559a459",
+      "stats": {
+        "n": 736,
+        "title": 736,
+        "place": 736,
+        "body": 736,
+        "pay": 0,
+        "years": 471,
+        "skill": 365,
+        "size": 0,
+        "link": 736,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 535,
+        "RM": 62
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "Sensor Tower",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/sensor-tower?includeCompensation=true",
+      "time": "2026-12-24T08:51:59+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:00 GMT",
+      "age": "28",
+      "bytes": 959523,
+      "digest": "2ab8b5a5dccd33541c96c22f3395f650a990832fa6dcda0bb07af1f8b0720fab",
+      "ms": 226,
+      "rows": 70,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "2f08cf9fcd72f0b1b7e728e18b649da53242b410ba421b600cb49f96dd093352",
+      "stats": {
+        "n": 70,
+        "title": 70,
+        "place": 70,
+        "body": 70,
+        "pay": 20,
+        "years": 48,
+        "skill": 53,
+        "size": 0,
+        "link": 70,
+        "published": 70
+      },
+      "areas": {
+        "BJ": 3,
+        "SH": 0,
+        "US": 16,
+        "RM": 32
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "BJAK",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/bjakcareer?includeCompensation=true",
+      "time": "2026-12-24T08:52:01+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:01 GMT",
+      "age": "75",
+      "bytes": 17616339,
+      "digest": "32d1e6a557ae877a534279377d437f74606e23b4f6fb0045f237c1065e5d5899",
+      "ms": 510,
+      "rows": 1543,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "6c24478b6a5c3b8288a64808fcb7aa8a4419dbfb2dba04bee28bbfcc5dfe761a",
+      "stats": {
+        "n": 1543,
+        "title": 1543,
+        "place": 1543,
+        "body": 1543,
+        "pay": 0,
+        "years": 629,
+        "skill": 262,
+        "size": 0,
+        "link": 1543,
+        "published": 1543
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 1,
+        "RM": 1170
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "Kong",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/kong?includeCompensation=true",
+      "time": "2026-12-24T08:52:04+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:04 GMT",
+      "age": "37",
+      "bytes": 1751298,
+      "digest": "04d43b9f3d71e93412238d49311e487d46edcf000946444b3a28a82adc4320a4",
+      "ms": 174,
+      "rows": 138,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "fbdd729dce3c68d61a7c6d1258082cc0e0688b40463641ec26ec837dc8049d81",
+      "stats": {
+        "n": 138,
+        "title": 138,
+        "place": 138,
+        "body": 138,
+        "pay": 82,
+        "years": 108,
+        "skill": 81,
+        "size": 0,
+        "link": 138,
+        "published": 138
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 4,
+        "US": 20,
+        "RM": 67
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "Overview",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/overview?includeCompensation=true",
+      "time": "2026-12-24T08:52:05+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:06 GMT",
+      "age": null,
+      "bytes": 839483,
+      "digest": "93d10bcebf80dd04f9d9da25a6406aff585e1798bd2f5edac707b86d283ce133",
+      "ms": 180,
+      "rows": 60,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "c0dc42bd8539e4fc4057c087d99373031a620974222c4935f5bf0b9b96aeaeb2",
+      "stats": {
+        "n": 60,
+        "title": 60,
+        "place": 60,
+        "body": 60,
+        "pay": 13,
+        "years": 23,
+        "skill": 9,
+        "size": 0,
+        "link": 60,
+        "published": 60
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 8,
+        "US": 6,
+        "RM": 18
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "Notion",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/notion?includeCompensation=true",
+      "time": "2026-12-24T08:52:07+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:07 GMT",
+      "age": "10",
+      "bytes": 3280807,
+      "digest": "70a1ff4c6853e51eea759c5726d099ac7658a1e7ca367af92b26094be593c6de",
+      "ms": 195,
+      "rows": 174,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "0ba310ec7f3cb3d109b1e3e6aa4a7ea61245faadd5c6729c5c1a8003d7035963",
+      "stats": {
+        "n": 174,
+        "title": 174,
+        "place": 174,
+        "body": 174,
+        "pay": 0,
+        "years": 90,
+        "skill": 72,
+        "size": 0,
+        "link": 174,
+        "published": 174
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 93,
+        "RM": 1
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "Linear",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/linear?includeCompensation=true",
+      "time": "2026-12-24T08:52:08+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:08 GMT",
+      "age": "33",
+      "bytes": 446389,
+      "digest": "fec9f7530d05de99099caffdb635950b36194d9978b10a1c749a1f38105fc78a",
+      "ms": 129,
+      "rows": 30,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "46f616dc618e089acd65f611be0c62e24a9002a642540ec98f5bb8c8b1d27228",
+      "stats": {
+        "n": 30,
+        "title": 30,
+        "place": 30,
+        "body": 30,
+        "pay": 9,
+        "years": 23,
+        "skill": 14,
+        "size": 0,
+        "link": 30,
+        "published": 30
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 27
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "OpenAI",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/openai?includeCompensation=true",
+      "time": "2026-12-24T08:52:10+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:10 GMT",
+      "age": "41",
+      "bytes": 15304365,
+      "digest": "034aabd43e542b535edfd78b0411d803a449499b62805312d2745eea3746ac27",
+      "ms": 302,
+      "rows": 885,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "97686fe632f4581c17cbcf80660212d5cded3ddc5f1d510580cd04ab82f29127",
+      "stats": {
+        "n": 885,
+        "title": 885,
+        "place": 885,
+        "body": 885,
+        "pay": 659,
+        "years": 503,
+        "skill": 357,
+        "size": 0,
+        "link": 885,
+        "published": 885
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 626,
+        "RM": 36
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "Ramp",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/ramp?includeCompensation=true",
+      "time": "2026-12-24T08:52:12+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:12 GMT",
+      "age": "39",
+      "bytes": 3238976,
+      "digest": "ea83a42449a59ad55e0c468fb30f09563750310afc4a458dae375f740bd71c12",
+      "ms": 200,
+      "rows": 178,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "84a075cbf61c46dc8ba9e9621beb21761616e91d14af0efaddd61f6bb87421d0",
+      "stats": {
+        "n": 178,
+        "title": 178,
+        "place": 178,
+        "body": 178,
+        "pay": 165,
+        "years": 125,
+        "skill": 100,
+        "size": 0,
+        "link": 178,
+        "published": 178
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 133,
+        "RM": 25
+      }
+    },
+    {
+      "kind": "ash",
+      "name": "PostHog",
+      "endpoint": "https://api.ashbyhq.com/posting-api/job-board/posthog?includeCompensation=true",
+      "time": "2026-12-24T08:52:14+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:14 GMT",
+      "age": "106",
+      "bytes": 119218,
+      "digest": "d8b358ed486867f8fc21bb17b4a37a55625bc7437fb5a223a6b345316b5dfd0d",
+      "ms": 98,
+      "rows": 6,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "45759c1382a3b94c452e7718956c9e8284d0940658a0070fafa8f386b35b04c5",
+      "stats": {
+        "n": 6,
+        "title": 6,
+        "place": 6,
+        "body": 6,
+        "pay": 0,
+        "years": 0,
+        "skill": 6,
+        "size": 0,
+        "link": 6,
+        "published": 6
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 5
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "Xsolla",
+      "endpoint": "https://api.lever.co/v0/postings/xsolla?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:51:59+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:00 GMT",
+      "age": null,
+      "bytes": 1739952,
+      "digest": "e5084e00707a69a0c38478f1a0922f804633cf1eb378d23eb28bfd2d3f75a8ac",
+      "ms": 1162,
+      "rows": 100,
+      "full": false,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "c4ab3d9ac0cbf5af06b41f788263eef62ccf609761e6d3b29bfbb335181b6029",
+      "stats": {
+        "n": 100,
+        "title": 100,
+        "place": 100,
+        "body": 97,
+        "pay": 33,
+        "years": 4,
+        "skill": 18,
+        "size": 0,
+        "link": 100,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 2,
+        "SH": 5,
+        "US": 12,
+        "RM": 42
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "Veeva",
+      "endpoint": "https://api.lever.co/v0/postings/veeva?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:52:02+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:07 GMT",
+      "age": null,
+      "bytes": 1379238,
+      "digest": "ebdf969d3bee1e735998eb928fe1060b21405c70283db099827c9bdb8d4aa34b",
+      "ms": 5295,
+      "rows": 100,
+      "full": false,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "11e855c29980ab1347a687765ac665a7324418abc7909480c0b882c7b7ac0a6d",
+      "stats": {
+        "n": 100,
+        "title": 100,
+        "place": 100,
+        "body": 100,
+        "pay": 0,
+        "years": 3,
+        "skill": 12,
+        "size": 0,
+        "link": 100,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 3,
+        "US": 6,
+        "RM": 68
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "e.l.f. Beauty",
+      "endpoint": "https://api.lever.co/v0/postings/elfbeauty?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:52:08+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:09 GMT",
+      "age": null,
+      "bytes": 975591,
+      "digest": "96353661ffd32c02892fb107477bc854641190e0ba3ddd36b1b1e92216dec606",
+      "ms": 834,
+      "rows": 52,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "d3136922fc8fd663b4ef6eace8b72a12154b4739be7295b201f7d78eb4e45e0d",
+      "stats": {
+        "n": 52,
+        "title": 52,
+        "place": 52,
+        "body": 52,
+        "pay": 33,
+        "years": 8,
+        "skill": 8,
+        "size": 0,
+        "link": 52,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 8,
+        "US": 31,
+        "RM": 2
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "Palantir",
+      "endpoint": "https://api.lever.co/v0/postings/palantir?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:52:10+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:11 GMT",
+      "age": null,
+      "bytes": 2007230,
+      "digest": "84f522d56de5255f6d9619ca6f5666990cd849cf35d461a8d3d8b87ff12e9a7f",
+      "ms": 1028,
+      "rows": 100,
+      "full": false,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "331adee051f18908fad239cd7118242ff0e0f054d1a355b137ad5de3071891c7",
+      "stats": {
+        "n": 100,
+        "title": 100,
+        "place": 100,
+        "body": 100,
+        "pay": 0,
+        "years": 1,
+        "skill": 6,
+        "size": 0,
+        "link": 100,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 44,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "Spotify",
+      "endpoint": "https://api.lever.co/v0/postings/spotify?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:52:13+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:15 GMT",
+      "age": null,
+      "bytes": 2,
+      "digest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "ms": 1993,
+      "rows": 0,
+      "full": false,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "stats": {
+        "n": 0,
+        "title": 0,
+        "place": 0,
+        "body": 0,
+        "pay": 0,
+        "years": 0,
+        "skill": 0,
+        "size": 0,
+        "link": 0,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "Zoox",
+      "endpoint": "https://api.lever.co/v0/postings/zoox?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:52:16+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:17 GMT",
+      "age": null,
+      "bytes": 1006568,
+      "digest": "2fe4204c77c17a8f4681a903a49459b4ba704cdfec545733e55427a75735e768",
+      "ms": 1935,
+      "rows": 100,
+      "full": false,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "3f91d4e61f919c4269ca07f0c35c20902bfa6512bbffcf53c7ae855540874324",
+      "stats": {
+        "n": 100,
+        "title": 100,
+        "place": 100,
+        "body": 100,
+        "pay": 83,
+        "years": 0,
+        "skill": 6,
+        "size": 0,
+        "link": 100,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 100,
+        "RM": 0
+      }
+    },
+    {
+      "kind": "lever",
+      "name": "Plaid",
+      "endpoint": "https://api.lever.co/v0/postings/plaid?mode=json&limit=100&skip=0",
+      "time": "2026-12-24T08:52:19+00:00",
+      "http": 404,
+      "ms": 353
+    },
+    {
+      "kind": "hima",
+      "name": "hima",
+      "endpoint": "https://himalayas.app/jobs/api?limit=20",
+      "time": "2026-12-24T08:51:59+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:00 GMT",
+      "age": "645",
+      "bytes": 75314,
+      "digest": "d62da80dcb64a090c2131c10ece90cd2751c27b5b50d10190ead187d46c798b8",
+      "ms": 289,
+      "rows": 20,
+      "full": false,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "e0d8245c46bbae4b26b647ff44a6cd56f9bbc6b4c12d5542240d4ef861d2fb6b",
+      "stats": {
+        "n": 20,
+        "title": 20,
+        "place": 10,
+        "body": 20,
+        "pay": 5,
+        "years": 2,
+        "skill": 7,
+        "size": 0,
+        "link": 20,
+        "published": 0
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 20
+      }
+    },
+    {
+      "kind": "rem",
+      "name": "rem",
+      "endpoint": "https://remotive.com/api/remote-jobs",
+      "time": "2026-12-24T08:51:59+00:00",
+      "http": 200,
+      "mime": "application/json",
+      "date": "Thu, 24 Dec 2026 08:52:00 GMT",
+      "age": "82626",
+      "bytes": 220596,
+      "digest": "0a1897c4974f5595601ae9ae6e71afc3f57f4aa288dbadeccec687f401f46ecb",
+      "ms": 299,
+      "rows": 12,
+      "full": true,
+      "filtered": 0,
+      "missing_id": 0,
+      "repeated": 0,
+      "ids": "76888df088bdb0e0fb6232f00da03166130124000f9c62c9874fb34f8165fa3c",
+      "stats": {
+        "n": 12,
+        "title": 12,
+        "place": 12,
+        "body": 12,
+        "pay": 10,
+        "years": 9,
+        "skill": 7,
+        "size": 0,
+        "link": 12,
+        "published": 12
+      },
+      "areas": {
+        "BJ": 0,
+        "SH": 0,
+        "US": 0,
+        "RM": 12
+      }
+    }
+  ],
+  "region": {
+    "BJ": {
+      "n": 22,
+      "title": 22,
+      "place": 22,
+      "body": 22,
+      "pay": 0,
+      "years": 10,
+      "skill": 16,
+      "size": 0,
+      "link": 22,
+      "published": 3
+    },
+    "SH": {
+      "n": 82,
+      "title": 82,
+      "place": 82,
+      "body": 82,
+      "pay": 1,
+      "years": 51,
+      "skill": 21,
+      "size": 0,
+      "link": 82,
+      "published": 12
+    },
+    "US": {
+      "n": 8914,
+      "title": 8914,
+      "place": 8914,
+      "body": 8914,
+      "pay": 909,
+      "years": 7453,
+      "skill": 5345,
+      "size": 0,
+      "link": 8914,
+      "published": 895
+    },
+    "RM": {
+      "n": 2220,
+      "title": 2220,
+      "place": 2210,
+      "body": 2220,
+      "pay": 160,
+      "years": 1075,
+      "skill": 698,
+      "size": 0,
+      "link": 2220,
+      "published": 1393
+    }
+  },
+  "provider": {
+    "gh": {
+      "n": 10829,
+      "title": 10829,
+      "place": 10829,
+      "body": 10829,
+      "pay": 0,
+      "years": 8849,
+      "skill": 6615,
+      "size": 0,
+      "link": 10829,
+      "published": 0
+    },
+    "ash": {
+      "n": 3084,
+      "title": 3084,
+      "place": 3084,
+      "body": 3084,
+      "pay": 948,
+      "years": 1549,
+      "skill": 954,
+      "size": 0,
+      "link": 3084,
+      "published": 3084
+    },
+    "lever": {
+      "n": 452,
+      "title": 452,
+      "place": 452,
+      "body": 449,
+      "pay": 149,
+      "years": 16,
+      "skill": 50,
+      "size": 0,
+      "link": 452,
+      "published": 0
+    },
+    "hima": {
+      "n": 20,
+      "title": 20,
+      "place": 10,
+      "body": 20,
+      "pay": 5,
+      "years": 2,
+      "skill": 7,
+      "size": 0,
+      "link": 20,
+      "published": 0
+    },
+    "rem": {
+      "n": 12,
+      "title": 12,
+      "place": 12,
+      "body": 12,
+      "pay": 10,
+      "years": 9,
+      "skill": 7,
+      "size": 0,
+      "link": 12,
+      "published": 12
+    }
+  },
+  "cross_site_candidates": 724,
+  "queries": {
+    "BJ-SE": {
+      "literal": 5,
+      "expanded": 5,
+      "linked": 5,
+      "world": 0,
+      "channels": {
+        "gh": 5
+      }
+    },
+    "BJ-BE": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "BJ-DA": {
+      "literal": 0,
+      "expanded": 0,
+      "linked": 0,
+      "world": 0,
+      "channels": {}
+    },
+    "BJ-PM": {
+      "literal": 0,
+      "expanded": 0,
+      "linked": 0,
+      "world": 0,
+      "channels": {}
+    },
+    "BJ-SA": {
+      "literal": 1,
+      "expanded": 2,
+      "linked": 2,
+      "world": 0,
+      "channels": {
+        "gh": 1,
+        "ash": 1
+      }
+    },
+    "BJ-BD": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "BJ-CS": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "BJ-OP": {
+      "literal": 0,
+      "expanded": 0,
+      "linked": 0,
+      "world": 0,
+      "channels": {}
+    },
+    "BJ-SC": {
+      "literal": 0,
+      "expanded": 0,
+      "linked": 0,
+      "world": 0,
+      "channels": {}
+    },
+    "BJ-QA": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "SH-SE": {
+      "literal": 6,
+      "expanded": 6,
+      "linked": 6,
+      "world": 0,
+      "channels": {
+        "gh": 2,
+        "ash": 4
+      }
+    },
+    "SH-BE": {
+      "literal": 2,
+      "expanded": 2,
+      "linked": 2,
+      "world": 0,
+      "channels": {
+        "lever": 2
+      }
+    },
+    "SH-DA": {
+      "literal": 2,
+      "expanded": 2,
+      "linked": 2,
+      "world": 0,
+      "channels": {
+        "gh": 2
+      }
+    },
+    "SH-PM": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "SH-SA": {
+      "literal": 5,
+      "expanded": 5,
+      "linked": 5,
+      "world": 0,
+      "channels": {
+        "gh": 3,
+        "ash": 2
+      }
+    },
+    "SH-BD": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "SH-CS": {
+      "literal": 0,
+      "expanded": 0,
+      "linked": 0,
+      "world": 0,
+      "channels": {}
+    },
+    "SH-OP": {
+      "literal": 1,
+      "expanded": 1,
+      "linked": 1,
+      "world": 0,
+      "channels": {
+        "gh": 1
+      }
+    },
+    "SH-SC": {
+      "literal": 0,
+      "expanded": 3,
+      "linked": 3,
+      "world": 0,
+      "channels": {
+        "gh": 2,
+        "lever": 1
+      }
+    },
+    "SH-QA": {
+      "literal": 3,
+      "expanded": 3,
+      "linked": 3,
+      "world": 0,
+      "channels": {
+        "lever": 3
+      }
+    },
+    "US-SE": {
+      "literal": 963,
+      "expanded": 964,
+      "linked": 964,
+      "world": 0,
+      "channels": {
+        "gh": 751,
+        "ash": 193,
+        "lever": 20
+      }
+    },
+    "US-BE": {
+      "literal": 31,
+      "expanded": 31,
+      "linked": 31,
+      "world": 0,
+      "channels": {
+        "gh": 9,
+        "ash": 16,
+        "lever": 6
+      }
+    },
+    "US-DA": {
+      "literal": 3,
+      "expanded": 4,
+      "linked": 4,
+      "world": 0,
+      "channels": {
+        "gh": 4
+      }
+    },
+    "US-PM": {
+      "literal": 95,
+      "expanded": 95,
+      "linked": 95,
+      "world": 0,
+      "channels": {
+        "gh": 80,
+        "ash": 15
+      }
+    },
+    "US-SA": {
+      "literal": 322,
+      "expanded": 459,
+      "linked": 459,
+      "world": 0,
+      "channels": {
+        "gh": 418,
+        "ash": 40,
+        "lever": 1
+      }
+    },
+    "US-BD": {
+      "literal": 38,
+      "expanded": 38,
+      "linked": 38,
+      "world": 0,
+      "channels": {
+        "gh": 32,
+        "ash": 6
+      }
+    },
+    "US-CS": {
+      "literal": 84,
+      "expanded": 84,
+      "linked": 84,
+      "world": 0,
+      "channels": {
+        "gh": 65,
+        "ash": 16,
+        "lever": 3
+      }
+    },
+    "US-OP": {
+      "literal": 546,
+      "expanded": 546,
+      "linked": 546,
+      "world": 0,
+      "channels": {
+        "gh": 479,
+        "ash": 50,
+        "lever": 17
+      }
+    },
+    "US-SC": {
+      "literal": 118,
+      "expanded": 190,
+      "linked": 190,
+      "world": 0,
+      "channels": {
+        "gh": 177,
+        "ash": 8,
+        "lever": 5
+      }
+    },
+    "US-QA": {
+      "literal": 133,
+      "expanded": 133,
+      "linked": 133,
+      "world": 0,
+      "channels": {
+        "gh": 129,
+        "ash": 2,
+        "lever": 2
+      }
+    },
+    "RM-SE": {
+      "literal": 189,
+      "expanded": 189,
+      "linked": 189,
+      "world": 0,
+      "channels": {
+        "gh": 48,
+        "ash": 138,
+        "lever": 3
+      }
+    },
+    "RM-BE": {
+      "literal": 85,
+      "expanded": 85,
+      "linked": 85,
+      "world": 0,
+      "channels": {
+        "gh": 37,
+        "ash": 47,
+        "lever": 1
+      }
+    },
+    "RM-DA": {
+      "literal": 0,
+      "expanded": 0,
+      "linked": 0,
+      "world": 0,
+      "channels": {}
+    },
+    "RM-PM": {
+      "literal": 201,
+      "expanded": 201,
+      "linked": 201,
+      "world": 0,
+      "channels": {
+        "gh": 27,
+        "ash": 173,
+        "lever": 1
+      }
+    },
+    "RM-SA": {
+      "literal": 112,
+      "expanded": 224,
+      "linked": 224,
+      "world": 1,
+      "channels": {
+        "gh": 156,
+        "ash": 58,
+        "lever": 8,
+        "hima": 1,
+        "rem": 1
+      }
+    },
+    "RM-BD": {
+      "literal": 14,
+      "expanded": 14,
+      "linked": 14,
+      "world": 0,
+      "channels": {
+        "gh": 7,
+        "ash": 6,
+        "lever": 1
+      }
+    },
+    "RM-CS": {
+      "literal": 18,
+      "expanded": 21,
+      "linked": 21,
+      "world": 0,
+      "channels": {
+        "gh": 7,
+        "ash": 8,
+        "lever": 3,
+        "hima": 1,
+        "rem": 2
+      }
+    },
+    "RM-OP": {
+      "literal": 63,
+      "expanded": 63,
+      "linked": 63,
+      "world": 0,
+      "channels": {
+        "gh": 27,
+        "ash": 33,
+        "lever": 2,
+        "rem": 1
+      }
+    },
+    "RM-SC": {
+      "literal": 2,
+      "expanded": 6,
+      "linked": 6,
+      "world": 0,
+      "channels": {
+        "gh": 5,
+        "lever": 1
+      }
+    },
+    "RM-QA": {
+      "literal": 7,
+      "expanded": 11,
+      "linked": 11,
+      "world": 0,
+      "channels": {
+        "gh": 3,
+        "ash": 1,
+        "lever": 3,
+        "hima": 4
+      }
+    }
+  },
+  "max_bytes": 96000000,
+  "diagnostics": {
+    "gh": {
+      "n": 10829,
+      "salary_text_hint": 6929,
+      "years_including_lists": 8849,
+      "route_url": 10829,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 93,
+      "multi_area": 1,
+      "largest": [
+        [
+          "SpaceX",
+          3638
+        ],
+        [
+          "Anduril",
+          2650
+        ]
+      ]
+    },
+    "ash": {
+      "n": 3084,
+      "salary_text_hint": 334,
+      "years_including_lists": 1549,
+      "route_url": 3084,
+      "exact_link_duplicates": 0,
+      "world_explicit": 6,
+      "china_location": 115,
+      "multi_area": 0,
+      "largest": [
+        [
+          "BJAK",
+          1543
+        ],
+        [
+          "OpenAI",
+          885
+        ]
+      ]
+    },
+    "lever": {
+      "n": 452,
+      "salary_text_hint": 144,
+      "years_including_lists": 325,
+      "route_url": 452,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 22,
+      "multi_area": 0,
+      "largest": [
+        [
+          "Xsolla",
+          100
+        ],
+        [
+          "Veeva",
+          100
+        ]
+      ]
+    },
+    "hima": {
+      "n": 20,
+      "salary_text_hint": 5,
+      "years_including_lists": 2,
+      "route_url": 20,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 0,
+      "multi_area": 0,
+      "largest": [
+        [
+          "hima",
+          20
+        ]
+      ]
+    },
+    "rem": {
+      "n": 12,
+      "salary_text_hint": 8,
+      "years_including_lists": 9,
+      "route_url": 12,
+      "exact_link_duplicates": 0,
+      "world_explicit": 6,
+      "china_location": 0,
+      "multi_area": 0,
+      "largest": [
+        [
+          "rem",
+          12
+        ]
+      ]
+    },
+    "BJ": {
+      "n": 22,
+      "salary_text_hint": 4,
+      "years_including_lists": 12,
+      "route_url": 22,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 22,
+      "multi_area": 1,
+      "largest": [
+        [
+          "Canonical",
+          9
+        ],
+        [
+          "Conviva",
+          3
+        ]
+      ]
+    },
+    "SH": {
+      "n": 82,
+      "salary_text_hint": 23,
+      "years_including_lists": 66,
+      "route_url": 82,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 82,
+      "multi_area": 1,
+      "largest": [
+        [
+          "Castrol",
+          27
+        ],
+        [
+          "Quince",
+          12
+        ]
+      ]
+    },
+    "US": {
+      "n": 8914,
+      "salary_text_hint": 6166,
+      "years_including_lists": 7582,
+      "route_url": 8914,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 0,
+      "multi_area": 0,
+      "largest": [
+        [
+          "SpaceX",
+          3608
+        ],
+        [
+          "Anduril",
+          2502
+        ]
+      ]
+    },
+    "RM": {
+      "n": 2220,
+      "salary_text_hint": 522,
+      "years_including_lists": 1177,
+      "route_url": 2220,
+      "exact_link_duplicates": 0,
+      "world_explicit": 12,
+      "china_location": 102,
+      "multi_area": 0,
+      "largest": [
+        [
+          "BJAK",
+          1170
+        ],
+        [
+          "GitLab",
+          230
+        ]
+      ]
+    },
+    "all": {
+      "n": 14397,
+      "salary_text_hint": 7420,
+      "years_including_lists": 10734,
+      "route_url": 14397,
+      "exact_link_duplicates": 0,
+      "world_explicit": 12,
+      "china_location": 230,
+      "multi_area": 1,
+      "largest": [
+        [
+          "SpaceX",
+          3638
+        ],
+        [
+          "Anduril",
+          2650
+        ]
+      ]
+    },
+    "cn": {
+      "n": 103,
+      "salary_text_hint": 26,
+      "years_including_lists": 78,
+      "route_url": 103,
+      "exact_link_duplicates": 0,
+      "world_explicit": 0,
+      "china_location": 103,
+      "multi_area": 1,
+      "largest": [
+        [
+          "Castrol",
+          27
+        ],
+        [
+          "Quince",
+          12
+        ]
+      ]
+    }
+  },
+  "review": {
+    "by_query": {
+      "BJ-SE": {
+        "title_and_cta": 3
+      },
+      "BJ-BE": {
+        "title_and_cta": 1
+      },
+      "BJ-DA": {},
+      "BJ-PM": {},
+      "BJ-SA": {
+        "title_and_cta": 1,
+        "title_only": 1
+      },
+      "BJ-BD": {
+        "title_and_cta": 1
+      },
+      "BJ-CS": {
+        "title_and_cta": 1
+      },
+      "BJ-OP": {},
+      "BJ-SC": {},
+      "BJ-QA": {
+        "title_and_cta": 1
+      },
+      "SH-SE": {
+        "title_only": 2,
+        "title_and_cta": 1
+      },
+      "SH-BE": {
+        "title_and_cta": 2
+      },
+      "SH-DA": {
+        "title_and_cta": 2
+      },
+      "SH-PM": {
+        "title_and_cta": 1
+      },
+      "SH-SA": {
+        "other_host": 2,
+        "title_and_cta": 1
+      },
+      "SH-BD": {
+        "other_host": 1
+      },
+      "SH-CS": {},
+      "SH-OP": {
+        "title_and_cta": 1
+      },
+      "SH-SC": {
+        "title_and_cta": 3
+      },
+      "SH-QA": {
+        "title_and_cta": 3
+      },
+      "US-SE": {
+        "301": 2,
+        "title_only": 1
+      },
+      "US-BE": {
+        "title_only": 3
+      },
+      "US-DA": {
+        "title_and_cta": 1,
+        "301": 1,
+        "other_host": 1
+      },
+      "US-PM": {
+        "title_and_cta": 2,
+        "301": 1
+      },
+      "US-SA": {
+        "other_host": 1,
+        "title_only": 1,
+        "301": 1
+      },
+      "US-BD": {
+        "title_and_cta": 1,
+        "other_host": 1,
+        "301": 1
+      },
+      "US-CS": {
+        "301": 3
+      },
+      "US-OP": {
+        "301": 3
+      },
+      "US-SC": {
+        "301": 2,
+        "title_and_cta": 1
+      },
+      "US-QA": {
+        "301": 3
+      },
+      "RM-SE": {
+        "title_only": 2,
+        "title_and_cta": 1
+      },
+      "RM-BE": {
+        "title_only": 3
+      },
+      "RM-DA": {},
+      "RM-PM": {
+        "title_and_cta": 2,
+        "other_host": 1
+      },
+      "RM-SA": {
+        "title_only": 1,
+        "title_and_cta": 1,
+        "other_host": 1
+      },
+      "RM-BD": {
+        "title_and_cta": 2,
+        "301": 1
+      },
+      "RM-CS": {
+        "title_only": 1,
+        "title_and_cta": 2
+      },
+      "RM-OP": {
+        "title_only": 3
+      },
+      "RM-SC": {
+        "title_and_cta": 2,
+        "301": 1
+      },
+      "RM-QA": {
+        "title_and_cta": 1,
+        "api_open": 1,
+        "other_host": 1
+      }
+    },
+    "by_provider": {
+      "gh": {
+        "other_host": 1,
+        "301": 8,
+        "title_and_cta": 1
+      },
+      "ash": {
+        "title_only": 10
+      },
+      "lever": {
+        "title_and_cta": 9,
+        "title_only": 1
+      },
+      "hima": {
+        "api_open": 10
+      },
+      "rem": {
+        "feed_only": 10
+      }
+    },
+    "unique": {
+      "other_host": 10,
+      "title_only": 25,
+      "title_and_cta": 45,
+      "301": 25,
+      "api_open": 10,
+      "feed_only": 10
+    }
+  }
+}

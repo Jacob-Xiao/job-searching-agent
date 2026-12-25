@@ -1,0 +1,105 @@
+<article id="detail" tabindex="-1" aria-label="岗位详情">
+  <div class="detail-bar">
+    <a href="#local" class="back"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg>返回列表</a>
+    {% if user.is_authenticated and selected.trackable %}<button popovertarget="feedback"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>反馈</button>{% endif %}
+  </div>
+  <div class="position">
+    <div>
+      <h2>{{ selected.title }}</h2>
+      <div class="meta">
+        <strong>{{ selected.company }}</strong>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-loc"/></svg>{{ selected.city }}</span><span><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>{{ selected.mode }}</span>
+        {% if selected.contract %}<span><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>{{ selected.contract }}</span>{% endif %}
+      </div>
+      <p class="price">{% if selected.price %}{{ selected.price }} <span>/ 月</span> <small>{{ selected.basis }}</small>{% else %}{{ selected.salary }}{% endif %}</p>
+    </div>
+    <div class="job-actions">
+      <div class="actions">
+        {% if selected.trackable %}
+          {% if not user.is_authenticated %}
+          <a class="outline" href="/accounts/login/{% if persistent %}?next={{ request.path }}%23detail{% endif %}" title="登录后即可收藏"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>登录收藏</a>
+          {% elif selected.favorite %}<a class="outline" href="/library/favorites/"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>已收藏</a>
+          {% else %}
+          <form method="post" action="/api/v1/favorites">{% csrf_token %}
+            <input type="hidden" name="search" value="{{ id }}"><input type="hidden" name="job" value="{{ selected.id }}">
+            <button class="outline"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>收藏</button>
+          </form>
+          {% endif %}
+        {% endif %}
+        <a class="primary" href="{{ selected.entry }}" target="_blank" rel="noopener noreferrer">前往申请 <svg class="ic" aria-hidden="true"><use href="#i-external"/></svg></a>
+      </div>
+      <small>在招状态以原站为准</small>
+    </div>
+  </div>
+  {% if not selected.trackable %}<p class="hint">此来源仅限浏览，可保存搜索条件，无法收藏或提交反馈。</p>{% endif %}
+  {% if selected.reasons %}
+    <div class="notice">
+      {% if selected.salary_gap %}
+      <h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>月基本工资需确认</h3>
+      <p>岗位下限比你的要求低 {{ selected.salary_gap }}。</p>
+      <p>可以问招聘方“月基本工资能从 {{ selected.salary_goal }} 起吗？”</p>
+      {% if selected.reasons|length > 1 %}<p>待核对项　{{ selected.reasons|join:"、" }}</p>{% endif %}
+      {% else %}<h3><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>需确认 · {{ selected.reasons|join:"、" }}</h3>
+      <p>部分条件缺少依据或仅有区间重叠，请在申请前向招聘方核实。</p>{% endif %}
+    </div>
+  {% endif %}
+  {% if selected.comparison %}
+  <section class="evidence">
+    <h3>匹配依据
+      {% if selected.reasons %}<small class="pending">{{ selected.comparison|length }} 项中 {{ selected.reasons|length }} 项需确认</small>
+      {% else %}<small class="verified">{{ selected.comparison|length }} 项均符合</small>{% endif %}
+    </h3>
+    <table>
+      <thead><tr><th>条件</th><th>你的要求</th><th>岗位信息</th></tr></thead>
+      <tbody>{% for name,goal,actual,state in selected.comparison %}
+        <tr><th scope="row">{{ name }}</th>
+          <td{% if goal == actual or name == "职位" or name == "工作地点" or name == "月基本工资" %} class="wide"{% endif %}><span class="compact">要求　</span>{{ goal }}</td>
+          <td><div class="comparison">
+          <span class="fact">{% if state == "满足" %}<span class="verified" role="img" aria-label="符合"><svg class="ic" aria-hidden="true"><use href="#i-checked"/></svg></span>{% else %}<span class="pending" role="img" aria-label="需确认"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg></span>{% endif %}</span>
+          <span>{{ actual }}</span>
+          <span class="compact verdict {% if state == "满足" %}verified{% else %}pending{% endif %}">{% if state == "满足" %}符合{% else %}需确认{% endif %}</span>
+        </div></td></tr>
+      {% endfor %}</tbody>
+    </table>
+  </section>
+  {% endif %}
+  <section class="facts">
+    <h3>岗位概况</h3>
+    <dl>
+      <dt>工作经验</dt><dd>{{ selected.experience|join:"、"|default:"未核实" }}</dd>
+      <dt>公司规模</dt><dd>{{ selected.profile }}</dd>
+      <dt>相关技能</dt><dd class="skills">{% for skill in selected.skills %}<span>{{ skill }}</span>{% empty %}未采集，请查看原文{% endfor %}</dd>
+      {% for other in selected.alternatives %}<dt>其他版本</dt><dd class="variant">{{ other.city }} · {{ other.mode }} · {{ other.pay }}</dd>{% endfor %}
+    </dl>
+  </section>
+  <div class="provenance">
+    <details>
+      <summary><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>{{ selected.attribution }} · {{ selected.checked_at|slice:"5:10" }} {{ selected.checked_at|slice:"11:16" }} 核对</span><span>查看来源依据</span> <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      {% if query %}<p>匹配得分 {{ selected.score|floatformat:1 }} 分，仅供组内排序参考，不代表录用概率。</p>{% endif %}
+      <dl>
+        <dt>来源</dt><dd>{% if selected.source_url %}<a target="_blank" rel="noopener noreferrer" href="{{ selected.source_url }}">{{ selected.attribution }} ↗</a>{% else %}{{ selected.attribution }}{% endif %}
+        {% if selected.license %} · <a href="{{ selected.license }}" target="_blank" rel="noopener noreferrer">许可说明 ↗</a>{% endif %} {{ selected.changes }}</dd>
+        <dt>字段依据</dt><dd>{{ selected.evidence.variant }} · {{ selected.evidence.parser }}</dd>
+        {% if selected.evidence.paths.salary %}<dt>薪资依据</dt><dd>{{ selected.evidence.paths.salary }}</dd>{% endif %}
+        {% if selected.evidence.paths.experience %}<dt>经验依据</dt><dd>{{ selected.evidence.paths.experience }}</dd>{% endif %}
+        {% if selected.evidence.paths.profile %}<dt>人数依据</dt><dd>{{ selected.evidence.paths.profile }}</dd>{% endif %}
+        {% if selected.evidence.paths.skills %}<dt>技能依据</dt><dd>{{ selected.evidence.paths.skills }}</dd>{% endif %}
+        {% if selected.evidence.paths.observed %}<dt>来源采样</dt><dd>{{ selected.evidence.paths.observed|slice:":10" }}（UTC）</dd>{% endif %}
+        {% if selected.published %}<dt>发布日期</dt><dd>{{ selected.published|slice:":10" }}</dd>{% else %}<dt>首次发现</dt><dd>{{ selected.first_seen|slice:":10" }} · 发布日期未知</dd>{% endif %}
+        <dt>核对时间</dt><dd>{{ selected.checked_at|slice:":10" }}　{{ selected.checked_at|slice:"11:16" }}（北京时间）</dd>
+        <dt>可见至</dt><dd>{{ selected.expires_at|slice:":10" }}　{{ selected.expires_at|slice:"11:16" }}</dd></dl>
+        {% if selected.entries|length > 1 %}<p>同岗入口　{% for ref in selected.entries %}<a href="{{ ref.entry }}">{{ ref.source }} ↗</a>　{% endfor %}</p>{% endif %}
+      <small>仅核对接口字段。语言、用工与在招状态以原始页面为准。</small>
+    </details>
+    {% if user.is_authenticated and selected.trackable %}
+    <button popovertarget="feedback"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg>反馈</button>
+    <form popover id="feedback" class="panel" method="post" action="/api/v1/feedback">{% csrf_token %}
+      <div class="panel-title"><h2>反馈岗位问题</h2><button type="button" popovertarget="feedback" aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <input type="hidden" name="search" value="{{ id }}"><input type="hidden" name="job" value="{{ selected.id }}">
+      <p>{{ selected.title }} · {{ selected.company }}</p>
+      <select aria-label="反馈类型" name="kind"><option value="expired">岗位失效</option><option value="field">字段错误</option><option value="duplicate">重复</option><option value="irrelevant">无关</option></select>
+      <button class="primary">提交反馈</button>
+    </form>
+    {% elif not user.is_authenticated and selected.trackable %}<a href="/accounts/login/{% if persistent %}?next={{ request.path }}%23detail{% endif %}">登录反馈</a>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="same-origin">
+<title>{% if query %}{{ heading }} · {% endif %}寻岗 · Job Scout</title>
+<style>{% include "jobs/theme.css" %}</style>
+</head>
+<body>
+{% include "jobs/icons.html" %}
+<a class="skip" href="#main">跳到主要内容</a>
+<aside id="sidebar" aria-label="工作区">
+  <div class="brand-row">
+    <a class="brand" href="/"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#006758"/><circle cx="20" cy="20" r="13" fill="none" stroke="#95ead1" stroke-width="1.5"/><path fill="#fff" d="M29 10 23 23 10 29 16.5 16.5Z"/><circle cx="20" cy="20" r="2" fill="#006758"/></svg>寻岗 <small>Job Scout</small></a>
+    <button type="button" class="icon-only" data-sidebar aria-label="收起侧栏"><svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg></button>
+  </div>
+  <nav aria-label="主导航">
+    <a href="/" {% if start_page %}aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg>新搜索</a>
+    <a href="/china/" {% if china and not start_page and not query %}aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg>大陆岗位</a>
+    <a href="/live/" {% if live and not china and not start_page and not query %}aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg>远程预览</a>
+    <a href="/mainland/" {% if mainland %}aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use href="#i-source"/></svg>来源目录</a>
+    {% include "jobs/history.html" %}
+    <a class="nav-label" href="/library/" {% if library %}aria-current="page"{% endif %}>我的求职 <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>
+    <a class="favorites-link" href="/library/favorites/{% if persistent and web_at %}?search={{ id }}{% endif %}" {% if stars %}aria-current="page"{% endif %}><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg>收藏的岗位<small data-favorite-total>{{ favorite_count }}</small></a>
+    <a href="/library/#reviews"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>复查动态</a>
+    {% if saved_choices %}
+    <details open>
+      <summary class="nav-label">已保存的搜索 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+      {% for sid,rev,name in saved_choices %}
+      <form action="/api/v1/saved-searches/{{ sid }}" method="post">{% csrf_token %}
+        <input type="hidden" name="revision" value="{{ rev }}">
+        <button name="action" value="open"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>{{ name|default:"组合搜索" }}</span></button>
+      </form>
+      {% endfor %}
+    </details>
+    {% endif %}
+  </nav>
+  <div id="session-menu" class="menu" popover>
+    <button type="button" data-manage="rename"><svg class="ic" aria-hidden="true"><use href="#i-pencil"/></svg>重命名</button>
+    <button type="button" data-manage="delete"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg>删除</button>
+  </div>
+  <a class="account" href="{% if user.is_authenticated %}/library/{% else %}/accounts/login/{% if persistent %}?next={{ root }}{% if web_at %}?channel=web{% endif %}{% endif %}{% endif %}">
+    <span class="avatar">{% if user.is_authenticated %}{{ user.username|first|upper }}{% else %}<svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>{% endif %}</span>
+    <span><b>{% if user.is_authenticated %}{{ user.username }}{% else %}登录{% endif %}</b><small>{% if user.is_authenticated %}本机工作区{% else %}访客模式{% endif %}</small></span><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg>
+  </a>
+</aside>
+<dialog id="drawer" aria-label="主导航"></dialog>
+<main id="main" tabindex="-1">
+  <header class="topbar">
+    <button type="button" class="icon-only open-nav" data-sidebar aria-label="打开侧栏" aria-controls="sidebar"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+    {% block toolbar %}<a class="crumb" href="/">新搜索</a><span class="bar-title">{% if library %}我的求职{% elif mainland %}来源目录{% else %}寻岗{% endif %}</span>{% endblock %}
+  </header>
+  <noscript><nav class="quick"><a href="/">新搜索</a><a href="/china/">大陆岗位</a><a href="/live/">远程预览</a><a href="/mainland/">来源目录</a><a href="/library/">我的求职</a></nav></noscript>
+  {% block content %}{% endblock %}
+</main>
+  <dialog id="session-dialog" aria-labelledby="session-heading">
+    <form method="post">{% csrf_token %}
+      <div class="panel-title"><h2 id="session-heading"></h2>
+        <button type="button" class="icon-only" data-cancel aria-label="关闭"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <div data-rename>
+        <input name="name" maxlength="40" required aria-label="会话名称" autocomplete="off">
+        <p>仅修改名称，搜索条件不变。</p>
+      </div>
+      <div data-delete>
+        将删除「<strong></strong>」及其搜索结果。
+        <p>已保存的搜索和收藏不受影响。</p>
+      </div>
+      <p data-session-error aria-live="polite" hidden></p>
+      <div class="actions"><button type="button" class="outline" data-cancel>取消</button><button class="primary" type="submit"></button></div>
+    </form>
+  </dialog>
+<div id="favorite-toast" {% if not user.is_authenticated %}data-guest{% endif %} hidden><span role="status"></span><button type="button"></button></div>
+<script>{% include "jobs/ui.js" %}</script>
+</body>
+</html>

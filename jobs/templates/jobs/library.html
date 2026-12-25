@@ -1,0 +1,21 @@
+{% extends "jobs/base.html" %}
+{% block content %}
+<section class="library control">
+<div class="tools"><h1>我的求职</h1><form action="/accounts/logout/" method="post">{% csrf_token %}{{ user.username }} <button>退出</button></form></div>
+<h2 id="reviews">保存的搜索</h2>
+<p>开启本机复查任务后，系统每天检查一次。打开搜索后可调整条件并替换原搜索。删除条件不影响独立收藏。</p>
+<div class="rules"><a href="/library/">全部</a> · <a href="?kind=new">新增</a> · <a href="?kind=reopened">重新开放</a> · <a href="?kind=qualified">新符合</a></div>
+{% for s in saved %}<article>
+<h3>{{ s.title }}　<small>第 {{ s.revision }} 版</small></h3>
+{% for k, p in s.progress.items %}<div>{{ p.name }} · {% if p.state == "blocked" %}暂缓，等待补查{% elif not p.success %}正在建立基线{% else %}已复查{% endif %}　上次成功 {{ p.success|date:"m-d H:i"|default:"暂无" }}</div>
+{% empty %}<p>没有可跟踪来源，仅保存条件。请打开搜索手动重查。</p>{% endfor %}
+{% if s.due %}<p>下次到期 {{ s.due|date:"m-d H:i" }}</p>{% endif %}
+<form action="/api/v1/saved-searches/{{ s.id }}" method="post">{% csrf_token %}<input type="hidden" name="revision" value="{{ s.revision }}"><button name="action" value="open">打开搜索</button>{% if s.progress %}<button name="action" value="review">立即复查</button>{% endif %}<button name="action" value="delete">删除搜索</button></form>
+{% for e in s.events %}<hr><div class="tools"><strong>{{ e.label }} · {{ e.title }} · {{ e.company }} · 第 {{ e.batch }} 批</strong>{% if e.read %}已读{% else %}<form method="post" action="/api/v1/saved-searches/{{ s.id }}">{% csrf_token %}<input type="hidden" name="revision" value="{{ s.revision }}"><input type="hidden" name="event" value="{{ e.id }}"><button name="action" value="read">标为已读</button></form>{% endif %}</div>{% endfor %}
+</article>{% empty %}<p>登录后在搜索页保存一组条件，即可在这里复查。</p>{% endfor %}
+<div class="tools" id="stars"><h2>收藏的岗位</h2><a href="/library/favorites/">查看全部收藏（{{ favorite_count }}） →</a></div>
+{% for m in favorites %}<article><h3>{{ m.title }} · {{ m.company }}</h3><p>{{ m.source }} · 核验于 {{ m.checked_at|date:"m-d H:i" }} · {% if m.status == "open" %}在招{% else %}暂不可用{% endif %}</p><form action="/api/v1/favorites/{{ m.id }}" method="post">{% csrf_token %}{% if m.status == "open" %}<button name="action" value="open">查看岗位</button>{% endif %}<button name="action" value="delete">取消收藏</button></form></article>{% empty %}{% if not favorite_count %}<p>暂无收藏</p>{% endif %}{% endfor %}
+<h2>我的反馈</h2>
+{% for m in feedback %}<article><div class="tools"><strong>{{ m.title }} · {{ m.label }} · 已受理</strong><form action="/api/v1/feedback/{{ m.id }}" method="post">{% csrf_token %}<button name="action" value="delete">撤回反馈</button></form></div></article>{% empty %}<p>暂无反馈</p>{% endfor %}
+</section>
+{% endblock %}

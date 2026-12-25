@@ -1,0 +1,23 @@
+{
+  "url": "https://himalayas.app/jobs/api/search?country=CN&timezone=UTC%2B8&page=1",
+  "threshold_seconds": 3600,
+  "observations": [
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 16:33:08 GMT",
+      "age": "6572",
+      "bytes": 124701,
+      "at": "2026-12-24T16:33:09.306569+00:00",
+      "count": 20
+    },
+    {
+      "status": 200,
+      "date": "Thu, 24 Dec 2026 16:47:47 GMT",
+      "age": "7451",
+      "bytes": 124701,
+      "at": "2026-12-24T16:47:48.534774+00:00",
+      "count": 20
+    }
+  ],
+  "result": "live test_public_feed_contract failed with stale response"
+}

@@ -1,0 +1,888 @@
+{
+ "time": "2026-12-24T16:47:25.103862+00:00",
+ "sources": {
+  "jobsweep-cn": [
+   "JobSweep",
+   "https://jobsweep.works/terms"
+  ],
+  "cleanfeeds-cn": [
+   "CleanFeeds",
+   "https://huggingface.co/datasets/cleanfeeds/tech-jobs-daily"
+  ],
+  "storesignal-cn": [
+   "StoreSignal fresh jobs sample",
+   "https://huggingface.co/datasets/storesignalhq/fresh-jobs-sample"
+  ]
+ },
+ "cohorts": {
+  "prior": {
+   "rows": 2894,
+   "unique": 2867,
+   "canonical": 2867,
+   "companies": 242,
+   "exclusive_links": 2769,
+   "exclusive_companies": 240,
+   "fields": {
+    "pay": 10,
+    "base_month": 0,
+    "experience": 1,
+    "general": 1,
+    "size": 41,
+    "mode": 123,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     2,
+     1
+    ],
+    "BJ-BE": [
+     12,
+     0
+    ],
+    "BJ-DA": [
+     4,
+     1
+    ],
+    "BJ-PM": [
+     38,
+     1
+    ],
+    "BJ-SA": [
+     20,
+     2
+    ],
+    "BJ-BD": [
+     2,
+     0
+    ],
+    "BJ-CS": [
+     4,
+     1
+    ],
+    "BJ-OP": [
+     39,
+     0
+    ],
+    "BJ-SC": [
+     12,
+     1
+    ],
+    "BJ-QA": [
+     5,
+     0
+    ],
+    "SH-SE": [
+     35,
+     8
+    ],
+    "SH-BE": [
+     7,
+     0
+    ],
+    "SH-DA": [
+     12,
+     0
+    ],
+    "SH-PM": [
+     35,
+     1
+    ],
+    "SH-SA": [
+     21,
+     3
+    ],
+    "SH-BD": [
+     6,
+     3
+    ],
+    "SH-CS": [
+     11,
+     0
+    ],
+    "SH-OP": [
+     102,
+     2
+    ],
+    "SH-SC": [
+     16,
+     2
+    ],
+    "SH-QA": [
+     14,
+     0
+    ]
+   },
+   "three_or_more": [
+    18,
+    3
+   ],
+   "cities": {
+    "CN-Beijing": 551,
+    "CN-Guangzhou": 460,
+    "CN-Hangzhou": 187,
+    "CN-Shanghai": 923,
+    "CN-Shenzhen": 746
+   }
+  },
+  "new": {
+   "rows": 557,
+   "unique": 557,
+   "canonical": 557,
+   "companies": 17,
+   "exclusive_links": 459,
+   "exclusive_companies": 15,
+   "fields": {
+    "pay": 16,
+    "base_month": 0,
+    "experience": 5,
+    "general": 0,
+    "size": 0,
+    "mode": 80,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     4,
+     0
+    ],
+    "BJ-BE": [
+     0,
+     0
+    ],
+    "BJ-DA": [
+     1,
+     0
+    ],
+    "BJ-PM": [
+     3,
+     0
+    ],
+    "BJ-SA": [
+     7,
+     0
+    ],
+    "BJ-BD": [
+     5,
+     0
+    ],
+    "BJ-CS": [
+     0,
+     0
+    ],
+    "BJ-OP": [
+     0,
+     0
+    ],
+    "BJ-SC": [
+     0,
+     0
+    ],
+    "BJ-QA": [
+     0,
+     0
+    ],
+    "SH-SE": [
+     26,
+     0
+    ],
+    "SH-BE": [
+     1,
+     0
+    ],
+    "SH-DA": [
+     1,
+     0
+    ],
+    "SH-PM": [
+     3,
+     0
+    ],
+    "SH-SA": [
+     14,
+     0
+    ],
+    "SH-BD": [
+     3,
+     0
+    ],
+    "SH-CS": [
+     0,
+     0
+    ],
+    "SH-OP": [
+     7,
+     0
+    ],
+    "SH-SC": [
+     4,
+     0
+    ],
+    "SH-QA": [
+     1,
+     0
+    ]
+   },
+   "three_or_more": [
+    10,
+    0
+   ],
+   "cities": {
+    "CN-Beijing": 63,
+    "CN-Guangzhou": 134,
+    "CN-Hangzhou": 12,
+    "CN-Shanghai": 291,
+    "CN-Shenzhen": 57
+   }
+  },
+  "union": {
+   "rows": 3451,
+   "unique": 3424,
+   "canonical": 3424,
+   "companies": 257,
+   "exclusive_links": 3326,
+   "exclusive_companies": 257,
+   "fields": {
+    "pay": 26,
+    "base_month": 0,
+    "experience": 6,
+    "general": 1,
+    "size": 41,
+    "mode": 203,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     6,
+     1
+    ],
+    "BJ-BE": [
+     12,
+     0
+    ],
+    "BJ-DA": [
+     5,
+     1
+    ],
+    "BJ-PM": [
+     41,
+     1
+    ],
+    "BJ-SA": [
+     27,
+     2
+    ],
+    "BJ-BD": [
+     7,
+     0
+    ],
+    "BJ-CS": [
+     4,
+     1
+    ],
+    "BJ-OP": [
+     39,
+     0
+    ],
+    "BJ-SC": [
+     12,
+     1
+    ],
+    "BJ-QA": [
+     5,
+     0
+    ],
+    "SH-SE": [
+     61,
+     8
+    ],
+    "SH-BE": [
+     8,
+     0
+    ],
+    "SH-DA": [
+     13,
+     0
+    ],
+    "SH-PM": [
+     38,
+     1
+    ],
+    "SH-SA": [
+     35,
+     3
+    ],
+    "SH-BD": [
+     9,
+     3
+    ],
+    "SH-CS": [
+     11,
+     0
+    ],
+    "SH-OP": [
+     109,
+     2
+    ],
+    "SH-SC": [
+     20,
+     2
+    ],
+    "SH-QA": [
+     15,
+     0
+    ]
+   },
+   "three_or_more": [
+    20,
+    3
+   ],
+   "cities": {
+    "CN-Beijing": 614,
+    "CN-Guangzhou": 594,
+    "CN-Hangzhou": 199,
+    "CN-Shanghai": 1214,
+    "CN-Shenzhen": 803
+   }
+  },
+  "cleanfeeds-cn": {
+   "rows": 9,
+   "unique": 9,
+   "canonical": 9,
+   "companies": 1,
+   "exclusive_links": 9,
+   "exclusive_companies": 1,
+   "fields": {
+    "pay": 0,
+    "base_month": 0,
+    "experience": 0,
+    "general": 0,
+    "size": 0,
+    "mode": 0,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     0,
+     0
+    ],
+    "BJ-BE": [
+     0,
+     0
+    ],
+    "BJ-DA": [
+     0,
+     0
+    ],
+    "BJ-PM": [
+     3,
+     0
+    ],
+    "BJ-SA": [
+     0,
+     0
+    ],
+    "BJ-BD": [
+     0,
+     0
+    ],
+    "BJ-CS": [
+     0,
+     0
+    ],
+    "BJ-OP": [
+     0,
+     0
+    ],
+    "BJ-SC": [
+     0,
+     0
+    ],
+    "BJ-QA": [
+     0,
+     0
+    ],
+    "SH-SE": [
+     0,
+     0
+    ],
+    "SH-BE": [
+     0,
+     0
+    ],
+    "SH-DA": [
+     0,
+     0
+    ],
+    "SH-PM": [
+     1,
+     0
+    ],
+    "SH-SA": [
+     1,
+     0
+    ],
+    "SH-BD": [
+     0,
+     0
+    ],
+    "SH-CS": [
+     0,
+     0
+    ],
+    "SH-OP": [
+     0,
+     0
+    ],
+    "SH-SC": [
+     0,
+     0
+    ],
+    "SH-QA": [
+     0,
+     0
+    ]
+   },
+   "three_or_more": [
+    1,
+    0
+   ],
+   "cities": {
+    "CN-Beijing": 5,
+    "CN-Shanghai": 4
+   }
+  },
+  "jobsweep-cn": {
+   "rows": 16,
+   "unique": 16,
+   "canonical": 16,
+   "companies": 5,
+   "exclusive_links": 16,
+   "exclusive_companies": 4,
+   "fields": {
+    "pay": 16,
+    "base_month": 0,
+    "experience": 0,
+    "general": 0,
+    "size": 0,
+    "mode": 0,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     0,
+     0
+    ],
+    "BJ-BE": [
+     0,
+     0
+    ],
+    "BJ-DA": [
+     0,
+     0
+    ],
+    "BJ-PM": [
+     0,
+     0
+    ],
+    "BJ-SA": [
+     0,
+     0
+    ],
+    "BJ-BD": [
+     0,
+     0
+    ],
+    "BJ-CS": [
+     0,
+     0
+    ],
+    "BJ-OP": [
+     0,
+     0
+    ],
+    "BJ-SC": [
+     0,
+     0
+    ],
+    "BJ-QA": [
+     0,
+     0
+    ],
+    "SH-SE": [
+     1,
+     0
+    ],
+    "SH-BE": [
+     0,
+     0
+    ],
+    "SH-DA": [
+     0,
+     0
+    ],
+    "SH-PM": [
+     0,
+     0
+    ],
+    "SH-SA": [
+     0,
+     0
+    ],
+    "SH-BD": [
+     0,
+     0
+    ],
+    "SH-CS": [
+     0,
+     0
+    ],
+    "SH-OP": [
+     0,
+     0
+    ],
+    "SH-SC": [
+     0,
+     0
+    ],
+    "SH-QA": [
+     0,
+     0
+    ]
+   },
+   "three_or_more": [
+    0,
+    0
+   ],
+   "cities": {
+    "CN-Shanghai": 16
+   }
+  },
+  "stapply-eightfold": {
+   "rows": 492,
+   "unique": 492,
+   "canonical": 492,
+   "companies": 5,
+   "exclusive_links": 394,
+   "exclusive_companies": 5,
+   "fields": {
+    "pay": 0,
+    "base_month": 0,
+    "experience": 4,
+    "general": 0,
+    "size": 0,
+    "mode": 80,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     4,
+     0
+    ],
+    "BJ-BE": [
+     0,
+     0
+    ],
+    "BJ-DA": [
+     0,
+     0
+    ],
+    "BJ-PM": [
+     0,
+     0
+    ],
+    "BJ-SA": [
+     2,
+     0
+    ],
+    "BJ-BD": [
+     3,
+     0
+    ],
+    "BJ-CS": [
+     0,
+     0
+    ],
+    "BJ-OP": [
+     0,
+     0
+    ],
+    "BJ-SC": [
+     0,
+     0
+    ],
+    "BJ-QA": [
+     0,
+     0
+    ],
+    "SH-SE": [
+     24,
+     0
+    ],
+    "SH-BE": [
+     1,
+     0
+    ],
+    "SH-DA": [
+     0,
+     0
+    ],
+    "SH-PM": [
+     2,
+     0
+    ],
+    "SH-SA": [
+     3,
+     0
+    ],
+    "SH-BD": [
+     1,
+     0
+    ],
+    "SH-CS": [
+     0,
+     0
+    ],
+    "SH-OP": [
+     7,
+     0
+    ],
+    "SH-SC": [
+     4,
+     0
+    ],
+    "SH-QA": [
+     1,
+     0
+    ]
+   },
+   "three_or_more": [
+    6,
+    0
+   ],
+   "cities": {
+    "CN-Beijing": 49,
+    "CN-Guangzhou": 134,
+    "CN-Hangzhou": 12,
+    "CN-Shanghai": 246,
+    "CN-Shenzhen": 51
+   }
+  },
+  "stapply-google": {
+   "rows": 33,
+   "unique": 33,
+   "canonical": 33,
+   "companies": 1,
+   "exclusive_links": 33,
+   "exclusive_companies": 1,
+   "fields": {
+    "pay": 0,
+    "base_month": 0,
+    "experience": 1,
+    "general": 0,
+    "size": 0,
+    "mode": 0,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     0,
+     0
+    ],
+    "BJ-BE": [
+     0,
+     0
+    ],
+    "BJ-DA": [
+     1,
+     0
+    ],
+    "BJ-PM": [
+     0,
+     0
+    ],
+    "BJ-SA": [
+     4,
+     0
+    ],
+    "BJ-BD": [
+     2,
+     0
+    ],
+    "BJ-CS": [
+     0,
+     0
+    ],
+    "BJ-OP": [
+     0,
+     0
+    ],
+    "BJ-SC": [
+     0,
+     0
+    ],
+    "BJ-QA": [
+     0,
+     0
+    ],
+    "SH-SE": [
+     1,
+     0
+    ],
+    "SH-BE": [
+     0,
+     0
+    ],
+    "SH-DA": [
+     1,
+     0
+    ],
+    "SH-PM": [
+     0,
+     0
+    ],
+    "SH-SA": [
+     10,
+     0
+    ],
+    "SH-BD": [
+     2,
+     0
+    ],
+    "SH-CS": [
+     0,
+     0
+    ],
+    "SH-OP": [
+     0,
+     0
+    ],
+    "SH-SC": [
+     0,
+     0
+    ],
+    "SH-QA": [
+     0,
+     0
+    ]
+   },
+   "three_or_more": [
+    2,
+    0
+   ],
+   "cities": {
+    "CN-Beijing": 8,
+    "CN-Shanghai": 21,
+    "CN-Shenzhen": 4
+   }
+  },
+  "storesignal-cn": {
+   "rows": 7,
+   "unique": 7,
+   "canonical": 7,
+   "companies": 6,
+   "exclusive_links": 7,
+   "exclusive_companies": 3,
+   "fields": {
+    "pay": 0,
+    "base_month": 0,
+    "experience": 0,
+    "general": 0,
+    "size": 0,
+    "mode": 0,
+    "all_four": 0
+   },
+   "queries": {
+    "BJ-SE": [
+     0,
+     0
+    ],
+    "BJ-BE": [
+     0,
+     0
+    ],
+    "BJ-DA": [
+     0,
+     0
+    ],
+    "BJ-PM": [
+     0,
+     0
+    ],
+    "BJ-SA": [
+     1,
+     0
+    ],
+    "BJ-BD": [
+     0,
+     0
+    ],
+    "BJ-CS": [
+     0,
+     0
+    ],
+    "BJ-OP": [
+     0,
+     0
+    ],
+    "BJ-SC": [
+     0,
+     0
+    ],
+    "BJ-QA": [
+     0,
+     0
+    ],
+    "SH-SE": [
+     0,
+     0
+    ],
+    "SH-BE": [
+     0,
+     0
+    ],
+    "SH-DA": [
+     0,
+     0
+    ],
+    "SH-PM": [
+     0,
+     0
+    ],
+    "SH-SA": [
+     0,
+     0
+    ],
+    "SH-BD": [
+     0,
+     0
+    ],
+    "SH-CS": [
+     0,
+     0
+    ],
+    "SH-OP": [
+     0,
+     0
+    ],
+    "SH-SC": [
+     0,
+     0
+    ],
+    "SH-QA": [
+     0,
+     0
+    ]
+   },
+   "three_or_more": [
+    0,
+    0
+   ],
+   "cities": {
+    "CN-Beijing": 1,
+    "CN-Shanghai": 4,
+    "CN-Shenzhen": 2
+   }
+  }
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "frozen": "2026-12-24T16:40:18.364812+00:00",
+  "publisher": "wjewell3/company-career-site-job-postings",
+  "revision": "70e624b4ce2b3cc24f638f158f9e9d74d253f231",
+  "file": "ff789d0cd7b9cc78aefe39490aba38ff9816bb47e3b10c117beeda5f4ee98d0f",
+  "rules": {
+    "contracts.py": "cd8a03ec33ce3f562a000c082132ff5468cb55baf8984fb41e55e58ec1eb6f04",
+    "matching.py": "7134dbbeb72e5beffed31ec2e260898e072c1a7d6b1f8314a6ea682d06144dea",
+    "natural.py": "7fe2dfd184d7498601c4a8d5180ed03e5ce2f7a8873f2b12d6ec42169a493af6",
+    "ranking.py": "17663f395b705812a406ce357f379b0eecb09f5e2c4a23c7cc5de945a429e3c2",
+    "search.py": "deb66ddd693530ce04b606ed15a2caae93d66e0e0627d5bac77e6cc1b190bec9",
+    "facts.py": "92764b0efc43fb347d65dffbabc746975fed69005a7760c716e6a97bc387e53e",
+    "lifecycle.py": "a56bd3cc0739da633bda1a18bd12d27b24a0505ebd63ab2b26cf93d70010459c",
+    "queries.csv": "186065c9d096801d15f0e0ef5fbb79eb933329528b145fb065f9fb39d97fcf8a",
+    "exclude.txt": "e60f1ad144c443e0936e6b7aba4d6fa92cb0cac3a5ec71167a5b54f51e97e4f0",
+    "evaluate.py": "8da194ca56bd5ba84970d44cd0c56f9fb73cdcbf4f65897d85daafb6a4ff5bc2",
+    "versions_m5.py": "b8ded0de158eb269df464e753230970b0ed28a6aad1fcbcf44971df7b97b807f"
+  }
+}

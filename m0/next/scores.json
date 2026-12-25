@@ -1,0 +1,1564 @@
+{
+ "source": "Headcount Labs https://headcountlabs.com · ODbL 1.0 / DbCL 1.0 · aggregate metrics only",
+ "groups": {
+  "BJ-dev": {
+   "n": 30,
+   "employers": 18,
+   "digest": "69ceb60c968e948bb081abf1013f99dcc7dbb1fdf84e8337d4e4a44cefcfcffd",
+   "metrics": [
+    {
+     "id": "BJ-dev-1",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-dev-2",
+     "parsed": true,
+     "gold": 2,
+     "matches": 2,
+     "tp10": 2,
+     "tp50": 2,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-dev-3",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-4",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-5",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-dev-6",
+     "parsed": true,
+     "gold": 11,
+     "matches": 11,
+     "tp10": 10,
+     "tp50": 11,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-dev-7",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-8",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-9",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-10",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-11",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-12",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-13",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-14",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-15",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-16",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-17",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-18",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-19",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-dev-20",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 20,
+    "queries": 20,
+    "p10": {
+     "n": 1,
+     "macro": 1.0
+    },
+    "r50": {
+     "n": 4,
+     "macro": 1.0
+    },
+    "empty": [
+     16,
+     16
+    ],
+    "sparse": [
+     3,
+     3
+    ],
+    "misses_sparse": 0
+   }
+  },
+  "BJ-blind": {
+   "n": 42,
+   "employers": 24,
+   "digest": "3acba8766c8aeba5819f410be2bb6a5ec7328c2ff307ece2544f076c654a28bb",
+   "metrics": [
+    {
+     "id": "BJ-blind-1",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-blind-2",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-blind-3",
+     "parsed": true,
+     "gold": 5,
+     "matches": 4,
+     "tp10": 4,
+     "tp50": 4,
+     "wrong": 0,
+     "p10": null,
+     "r50": 0.8
+    },
+    {
+     "id": "BJ-blind-4",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-blind-5",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "BJ-blind-6",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-blind-7",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-blind-8",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "BJ-blind-9",
+     "parsed": true
+    },
+    {
+     "id": "BJ-blind-10",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 10,
+    "queries": 10,
+    "p10": {
+     "n": 0,
+     "macro": null
+    },
+    "r50": {
+     "n": 5,
+     "macro": 0.96
+    },
+    "empty": [
+     4,
+     4
+    ],
+    "sparse": [
+     5,
+     5
+    ],
+    "misses_sparse": 1
+   }
+  },
+  "SH-dev": {
+   "n": 173,
+   "employers": 54,
+   "digest": "b7b6b34d45786e93d46db2c6aa297f9b5ebb4ebfe7133e5831474eb5cb9eb394",
+   "metrics": [
+    {
+     "id": "SH-dev-1",
+     "parsed": true,
+     "gold": 2,
+     "matches": 2,
+     "tp10": 2,
+     "tp50": 2,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-2",
+     "parsed": true,
+     "gold": 8,
+     "matches": 9,
+     "tp10": 8,
+     "tp50": 8,
+     "wrong": 1,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-3",
+     "parsed": true,
+     "gold": 4,
+     "matches": 4,
+     "tp10": 4,
+     "tp50": 4,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-4",
+     "parsed": true,
+     "gold": 14,
+     "matches": 14,
+     "tp10": 10,
+     "tp50": 14,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-5",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-6",
+     "parsed": true,
+     "gold": 33,
+     "matches": 33,
+     "tp10": 10,
+     "tp50": 33,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-7",
+     "parsed": true,
+     "gold": 14,
+     "matches": 14,
+     "tp10": 10,
+     "tp50": 14,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-8",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-9",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-10",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-11",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-12",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-13",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-14",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-15",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-16",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-17",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-18",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-dev-19",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-dev-20",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 20,
+    "queries": 20,
+    "p10": {
+     "n": 3,
+     "macro": 1.0
+    },
+    "r50": {
+     "n": 8,
+     "macro": 1.0
+    },
+    "empty": [
+     12,
+     12
+    ],
+    "sparse": [
+     5,
+     5
+    ],
+    "misses_sparse": 0
+   }
+  },
+  "SH-blind": {
+   "n": 114,
+   "employers": 58,
+   "digest": "08760fc458ae2dbffe6bc25a08cb7e7487954c1172297007a1706461eece0d1e",
+   "metrics": [
+    {
+     "id": "SH-blind-1",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-blind-2",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-blind-3",
+     "parsed": true,
+     "gold": 5,
+     "matches": 5,
+     "tp10": 5,
+     "tp50": 5,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-blind-4",
+     "parsed": true,
+     "gold": 5,
+     "matches": 5,
+     "tp10": 5,
+     "tp50": 5,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-blind-5",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-blind-6",
+     "parsed": true,
+     "gold": 2,
+     "matches": 2,
+     "tp10": 2,
+     "tp50": 2,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "SH-blind-7",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-blind-8",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "SH-blind-9",
+     "parsed": true
+    },
+    {
+     "id": "SH-blind-10",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 10,
+    "queries": 10,
+    "p10": {
+     "n": 0,
+     "macro": null
+    },
+    "r50": {
+     "n": 5,
+     "macro": 1.0
+    },
+    "empty": [
+     4,
+     4
+    ],
+    "sparse": [
+     5,
+     5
+    ],
+    "misses_sparse": 0
+   }
+  },
+  "US-dev": {
+   "n": 400,
+   "employers": 287,
+   "digest": "6c8f98bfb878d8903c72edb6dded3e997e83914857f446f1a38f9edeff8637f5",
+   "metrics": [
+    {
+     "id": "US-dev-1",
+     "parsed": true,
+     "gold": 10,
+     "matches": 10,
+     "tp10": 10,
+     "tp50": 10,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-2",
+     "parsed": true,
+     "gold": 22,
+     "matches": 22,
+     "tp10": 10,
+     "tp50": 22,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-3",
+     "parsed": true,
+     "gold": 18,
+     "matches": 18,
+     "tp10": 10,
+     "tp50": 18,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-4",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-5",
+     "parsed": true,
+     "gold": 16,
+     "matches": 16,
+     "tp10": 10,
+     "tp50": 16,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-6",
+     "parsed": true,
+     "gold": 79,
+     "matches": 79,
+     "tp10": 10,
+     "tp50": 50,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": null
+    },
+    {
+     "id": "US-dev-7",
+     "parsed": true,
+     "gold": 45,
+     "matches": 45,
+     "tp10": 10,
+     "tp50": 45,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-8",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-9",
+     "parsed": true,
+     "gold": 4,
+     "matches": 4,
+     "tp10": 4,
+     "tp50": 4,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-10",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-11",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-dev-12",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-13",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-14",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-15",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-16",
+     "parsed": true,
+     "gold": 0,
+     "matches": 1,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 1,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-17",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-18",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-19",
+     "parsed": true,
+     "gold": 0,
+     "matches": 2,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 2,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "US-dev-20",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 20,
+    "queries": 20,
+    "p10": {
+     "n": 6,
+     "macro": 1.0
+    },
+    "r50": {
+     "n": 10,
+     "macro": 1.0
+    },
+    "empty": [
+     7,
+     9
+    ],
+    "sparse": [
+     5,
+     5
+    ],
+    "misses_sparse": 0
+   }
+  },
+  "US-blind": {
+   "n": 400,
+   "employers": 294,
+   "digest": "3b049f01488b7bbb615f891ed186a0848383df962d61914cc7db1015c855465b",
+   "metrics": [
+    {
+     "id": "US-blind-1",
+     "parsed": true,
+     "gold": 10,
+     "matches": 10,
+     "tp10": 10,
+     "tp50": 10,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-blind-2",
+     "parsed": true,
+     "gold": 9,
+     "matches": 9,
+     "tp10": 9,
+     "tp50": 9,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-blind-3",
+     "parsed": true,
+     "gold": 16,
+     "matches": 13,
+     "tp10": 10,
+     "tp50": 13,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 0.8125
+    },
+    {
+     "id": "US-blind-4",
+     "parsed": true,
+     "gold": 24,
+     "matches": 24,
+     "tp10": 10,
+     "tp50": 24,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-blind-5",
+     "parsed": true,
+     "gold": 18,
+     "matches": 12,
+     "tp10": 10,
+     "tp50": 12,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 0.6666666666666666
+    },
+    {
+     "id": "US-blind-6",
+     "parsed": true,
+     "gold": 5,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": 0.0
+    },
+    {
+     "id": "US-blind-7",
+     "parsed": true,
+     "gold": 5,
+     "matches": 5,
+     "tp10": 5,
+     "tp50": 5,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "US-blind-8",
+     "parsed": true,
+     "gold": 11,
+     "matches": 11,
+     "tp10": 10,
+     "tp50": 11,
+     "wrong": 0,
+     "p10": 1.0,
+     "r50": 1.0
+    },
+    {
+     "id": "US-blind-9",
+     "parsed": true
+    },
+    {
+     "id": "US-blind-10",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 10,
+    "queries": 10,
+    "p10": {
+     "n": 5,
+     "macro": 1.0
+    },
+    "r50": {
+     "n": 8,
+     "macro": 0.8099
+    },
+    "empty": [
+     1,
+     1
+    ],
+    "sparse": [
+     2,
+     3
+    ],
+    "misses_sparse": 5
+   }
+  },
+  "RM-dev": {
+   "n": 50,
+   "employers": 30,
+   "digest": "5658c399672d31a96e80fc808185a0df5fc5edc1da5fb51af9021da0f8c2f14b",
+   "metrics": [
+    {
+     "id": "RM-dev-1",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-2",
+     "parsed": true,
+     "gold": 3,
+     "matches": 4,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 1,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-3",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-4",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-5",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-6",
+     "parsed": true,
+     "gold": 7,
+     "matches": 7,
+     "tp10": 7,
+     "tp50": 7,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-7",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-8",
+     "parsed": true,
+     "gold": 0,
+     "matches": 1,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 1,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-9",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-10",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-11",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-12",
+     "parsed": true,
+     "gold": 2,
+     "matches": 2,
+     "tp10": 2,
+     "tp50": 2,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-13",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-14",
+     "parsed": true,
+     "gold": 1,
+     "matches": 1,
+     "tp10": 1,
+     "tp50": 1,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-dev-15",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-16",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-17",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-18",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-19",
+     "parsed": true,
+     "gold": 0,
+     "matches": 3,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 3,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-dev-20",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 20,
+    "queries": 20,
+    "p10": {
+     "n": 0,
+     "macro": null
+    },
+    "r50": {
+     "n": 9,
+     "macro": 1.0
+    },
+    "empty": [
+     9,
+     11
+    ],
+    "sparse": [
+     9,
+     9
+    ],
+    "misses_sparse": 0
+   }
+  },
+  "RM-blind": {
+   "n": 167,
+   "employers": 35,
+   "digest": "fd9b8a8376b42012d63d37bed8508e07ae93e21e12c31ccb9d35e4991de91690",
+   "metrics": [
+    {
+     "id": "RM-blind-1",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-blind-2",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-blind-3",
+     "parsed": true,
+     "gold": 3,
+     "matches": 3,
+     "tp10": 3,
+     "tp50": 3,
+     "wrong": 0,
+     "p10": null,
+     "r50": 1.0
+    },
+    {
+     "id": "RM-blind-4",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-blind-5",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-blind-6",
+     "parsed": true,
+     "gold": 3,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": 0.0
+    },
+    {
+     "id": "RM-blind-7",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-blind-8",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    },
+    {
+     "id": "RM-blind-9",
+     "parsed": false
+    },
+    {
+     "id": "RM-blind-10",
+     "parsed": true,
+     "gold": 0,
+     "matches": 0,
+     "tp10": 0,
+     "tp50": 0,
+     "wrong": 0,
+     "p10": null,
+     "r50": null
+    }
+   ],
+   "summary": {
+    "parsed": 9,
+    "queries": 10,
+    "p10": {
+     "n": 0,
+     "macro": null
+    },
+    "r50": {
+     "n": 2,
+     "macro": 0.5
+    },
+    "empty": [
+     7,
+     7
+    ],
+    "sparse": [
+     1,
+     2
+    ],
+    "misses_sparse": 3
+   }
+  }
+ },
+ "CN": {
+  "parsed": 20,
+  "queries": 20,
+  "p10": {
+   "n": 0,
+   "macro": null
+  },
+  "r50": {
+   "n": 10,
+   "macro": 0.98
+  },
+  "empty": [
+   8,
+   8
+  ],
+  "sparse": [
+   10,
+   10
+  ],
+  "misses_sparse": 1
+ },
+ "overseas": {
+  "parsed": 19,
+  "queries": 20,
+  "p10": {
+   "n": 5,
+   "macro": 1.0
+  },
+  "r50": {
+   "n": 10,
+   "macro": 0.74792
+  },
+  "empty": [
+   8,
+   8
+  ],
+  "sparse": [
+   3,
+   5
+  ],
+  "misses_sparse": 8
+ },
+ "at": "2026-12-24T18:43:34.031728+00:00"
+}

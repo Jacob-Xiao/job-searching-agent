@@ -1,0 +1,408 @@
+{
+  "time": "2026-12-24T14:34:57.773820+00:00",
+  "source": "https://www.stapply.ai/terms",
+  "files": {
+    "pingan": {
+      "rows": 4125,
+      "sha256": "104252f046e897d42791c6ce1dce5b4c3013152b85d8a1fbe47322d4e132f6e0",
+      "bytes": 1515480,
+      "china": 4107,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Shenzhen": 1305,
+        "CN-Shanghai": 468,
+        "CN-Beijing": 108,
+        "CN-Guangzhou": 80,
+        "CN-Hangzhou": 33
+      },
+      "modes": {
+        "unknown": 1994
+      },
+      "companies": 4,
+      "with_date": 0,
+      "employment": 0,
+      "title_skills": 8,
+      "hits": {
+        "BJ-SE": 0,
+        "BJ-BE": 0,
+        "BJ-DA": 0,
+        "BJ-PM": 10,
+        "BJ-SA": 5,
+        "BJ-BD": 2,
+        "BJ-CS": 0,
+        "BJ-OP": 3,
+        "BJ-SC": 2,
+        "BJ-QA": 0,
+        "SH-SE": 0,
+        "SH-BE": 3,
+        "SH-DA": 4,
+        "SH-PM": 29,
+        "SH-SA": 10,
+        "SH-BD": 6,
+        "SH-CS": 10,
+        "SH-OP": 40,
+        "SH-SC": 4,
+        "SH-QA": 0
+      },
+      "sample_size": 193,
+      "sample_cities": {
+        "CN-Shenzhen": 40,
+        "CN-Shanghai": 40,
+        "CN-Hangzhou": 33,
+        "CN-Beijing": 40,
+        "CN-Guangzhou": 40
+      }
+    },
+    "jd": {
+      "rows": 1118,
+      "sha256": "0e5611a9d9e3d0a02a5a2c56378738244e8cdc0c453709d3cc2828d77079cbe8",
+      "bytes": 497111,
+      "china": 1118,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Beijing": 377,
+        "CN-Shanghai": 53
+      },
+      "modes": {
+        "unknown": 430
+      },
+      "companies": 1,
+      "with_date": 430,
+      "employment": 0,
+      "title_skills": 1,
+      "hits": {
+        "BJ-SE": 3,
+        "BJ-BE": 1,
+        "BJ-DA": 3,
+        "BJ-PM": 16,
+        "BJ-SA": 35,
+        "BJ-BD": 10,
+        "BJ-CS": 1,
+        "BJ-OP": 58,
+        "BJ-SC": 7,
+        "BJ-QA": 0,
+        "SH-SE": 0,
+        "SH-BE": 0,
+        "SH-DA": 0,
+        "SH-PM": 3,
+        "SH-SA": 17,
+        "SH-BD": 0,
+        "SH-CS": 0,
+        "SH-OP": 1,
+        "SH-SC": 3,
+        "SH-QA": 0
+      },
+      "sample_size": 80,
+      "sample_cities": {
+        "CN-Beijing": 40,
+        "CN-Shanghai": 40
+      }
+    },
+    "bytedance": {
+      "rows": 1336,
+      "sha256": "fe7f52c86de130f1db83bb4eba6fdb892956a5fee7d20cbd2b9632c2773f2089",
+      "bytes": 984667,
+      "china": 1,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Beijing": 1
+      },
+      "modes": {
+        "unknown": 1
+      },
+      "companies": 1,
+      "with_date": 0,
+      "employment": 1,
+      "title_skills": 0,
+      "hits": {
+        "BJ-SE": 0,
+        "BJ-BE": 0,
+        "BJ-DA": 0,
+        "BJ-PM": 0,
+        "BJ-SA": 0,
+        "BJ-BD": 0,
+        "BJ-CS": 0,
+        "BJ-OP": 0,
+        "BJ-SC": 0,
+        "BJ-QA": 0,
+        "SH-SE": 0,
+        "SH-BE": 0,
+        "SH-DA": 0,
+        "SH-PM": 0,
+        "SH-SA": 0,
+        "SH-BD": 0,
+        "SH-CS": 0,
+        "SH-OP": 0,
+        "SH-SC": 0,
+        "SH-QA": 0
+      },
+      "sample_size": 1,
+      "sample_cities": {
+        "CN-Beijing": 1
+      }
+    },
+    "feishu_hire": {
+      "rows": 28559,
+      "sha256": "1aae7f052b82e0dc2e10849a56ba342eaede95817305d09ba01c62a317775721",
+      "bytes": 13964081,
+      "china": 27307,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Shanghai": 1843,
+        "CN-Hangzhou": 134,
+        "CN-Beijing": 820,
+        "CN-Shenzhen": 703,
+        "CN-Guangzhou": 419
+      },
+      "modes": {
+        "unknown": 3919
+      },
+      "companies": 208,
+      "with_date": 3919,
+      "employment": 3617,
+      "title_skills": 18,
+      "hits": {
+        "BJ-SE": 10,
+        "BJ-BE": 25,
+        "BJ-DA": 7,
+        "BJ-PM": 55,
+        "BJ-SA": 23,
+        "BJ-BD": 0,
+        "BJ-CS": 5,
+        "BJ-OP": 94,
+        "BJ-SC": 16,
+        "BJ-QA": 11,
+        "SH-SE": 24,
+        "SH-BE": 13,
+        "SH-DA": 33,
+        "SH-PM": 63,
+        "SH-SA": 18,
+        "SH-BD": 7,
+        "SH-CS": 5,
+        "SH-OP": 252,
+        "SH-SC": 45,
+        "SH-QA": 52
+      },
+      "sample_size": 200,
+      "sample_cities": {
+        "CN-Shanghai": 40,
+        "CN-Shenzhen": 40,
+        "CN-Guangzhou": 40,
+        "CN-Beijing": 40,
+        "CN-Hangzhou": 40
+      }
+    },
+    "moka": {
+      "rows": 61548,
+      "sha256": "05cef6bf2777509d81696ae12465a5933e34cf1d8bca91cd06466fb7fbd71e73",
+      "bytes": 27620620,
+      "china": 48379,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Beijing": 1283,
+        "CN-Shanghai": 2619
+      },
+      "modes": {
+        "unknown": 3902
+      },
+      "companies": 235,
+      "with_date": 3900,
+      "employment": 2606,
+      "title_skills": 18,
+      "hits": {
+        "BJ-SE": 12,
+        "BJ-BE": 26,
+        "BJ-DA": 8,
+        "BJ-PM": 44,
+        "BJ-SA": 68,
+        "BJ-BD": 3,
+        "BJ-CS": 6,
+        "BJ-OP": 114,
+        "BJ-SC": 12,
+        "BJ-QA": 16,
+        "SH-SE": 14,
+        "SH-BE": 19,
+        "SH-DA": 15,
+        "SH-PM": 117,
+        "SH-SA": 81,
+        "SH-BD": 14,
+        "SH-CS": 24,
+        "SH-OP": 185,
+        "SH-SC": 69,
+        "SH-QA": 66
+      },
+      "sample_size": 80,
+      "sample_cities": {
+        "CN-Shanghai": 40,
+        "CN-Beijing": 40
+      }
+    },
+    "smartrecruiters": {
+      "rows": 380268,
+      "sha256": "5a98b69a3ac7e2243dbc42733280d76d88aee0cee1dfe883adaecad65e2cebf1",
+      "bytes": 191483615,
+      "china": 2830,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Beijing": 57,
+        "CN-Shenzhen": 10,
+        "CN-Shanghai": 281,
+        "CN-Guangzhou": 11
+      },
+      "modes": {
+        "hybrid": 57,
+        "onsite": 302
+      },
+      "companies": 51,
+      "with_date": 359,
+      "employment": 359,
+      "title_skills": 4,
+      "hits": {
+        "BJ-SE": 3,
+        "BJ-BE": 1,
+        "BJ-DA": 0,
+        "BJ-PM": 1,
+        "BJ-SA": 8,
+        "BJ-BD": 1,
+        "BJ-CS": 0,
+        "BJ-OP": 0,
+        "BJ-SC": 2,
+        "BJ-QA": 2,
+        "SH-SE": 6,
+        "SH-BE": 0,
+        "SH-DA": 0,
+        "SH-PM": 13,
+        "SH-SA": 15,
+        "SH-BD": 3,
+        "SH-CS": 1,
+        "SH-OP": 7,
+        "SH-SC": 4,
+        "SH-QA": 2
+      },
+      "sample_size": 101,
+      "sample_cities": {
+        "CN-Beijing": 40,
+        "CN-Shenzhen": 10,
+        "CN-Shanghai": 40,
+        "CN-Guangzhou": 11
+      }
+    },
+    "lever": {
+      "rows": 63690,
+      "sha256": "c2988b9d5bec21ecc40e59d21e56b337cc37acb6c14fd69d44b4cd0928d5fbce",
+      "bytes": 42299571,
+      "china": 172,
+      "manifest_updated": "2026-12-24T11:40:34Z",
+      "cities": {
+        "CN-Shanghai": 11,
+        "CN-Beijing": 1,
+        "CN-Guangzhou": 1,
+        "CN-Shenzhen": 6
+      },
+      "modes": {
+        "hybrid": 9,
+        "onsite": 10
+      },
+      "companies": 12,
+      "with_date": 19,
+      "employment": 16,
+      "title_skills": 0,
+      "hits": {
+        "BJ-SE": 0,
+        "BJ-BE": 0,
+        "BJ-DA": 0,
+        "BJ-PM": 0,
+        "BJ-SA": 0,
+        "BJ-BD": 0,
+        "BJ-CS": 0,
+        "BJ-OP": 0,
+        "BJ-SC": 0,
+        "BJ-QA": 0,
+        "SH-SE": 0,
+        "SH-BE": 0,
+        "SH-DA": 0,
+        "SH-PM": 0,
+        "SH-SA": 0,
+        "SH-BD": 2,
+        "SH-CS": 0,
+        "SH-OP": 0,
+        "SH-SC": 1,
+        "SH-QA": 0
+      },
+      "sample_size": 19,
+      "sample_cities": {
+        "CN-Shenzhen": 6,
+        "CN-Shanghai": 11,
+        "CN-Guangzhou": 1,
+        "CN-Beijing": 1
+      }
+    }
+  },
+  "hits": {
+    "BJ-SE": 28,
+    "BJ-BE": 53,
+    "BJ-DA": 18,
+    "BJ-PM": 126,
+    "BJ-SA": 139,
+    "BJ-BD": 16,
+    "BJ-CS": 12,
+    "BJ-OP": 269,
+    "BJ-SC": 39,
+    "BJ-QA": 29,
+    "SH-SE": 44,
+    "SH-BE": 35,
+    "SH-DA": 52,
+    "SH-PM": 225,
+    "SH-SA": 141,
+    "SH-BD": 32,
+    "SH-CS": 40,
+    "SH-OP": 485,
+    "SH-SC": 126,
+    "SH-QA": 120
+  },
+  "confirmed": {
+    "BJ-SE": 3,
+    "BJ-BE": 1,
+    "BJ-DA": 0,
+    "BJ-PM": 1,
+    "BJ-SA": 8,
+    "BJ-BD": 1,
+    "BJ-CS": 0,
+    "BJ-OP": 0,
+    "BJ-SC": 2,
+    "BJ-QA": 2,
+    "SH-SE": 6,
+    "SH-BE": 0,
+    "SH-DA": 0,
+    "SH-PM": 13,
+    "SH-SA": 15,
+    "SH-BD": 5,
+    "SH-CS": 1,
+    "SH-OP": 7,
+    "SH-SC": 5,
+    "SH-QA": 2
+  },
+  "sample_hits": {
+    "BJ-SE": 2,
+    "BJ-BE": 6,
+    "BJ-DA": 0,
+    "BJ-PM": 9,
+    "BJ-SA": 16,
+    "BJ-BD": 4,
+    "BJ-CS": 0,
+    "BJ-OP": 14,
+    "BJ-SC": 4,
+    "BJ-QA": 2,
+    "SH-SE": 1,
+    "SH-BE": 1,
+    "SH-DA": 0,
+    "SH-PM": 10,
+    "SH-SA": 21,
+    "SH-BD": 2,
+    "SH-CS": 0,
+    "SH-OP": 21,
+    "SH-SC": 4,
+    "SH-QA": 0
+  },
+  "unique": 10624
+}

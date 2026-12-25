@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1902" height="948" viewBox="0 0 1902 948" xml:lang="zh-CN" role="img" aria-labelledby="page-title page-desc">
+  <title id="page-title">寻岗 · 当前会话 · 上海主厨 · 搜索中</title>
+  <desc id="page-desc">桌面侧栏和手机导航抽屉同步显示当前会话。提交时立即显示上海主厨、进度环和搜索中。无需登录或保存搜索。静态设计稿。</desc>
+  <defs>
+    <style>text { font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; }</style>
+    <filter id="lift" x="-15%" y="-50%" width="130%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#172528" flood-opacity=".065"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.1" flood-color="#172528" flood-opacity=".04"/>
+    </filter>
+    <g id="icon-panel"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></g>
+    <g id="icon-edit"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7M17.5 3.5a2.12 2.12 0 1 1 3 3l-9.9 9.9-4 .9.9-4Z"/></g>
+    <g id="icon-bag"><rect x="2.5" y="7.2" width="19" height="13.5" rx="3"/><path d="M8 7V5.3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V7M3 12c6 2.6 12 2.6 18 0M12 12.4v3"/></g>
+    <g id="icon-globe"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.2" ry="9.25"/><path d="M3 12h18"/></g>
+    <g id="icon-source"><path d="M4 4v16M8.5 4v16M13 5v15M16.5 5l4 14.5"/></g>
+    <g id="icon-right"><path d="m9 6 6 6-6 6"/></g>
+    <g id="icon-star"><path d="M7 3.5h10c1.1 0 2 .9 2 2V21l-7-4.5L5 21V5.5c0-1.1.9-2 2-2Z"/></g>
+    <g id="icon-clock"><path d="M3 10a9 9 0 1 1 .8 6m-.9-11v5h5M12 7v5l3 2"/></g>
+    <g id="icon-down"><path d="m6 9 6 6 6-6"/></g>
+    <g id="icon-layers"><path d="m3 8 9-5 9 5-9 5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></g>
+    <g id="icon-filter"><circle cx="9" cy="7" r="2.6"/><circle cx="15" cy="17" r="2.6"/><path d="M3 7h3.4m5.2 0H21M3 17h9.4m5.2 0H21"/></g>
+    <g id="icon-send"><path d="M12 20V4M5 11l7-7 7 7" stroke-width="2.15"/></g>
+    <g id="icon-shield"><path d="M12 2.5c-2 1.7-5.8 3-8 3.5v5c0 4.5 3.8 8.7 8 10.5 4.2-1.8 8-6 8-10.5V6c-2.2-.5-6-1.8-8-3.5Z"/><path d="m8.5 11.7 2.4 2.4 4.7-4.7"/></g>
+    <g id="icon-code"><path d="m7 7-5 5 5 5m10 0 5-5-5-5m-3-14L10 21"/></g>
+    <g id="icon-enter"><path d="M18 6H6v12M18 18 6 6"/></g>
+    <g id="icon-chart"><path d="M5 20v-7m7 7V4m7 16V9" stroke-width="2.4"/></g>
+    <g id="navigation">
+    <g id="brand">
+      <rect x="21" y="20" width="30" height="30" rx="9" fill="#086A56"/>
+      <path d="M46.15 35a10.15 10.15 0 1 1-20.3 0 10.15 10.15 0 1 1 20.3 0" fill="none" stroke="#95DACA" stroke-width="1.2"/>
+      <path d="M43.5 27.5 38.1 37.1 28.5 42.5 33.9 32.9Z" fill="#FFFFFF"/>
+      <circle cx="36" cy="35" r="1.65" fill="#086A56"/>
+      <text x="61" y="41" font-size="18" fill="#202124" font-weight="650">寻岗</text>
+      <text x="106" y="40" font-size="13" fill="#64686E" font-weight="500">Job Scout</text>
+    </g>
+    <g id="primary-navigation">
+      <use xlink:href="#icon-edit" transform="translate(23.5 89.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="104.2" font-size="14.5" fill="#202124">新搜索</text>
+      <use xlink:href="#icon-bag" transform="translate(23.5 131.5) scale(0.79167)" fill="none" stroke="#202124" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="146.2" font-size="14.5" fill="#202124">大陆岗位</text>
+      <use xlink:href="#icon-globe" transform="translate(23.5 173.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="188.2" font-size="14.5" fill="#202124">远程预览</text>
+      <use xlink:href="#icon-source" transform="translate(23.5 215.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="230.2" font-size="14.5" fill="#202124">来源目录</text>
+    </g>
+    </g>
+    <g id="session-title">
+      <circle cx="33" cy="331" r="7.4" fill="none" stroke="#b1d2c9" stroke-width="2"/>
+      <path d="M33 323.6a7.4 7.4 0 0 1 6.41 11.1" stroke="#006758" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <text x="54" y="336" font-size="14.5" fill="#143e35" font-weight="600">上海主厨</text>
+    </g>
+    <g id="personal">
+      <text x="24" y="405" font-size="13" fill="#64686e" font-weight="500">我的求职</text>
+      <use xlink:href="#icon-star" transform="translate(23.5 429.5) scale(0.79167)" fill="none" stroke="#494d52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="444" font-size="14.5" fill="#202124">收藏的岗位</text>
+      <use xlink:href="#icon-clock" transform="translate(23.5 471.5) scale(0.79167)" fill="none" stroke="#494d52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="486" font-size="14.5" fill="#202124">复查动态</text>
+    </g>
+    <g id="account">
+      <circle cx="37" cy="40" r="17" fill="#dcece6"/>
+      <path d="M31 34h12q1 0 1 1v8q0 1-1 1H31q-1 0-1-1v-8q0-1 1-1ZM37 44v3m-3 0h6" fill="none" stroke="#006758" stroke-width="1.4" stroke-linecap="round"/>
+      <text x="64" y="35" font-size="14" fill="#202124" font-weight="600">登录</text><text x="64" y="55" font-size="12.5" fill="#64686e">本机工作区</text>
+    </g>
+    <clipPath id="desktop-clip"><rect width="1440" height="900" rx="14"/></clipPath>
+    <clipPath id="mobile-clip"><rect width="390" height="844" rx="24"/></clipPath>
+  </defs>
+  <rect x="0" y="0" width="1902" height="948" rx="0" fill="#eaedef"/>
+  <g id="desktop" transform="translate(24 24)" clip-path="url(#desktop-clip)">
+    <rect width="1440" height="900" fill="white"/>
+    <g id="desktop-sidebar">
+      <rect x="0" y="0" width="230" height="900" rx="0" fill="#f7f7f8"/>
+      <use xlink:href="#navigation"/>
+      <use xlink:href="#icon-panel" transform="translate(192 26) scale(0.75)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="desktop-current">
+        <text x="24" y="294" font-size="13" fill="#64686e" font-weight="500">当前会话</text>
+        <rect x="12" y="309" width="206" height="44" rx="10" fill="#dfeee9"/>
+        <use xlink:href="#session-title"/>
+        <text x="205" y="336" font-size="12.5" fill="#006758" font-weight="500" text-anchor="end">搜索中</text>
+      </g>
+      <use xlink:href="#personal"/>
+      <use xlink:href="#icon-right" transform="translate(191.5 392.5) scale(0.625)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(0 818)">
+        <path d="M20 0.5h190" stroke="#e8e9eb"/>
+        <use xlink:href="#account"/>
+        <use xlink:href="#icon-right" transform="translate(191.5 31.5) scale(0.70833)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M229.5 0v900" stroke="#e8e9eb"/>
+    </g>
+  <g id="top-bar">
+    <text x="260" y="40" font-size="16" fill="#202124" font-weight="600">新搜索</text>
+    <use xlink:href="#icon-layers" transform="translate(1293.5 26.5) scale(0.70833)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1318" y="40" font-size="14" fill="#494D52">来源状态</text>
+    <use xlink:href="#icon-down" transform="translate(1381.5 27.5) scale(0.625)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="map">
+    <g transform="translate(759 141)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m30 44 36-13 29 11 32-9 9 49-35 12-39-11-42 12Z" fill="#E3EAE6"/>
+    <path d="m29 39 35-12 32 11 30-10 10 50-35 12-40-12-42 12Z" fill="#FFFDF7" stroke="#273B35" stroke-width="2.2"/>
+    <path d="m64 28 32 10 5 51-40-11Z" fill="#E9F4EA"/>
+    <path d="m25 66 14-4 4-7 12 2-1 9-8 4-4 8-20 6Z" fill="#AEDDC7"/>
+    <path d="M64 46c8 3 13 10 14 19s10 13 22 12l1 12-13-4c-11-4-17-11-17-19s-3-11-8-13Z" fill="#B6E1EC"/>
+    <path d="M63 57c-6-3-12-6-18-6l-18 5 1.8-8c13-4 21-7 35 1Z" fill="#CDEAF0"/>
+    <path d="M99 69c7-3 10-10 16-10l15 1 3 13-19 8-14-2Z" fill="#BADFCA"/>
+    <path d="m64 28-3 50m35-40 5 51" fill="none" stroke="#354D45" stroke-width="1.6"/>
+    <path d="m29 39 35-12 32 11 30-10 10 50-35 12-40-12-42 12Z" fill="none" stroke="#273B35" stroke-width="2.2"/>
+    <path d="M39 71c18 2 29-2 38-12 5-6 9-9 16-8" fill="none" stroke="#24443B" stroke-width="2" stroke-dasharray="3 5"/>
+    <circle cx="39" cy="71" r="4" fill="#F1BC68"/>
+    <path d="M43 71a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#24443B" stroke-width="1.7"/>
+    <ellipse cx="99" cy="54" rx="8" ry="2.5" fill="#254939" opacity=".17"/>
+    <path d="M99 53C96 48 82 34 82 23A16.5 16.5 0 1 1 115 23C115 34 104 46 99 53Z" fill="#2B997A" stroke="#183D34" stroke-width="2.3"/>
+    <circle cx="98.5" cy="22.5" r="6" fill="#FAFFFB"/>
+    <path d="M104.5 22.5a6 6 0 1 1-12 0 6 6 0 1 1 12 0" fill="none" stroke="#184638" stroke-width="1.8"/>
+    <path d="m25 27-8-4m15-5-2-9m103 6 4-7m2 16 8-2" fill="none" stroke="#47645B" stroke-width="2"/>
+    </g>
+  </g>
+  <text x="835" y="299" font-size="32" fill="#202124" font-weight="630" text-anchor="middle">想找什么样的工作？</text>
+  <g id="new-search">
+    <title>输入搜索条件后按回车或点击箭头。组合筛选仅检索本地岗位。</title>
+    <rect x="468" y="340" width="734" height="132" rx="24" fill="#FFFFFF" stroke="#D7D9DC" filter="url(#lift)"/>
+    <text x="493" y="382" font-size="17" fill="#202124">上海主厨</text>
+    <use xlink:href="#icon-bag" transform="translate(494.5 429.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="522" y="444" font-size="14" fill="#494D52" font-weight="500">大陆岗位</text>
+    <use xlink:href="#icon-down" transform="translate(586 432) scale(0.58333)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M614.5 430V448" fill="none" stroke="#DDDFE1" stroke-width="1"/>
+    <use xlink:href="#icon-filter" transform="translate(629 430) scale(0.75)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="656" y="444" font-size="14" fill="#494D52" font-weight="500">组合筛选</text>
+    <text x="727" y="444" font-size="13" fill="#6B7076">仅查本地</text>
+    <circle cx="1167" cy="439" r="20" fill="#1F2022"/>
+    <use xlink:href="#icon-send" transform="translate(1156 428) scale(0.91667)" fill="none" stroke="#FFFFFF" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="privacy">
+    <use xlink:href="#icon-shield" transform="translate(497 494) scale(0.66667)" fill="none" stroke="#6B7076" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="521" y="507" font-size="13" fill="#64686E">联网时，DeepSeek 可能收到搜索原文、关键词和候选职位标题。请勿填写个人信息。</text>
+  </g>
+  <g id="examples">
+    <text x="495" y="577" font-size="14" fill="#64686E" font-weight="500">试试这样搜</text>
+    <use xlink:href="#icon-code" transform="translate(496.5 605.5) scale(0.79167)" fill="none" stroke="#64686E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="533" y="620" font-size="15" fill="#494D52">上海或杭州的 Python 后端，月基本工资至少 25000 元</text>
+    <use xlink:href="#icon-enter" transform="translate(1151.5 606.5) scale(0.70833)" fill="none" stroke="#6B7076" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M495 642.5H1174" fill="none" stroke="#EAEBEC" stroke-width="1"/>
+    <use xlink:href="#icon-chart" transform="translate(496.5 660.5) scale(0.79167)" fill="none" stroke="#64686E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="533" y="675" font-size="15" fill="#494D52">北京的数据分析师，要求会 SQL 和 Excel</text>
+    <use xlink:href="#icon-enter" transform="translate(1151.5 661.5) scale(0.70833)" fill="none" stroke="#6B7076" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M495 697.5H1174" fill="none" stroke="#EAEBEC" stroke-width="1"/>
+    <use xlink:href="#icon-bag" transform="translate(496.5 715.5) scale(0.79167)" fill="none" stroke="#64686E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="533" y="730" font-size="15" fill="#494D52">深圳的产品经理，优先考虑 500 人以上的公司</text>
+    <use xlink:href="#icon-enter" transform="translate(1151.5 716.5) scale(0.70833)" fill="none" stroke="#6B7076" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="progress">
+    <rect x="655" y="12" width="130" height="38" rx="19" fill="#202124"/>
+    <text x="720" y="36" font-size="14" fill="white" text-anchor="middle">正在搜索岗位…</text>
+  </g>  </g>
+  <g id="mobile" transform="translate(1488 24)" clip-path="url(#mobile-clip)">
+    <rect width="390" height="844" fill="white"/>
+    <g id="mobile-backdrop">
+      <text x="283" y="38" font-size="14" fill="#64686e">来源状态</text><use xlink:href="#icon-down" transform="translate(353.5 25.5) scale(0.625)" fill="none" stroke="#494d52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="195" y="244" font-size="22" fill="#202124" font-weight="600" text-anchor="middle">想找什么样的工作？</text>
+      <rect x="15" y="276" width="360" height="128" rx="22" stroke="#d7d9dc" fill="white" filter="url(#lift)"/>
+      <circle cx="342" cy="371" r="19" fill="#202124"/><use xlink:href="#icon-send" transform="translate(331.5 360.5) scale(0.875)" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="65" y="434" font-size="13" fill="#64686e">联网会向 DeepSeek 发送城市、职位关键词和</text>
+      <text x="125" y="456" font-size="13" fill="#64686e">候选标题，并访问公开职位页。</text>
+      <use xlink:href="#icon-right" transform="translate(337.5 549.5) scale(0.70833)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 590.5h332" stroke="#e8e9eb"/>
+      <use xlink:href="#icon-right" transform="translate(337.5 613.5) scale(0.70833)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 654.5h332" stroke="#e8e9eb"/>
+      <use xlink:href="#icon-right" transform="translate(337.5 677.5) scale(0.70833)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 718.5h332" stroke="#e8e9eb"/>
+      <rect width="390" height="844" fill="#111827" opacity=".22"/>
+    </g>
+    <g id="mobile-sidebar">
+      <rect x="0" y="0" width="285" height="844" rx="0" fill="#f7f7f8"/>
+      <use xlink:href="#navigation"/>
+      <use xlink:href="#icon-panel" transform="translate(247 26) scale(0.75)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g id="mobile-current">
+        <text x="24" y="294" font-size="13" fill="#64686e" font-weight="500">当前会话</text>
+        <rect x="12" y="309" width="261" height="44" rx="10" fill="#dfeee9"/>
+        <use xlink:href="#session-title"/>
+        <text x="260" y="336" font-size="12.5" fill="#006758" font-weight="500" text-anchor="end">搜索中</text>
+      </g>
+      <use xlink:href="#personal"/>
+      <use xlink:href="#icon-right" transform="translate(246.5 392.5) scale(0.625)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(0 762)">
+        <path d="M20 0.5h245" stroke="#e8e9eb"/>
+        <use xlink:href="#account"/>
+        <use xlink:href="#icon-right" transform="translate(246.5 31.5) scale(0.70833)" fill="none" stroke="#64686e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <path d="M284.5 0v844" stroke="#e8e9eb"/>
+    </g>
+  </g>
+</svg>

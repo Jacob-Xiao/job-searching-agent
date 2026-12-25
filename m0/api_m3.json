@@ -1,0 +1,122 @@
+{
+  "BJ-SE": {
+    "query": "北京软件工程师",
+    "ms": 338,
+    "matches": 1,
+    "top10_title_hits": 1
+  },
+  "BJ-BE": {
+    "query": "北京后端开发",
+    "ms": 200,
+    "matches": 12,
+    "top10_title_hits": 10
+  },
+  "BJ-DA": {
+    "query": "北京数据分析",
+    "ms": 195,
+    "matches": 3,
+    "top10_title_hits": 3
+  },
+  "BJ-PM": {
+    "query": "北京产品经理",
+    "ms": 243,
+    "matches": 38,
+    "top10_title_hits": 10
+  },
+  "BJ-SA": {
+    "query": "北京销售",
+    "ms": 285,
+    "matches": 17,
+    "top10_title_hits": 10
+  },
+  "BJ-BD": {
+    "query": "北京商务拓展",
+    "ms": 239,
+    "matches": 2,
+    "top10_title_hits": 2
+  },
+  "BJ-CS": {
+    "query": "北京客户支持",
+    "ms": 226,
+    "matches": 3,
+    "top10_title_hits": 3
+  },
+  "BJ-OP": {
+    "query": "北京运营",
+    "ms": 275,
+    "matches": 38,
+    "top10_title_hits": 10
+  },
+  "BJ-SC": {
+    "query": "北京供应链与物流",
+    "ms": 190,
+    "matches": 12,
+    "top10_title_hits": 10
+  },
+  "BJ-QA": {
+    "query": "北京质量工程",
+    "ms": 186,
+    "matches": 2,
+    "top10_title_hits": 2
+  },
+  "SH-SE": {
+    "query": "上海软件工程师",
+    "ms": 193,
+    "matches": 5,
+    "top10_title_hits": 5
+  },
+  "SH-BE": {
+    "query": "上海后端开发",
+    "ms": 188,
+    "matches": 5,
+    "top10_title_hits": 5
+  },
+  "SH-DA": {
+    "query": "上海数据分析",
+    "ms": 172,
+    "matches": 10,
+    "top10_title_hits": 10
+  },
+  "SH-PM": {
+    "query": "上海产品经理",
+    "ms": 200,
+    "matches": 30,
+    "top10_title_hits": 10
+  },
+  "SH-SA": {
+    "query": "上海销售",
+    "ms": 199,
+    "matches": 17,
+    "top10_title_hits": 10
+  },
+  "SH-BD": {
+    "query": "上海商务拓展",
+    "ms": 237,
+    "matches": 5,
+    "top10_title_hits": 5
+  },
+  "SH-CS": {
+    "query": "上海客户支持",
+    "ms": 204,
+    "matches": 6,
+    "top10_title_hits": 6
+  },
+  "SH-OP": {
+    "query": "上海运营",
+    "ms": 336,
+    "matches": 93,
+    "top10_title_hits": 10
+  },
+  "SH-SC": {
+    "query": "上海供应链与物流",
+    "ms": 200,
+    "matches": 13,
+    "top10_title_hits": 10
+  },
+  "SH-QA": {
+    "query": "上海质量工程",
+    "ms": 189,
+    "matches": 8,
+    "top10_title_hits": 8
+  }
+}

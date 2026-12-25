@@ -1,0 +1,42 @@
+{
+  "yubhub-beijing": {
+    "old": 94,
+    "now": 94,
+    "overlap": 94,
+    "added": 0,
+    "changed": 0,
+    "missing": 0
+  },
+  "yubhub-shanghai": {
+    "old": 92,
+    "now": 93,
+    "overlap": 92,
+    "added": 1,
+    "changed": 0,
+    "missing": 0
+  },
+  "yubhub-hangzhou": {
+    "old": 16,
+    "now": 17,
+    "overlap": 16,
+    "added": 1,
+    "changed": 0,
+    "missing": 0
+  },
+  "yubhub-shenzhen": {
+    "old": 93,
+    "now": 94,
+    "overlap": 93,
+    "added": 1,
+    "changed": 0,
+    "missing": 0
+  },
+  "yubhub-guangzhou": {
+    "old": 100,
+    "now": 100,
+    "overlap": 100,
+    "added": 0,
+    "changed": 0,
+    "missing": 0
+  }
+}

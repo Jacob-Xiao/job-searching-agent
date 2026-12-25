@@ -1,0 +1,52 @@
+{
+  "v2ex": {
+    "url": "https://www.v2ex.com/feed/jobs.xml",
+    "at": "2026-12-24T15:46:58.395861+00:00",
+    "http": 200,
+    "entries": 50,
+    "dates": [
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-21",
+      "2026-12-22",
+      "2026-12-23",
+      "2026-12-24"
+    ],
+    "five_city": 24,
+    "amount_signal": 17,
+    "years_signal": 0,
+    "office_signal": 19
+  },
+  "himalayas": {
+    "status": 200,
+    "date": "Thu, 24 Dec 2026 15:46:47 GMT",
+    "age": "3791",
+    "bytes": 124701,
+    "at": "2026-12-24T15:46:48.393753+00:00",
+    "count": 20
+  },
+  "himalayas_retry": {
+    "status": 200,
+    "date": "Thu, 24 Dec 2026 15:52:18 GMT",
+    "age": "4122",
+    "bytes": 124701,
+    "at": "2026-12-24T15:52:19.003333+00:00",
+    "count": 20
+  },
+  "ashby": {
+    "sha256": "a90632c4a0bea61417d5a4a887f9585bd94717b61dde0b183e74d02dfd30b7d0",
+    "rows": 72298,
+    "china": 420,
+    "selected": 34,
+    "onsite": 26,
+    "unknown": 8,
+    "companies": 10,
+    "structured_currency": {
+      "USD": 3,
+      "EUR": 4,
+      "CNY": 1
+    }
+  }
+}

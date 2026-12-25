@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="390" height="844" viewBox="0 0 390 844" xml:lang="zh-CN" role="group" aria-labelledby="title desc">
+  <title id="title">寻岗 · 搜索会话 · 移动端</title>
+  <desc id="desc">在浏览器中打开可操作。点击会话切换结果，行末菜单可修改名称或删除会话。点击新搜索后用箭头提交示例。仅示意，刷新重置，不联网。</desc>
+  <defs>
+    <style>text { font-family: "Inter", "Segoe UI", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; }</style>
+    <filter id="lift" x="-15%" y="-50%" width="130%" height="220%" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#172528" flood-opacity=".065"/>
+      <feDropShadow dx="0" dy="1" stdDeviation="1.1" flood-color="#172528" flood-opacity=".04"/>
+    </filter>
+    <g id="icon-panel"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></g>
+    <g id="icon-edit"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7M17.5 3.5a2.12 2.12 0 1 1 3 3l-9.9 9.9-4 .9.9-4Z"/></g>
+    <g id="icon-bag"><rect x="2.5" y="7.2" width="19" height="13.5" rx="3"/><path d="M8 7V5.3a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V7M3 12c6 2.6 12 2.6 18 0M12 12.4v3"/></g>
+    <g id="icon-globe"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4.2" ry="9.25"/><path d="M3 12h18"/></g>
+    <g id="icon-source"><path d="M4 4v16M8.5 4v16M13 5v15M16.5 5l4 14.5"/></g>
+    <g id="icon-right"><path d="m9 6 6 6-6 6"/></g>
+    <g id="icon-star"><path d="M7 3.5h10c1.1 0 2 .9 2 2V21l-7-4.5L5 21V5.5c0-1.1.9-2 2-2Z"/></g>
+    <g id="icon-clock"><path d="M3 10a9 9 0 1 1 .8 6m-.9-11v5h5M12 7v5l3 2"/></g>
+    <g id="icon-addFolder"><path d="M2.5 6.5a2 2 0 0 1 2-2H10l2.2 2.6h7.3a2 2 0 0 1 2 2v8.4a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2ZM9 13.5h6M12 10.5v6"/></g>
+    <g id="icon-more"><path d="M5 12h.1m6.9 0h.1m6.9 0h.1" stroke-width="3.4"/></g>
+    <g id="icon-filter"><circle cx="9" cy="7" r="2.6"/><circle cx="15" cy="17" r="2.6"/><path d="M3 7h3.4m5.2 0H21M3 17h9.4m5.2 0H21"/></g>
+    <g id="icon-x"><path d="m7 7 10 10m0-10L7 17"/></g>
+    <g id="icon-external"><path d="M6 18 18 6M6.5 6H18v11.5" stroke-width="2"/></g>
+    <g id="icon-checked"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.8 5.6-5.6" stroke-width="2"/></g>
+    <g id="icon-send"><path d="M12 20V4M5 11l7-7 7 7" stroke-width="2.15"/></g>
+    <g id="icon-pencil"><path d="m14 5 5 5M4 20l5-1L21 7a2 2 0 0 0 0-2l-2-2a2 2 0 0 0-2 0L5 15Z"/></g>
+    <g id="icon-trash"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 13a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2l1-13M10 10v7m4-7v7"/></g>
+    <g id="icon-menu"><path d="M3 6h18M3 12h18M3 18h12"/></g>
+    <filter id="shadow" x="-40%" y="-50%" width="180%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#111820" flood-opacity=".11"/><feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#111820" flood-opacity=".05"/></filter>
+    <style>
+      svg:root { max-width:100%; height:auto }
+      @media (pointer:coarse){svg:root{width:100%}}
+      [data-act] { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent }
+      [data-act]:focus-visible rect { stroke:#08755b;stroke-width:2 }
+      .row.active .surface { fill:#dfeee9 }
+      .row.active .name { fill:#123f34;font-weight:600;font-size:14px }
+      .row:not(.active):hover .surface, .row:not(.active):focus-within .surface {fill:#eaebed}
+      .row.active .time,.row:not(.active) .done,.row.busy .done,.row:not(.busy) .pending { display:none }
+      
+      .menu-option:hover .surface { fill:#f3f4f5 }
+      .spinner { transform-box:fill-box; transform-origin:center }
+      @media (prefers-reduced-motion:no-preference){.spinner{animation:spin .9s linear infinite}}
+      @keyframes spin { to { transform:rotate(360deg) } }
+    </style>
+    <g id="navigation">
+    <g id="brand">
+      <rect x="21" y="20" width="30" height="30" rx="9" fill="#086A56"/>
+      <path d="M46.15 35a10.15 10.15 0 1 1-20.3 0 10.15 10.15 0 1 1 20.3 0" fill="none" stroke="#95DACA" stroke-width="1.2"/>
+      <path d="M43.5 27.5 38.1 37.1 28.5 42.5 33.9 32.9Z" fill="#FFFFFF"/>
+      <circle cx="36" cy="35" r="1.65" fill="#086A56"/>
+      <text x="61" y="41" font-size="18" fill="#202124" font-weight="650">寻岗</text>
+      <text x="106" y="40" font-size="13" fill="#64686E" font-weight="500">Job Scout</text>
+    </g>
+    <g id="primary-navigation">
+      <use xlink:href="#icon-edit" transform="translate(23.5 89.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="104.2" font-size="14.5" fill="#202124">新搜索</text>
+      <use xlink:href="#icon-bag" transform="translate(23.5 131.5) scale(0.79167)" fill="none" stroke="#202124" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="146.2" font-size="14.5" fill="#202124">大陆岗位</text>
+      <use xlink:href="#icon-globe" transform="translate(23.5 173.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="188.2" font-size="14.5" fill="#202124">远程预览</text>
+      <use xlink:href="#icon-source" transform="translate(23.5 215.5) scale(0.79167)" fill="none" stroke="#494D52" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="54" y="230.2" font-size="14.5" fill="#202124">来源目录</text>
+    </g>
+    </g>
+    <g id="personal">
+      <text x="24" y="405" font-size="13" fill="#64686e" font-weight="500">我的求职</text>
+      <use xlink:href="#icon-star" transform="translate(23.5 429.5) scale(0.79167)" fill="none" stroke="#494d52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="444" font-size="14.5" fill="#202124">收藏的岗位</text>
+      <use xlink:href="#icon-clock" transform="translate(23.5 471.5) scale(0.79167)" fill="none" stroke="#494d52" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="486" font-size="14.5" fill="#202124">复查动态</text>
+    </g>
+    <g id="account">
+      <circle cx="37" cy="40" r="17" fill="#dcece6"/>
+      <path d="M31 34h12q1 0 1 1v8q0 1-1 1H31q-1 0-1-1v-8q0-1 1-1ZM37 44v3m-3 0h6" fill="none" stroke="#006758" stroke-width="1.4" stroke-linecap="round"/>
+      <text x="64" y="35" font-size="14" fill="#202124" font-weight="600">登录</text><text x="64" y="55" font-size="12.5" fill="#64686e">本机工作区</text>
+    </g>
+  </defs>
+  <rect width="390" height="844" fill="white"/>
+  <g id="results">
+    <use xlink:href="#icon-menu" transform="translate(19.5 20.5) scale(0.875)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g data-act="open" role="button" aria-label="打开侧栏" tabindex="0"><rect x="8" y="9" width="44" height="44" rx="8" fill="transparent" /></g><text x="58" y="37" font-size="16.5" fill="#202124" font-weight="600" text-anchor="start" id="heading">上海主厨</text><use xlink:href="#icon-addFolder" transform="translate(270 22) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="296" y="36" font-size="14" fill="#202124" font-weight="400" text-anchor="start" >保存</text><use xlink:href="#icon-more" transform="translate(350.5 21.5) scale(0.79167)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <g id="chef"><rect x="20" y="65" width="86" height="34" rx="10" fill="#f1f2f3" /><use xlink:href="#icon-filter" transform="translate(30.5 73.5) scale(0.70833)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="56" y="88" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >筛选 2</text><rect x="115" y="65" width="52" height="34" rx="10" fill="#f1f2f3" /><text x="126" y="88" font-size="14" fill="#202124" font-weight="400" text-anchor="start">上海</text><rect x="176" y="65" width="52" height="34" rx="10" fill="#f1f2f3"/><text x="188" y="88" font-size="14" fill="#202124" font-weight="400" text-anchor="start">主厨</text><text x="20" y="142" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >本地岗位  0</text><text x="113" y="142" font-size="14" fill="#202124" font-weight="600" text-anchor="start">联网结果  9</text><rect x="0" y="163" width="390" height="1" rx="0" fill="#e5e6e8" /><rect x="113" y="160" width="72" height="3" rx="0" fill="#202124" /><text x="20" y="201" font-size="14" fill="#006758" font-weight="400" text-anchor="start" >查看分站统计 ↓</text><text x="20" y="234" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" >仅核对职位和城市，其他信息请到原站确认。</text><g transform="translate(20 284)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">粤菜总厨</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 猎聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g>
+<g transform="translate(20 400)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">酒店厨师长（Head Chef）</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 猎聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g>
+<g transform="translate(20 516)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">厨师长（养老院）</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 智联招聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g>
+<g transform="translate(20 632)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">中高端徽菜餐厅诚聘厨师长</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 智联招聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g></g>
+    <g id="other" display="none"><rect x="20" y="65" width="86" height="34" rx="10" fill="#f1f2f3" /><use xlink:href="#icon-filter" transform="translate(30.5 73.5) scale(0.70833)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="56" y="88" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >筛选 2</text><rect x="115" y="65" width="52" height="34" rx="10" fill="#f1f2f3" /><text x="126" y="88" font-size="14" fill="#202124" font-weight="400" text-anchor="start" id="city">上海</text><rect x="176" y="65" width="112" height="34" rx="10" fill="#f1f2f3" id="role-chip"/><text x="188" y="88" font-size="14" fill="#202124" font-weight="400" text-anchor="start" id="role">主厨</text><text x="20" y="142" font-size="14" fill="#656a70" font-weight="400" text-anchor="start" >本地岗位  0</text><text x="113" y="142" font-size="14" fill="#202124" font-weight="600" text-anchor="start" id="count">联网结果  9</text><rect x="0" y="163" width="390" height="1" rx="0" fill="#e5e6e8" /><rect x="113" y="160" width="72" height="3" rx="0" fill="#202124" /><text x="20" y="201" font-size="14" fill="#006758" font-weight="400" text-anchor="start" >查看分站统计 ↓</text><text x="20" y="234" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" >仅核对职位和城市，其他信息请到原站确认。</text><g transform="translate(20 284)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">粤菜总厨</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 猎聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g>
+<g transform="translate(20 400)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">酒店厨师长（Head Chef）</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 猎聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g>
+<g transform="translate(20 516)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">厨师长（养老院）</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 智联招聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g>
+<g transform="translate(20 632)" class="job"><text x="0" y="0" font-size="16" fill="#202124" font-weight="600" text-anchor="start" class="job-title">中高端徽菜餐厅诚聘厨师长</text><text x="0" y="29" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" class="job-meta">上海 · 智联招聘</text><use xlink:href="#icon-checked" transform="translate(0.5 43.5) scale(0.70833)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="25" y="57" font-size="13" fill="#006758" font-weight="400" text-anchor="start" >已核对原站详情</text><use xlink:href="#icon-external" transform="translate(329 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="0" y="81" width="350" height="1" rx="0" fill="#e5e6e8" /></g></g>
+    <g id="expired" display="none"><text x="195" y="342" font-size="20" fill="#202124" font-weight="600" text-anchor="middle" >这次搜索的结果已失效</text><text x="195" y="378" font-size="14" fill="#656a70" font-weight="400" text-anchor="middle" >已保留原条件，可重新搜索最新岗位。</text><rect x="138" y="405" width="114" height="42" rx="21" fill="#202124" /><text x="195" y="431" font-size="14" fill="white" font-weight="500" text-anchor="middle" >重新搜索</text><g data-act="retry" role="button" aria-label="重新搜索" tabindex="0"><rect x="138" y="405" width="114" height="42" rx="8" fill="transparent" /></g></g>
+    <g id="footer"><rect x="0" y="729" width="390" height="1" rx="0" fill="#e5e6e8" /><rect x="16" y="745" width="358" height="56" rx="18" fill="white" stroke="#d7d9dc" filter="url(#lift)"/><use xlink:href="#icon-filter" transform="translate(34 764) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="74" y="778" font-size="14.5" fill="#656a70" font-weight="400" text-anchor="start" >追加条件，例如“只看上海”</text><circle cx="346" cy="773" r="18" fill="#202124"/><use xlink:href="#icon-send" transform="translate(336 763) scale(0.83333)" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="195" y="826" font-size="12" fill="#656a70" font-weight="400" text-anchor="middle" >请勿填写个人信息。</text></g>
+  </g>
+  <g id="new" display="none">
+    <use xlink:href="#icon-menu" transform="translate(19.5 20.5) scale(0.875)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g data-act="open" role="button" aria-label="打开侧栏" tabindex="0"><rect x="8" y="9" width="44" height="44" rx="8" fill="transparent" /></g><text x="58" y="37" font-size="16" fill="#202124" font-weight="600" text-anchor="start" >新搜索</text><g transform="translate(-640 0)" >  <g id="map">
+    <g transform="translate(759 141)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m30 44 36-13 29 11 32-9 9 49-35 12-39-11-42 12Z" fill="#E3EAE6"/>
+    <path d="m29 39 35-12 32 11 30-10 10 50-35 12-40-12-42 12Z" fill="#FFFDF7" stroke="#273B35" stroke-width="2.2"/>
+    <path d="m64 28 32 10 5 51-40-11Z" fill="#E9F4EA"/>
+    <path d="m25 66 14-4 4-7 12 2-1 9-8 4-4 8-20 6Z" fill="#AEDDC7"/>
+    <path d="M64 46c8 3 13 10 14 19s10 13 22 12l1 12-13-4c-11-4-17-11-17-19s-3-11-8-13Z" fill="#B6E1EC"/>
+    <path d="M63 57c-6-3-12-6-18-6l-18 5 1.8-8c13-4 21-7 35 1Z" fill="#CDEAF0"/>
+    <path d="M99 69c7-3 10-10 16-10l15 1 3 13-19 8-14-2Z" fill="#BADFCA"/>
+    <path d="m64 28-3 50m35-40 5 51" fill="none" stroke="#354D45" stroke-width="1.6"/>
+    <path d="m29 39 35-12 32 11 30-10 10 50-35 12-40-12-42 12Z" fill="none" stroke="#273B35" stroke-width="2.2"/>
+    <path d="M39 71c18 2 29-2 38-12 5-6 9-9 16-8" fill="none" stroke="#24443B" stroke-width="2" stroke-dasharray="3 5"/>
+    <circle cx="39" cy="71" r="4" fill="#F1BC68"/>
+    <path d="M43 71a4 4 0 1 1-8 0 4 4 0 1 1 8 0" fill="none" stroke="#24443B" stroke-width="1.7"/>
+    <ellipse cx="99" cy="54" rx="8" ry="2.5" fill="#254939" opacity=".17"/>
+    <path d="M99 53C96 48 82 34 82 23A16.5 16.5 0 1 1 115 23C115 34 104 46 99 53Z" fill="#2B997A" stroke="#183D34" stroke-width="2.3"/>
+    <circle cx="98.5" cy="22.5" r="6" fill="#FAFFFB"/>
+    <path d="M104.5 22.5a6 6 0 1 1-12 0 6 6 0 1 1 12 0" fill="none" stroke="#184638" stroke-width="1.8"/>
+    <path d="m25 27-8-4m15-5-2-9m103 6 4-7m2 16 8-2" fill="none" stroke="#47645B" stroke-width="2"/>
+    </g>
+  </g>
+</g><text x="195" y="282" font-size="23" fill="#202124" font-weight="600" text-anchor="middle" >想找什么样的工作？</text><rect x="16" y="314" width="358" height="116" rx="22" fill="white" stroke="#d7d9dc" filter="url(#lift)"/><text x="35" y="350" font-size="16" fill="#202124" font-weight="400" text-anchor="start" id="preset">深圳产品经理</text><use xlink:href="#icon-bag" transform="translate(35 389) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="64" y="404" font-size="14" fill="#202124" font-weight="400" text-anchor="start" >大陆岗位</text><circle cx="340" cy="397" r="19" fill="#202124"/><use xlink:href="#icon-send" transform="translate(329.5 386.5) scale(0.875)" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g data-act="submit" role="button" aria-label="提交示例搜索" tabindex="0"><rect x="318" y="375" width="44" height="44" rx="8" fill="transparent" /></g>
+    <text x="195" y="477" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="middle" >示例搜索 · 点击箭头体验新建会话</text>
+    <g id="waiting" display="none"><rect x="128" y="93" width="134" height="38" rx="19" fill="#202124" /><text x="195" y="117" font-size="14" fill="white" font-weight="400" text-anchor="middle" >正在搜索岗位…</text></g>
+  </g>
+  <g id="sidebar">
+    <rect x="0" y="0" width="390" height="844" rx="0" fill="#111827" opacity=".22"/><g data-act="close" role="button" aria-label="关闭侧栏" tabindex="0"><rect x="285" y="0" width="105" height="844" rx="8" fill="transparent" /></g>
+    <rect x="0" y="0" width="285" height="844" rx="0" fill="#f7f7f8" /><use xlink:href="#navigation" x="0" y="-5"/>
+    <use xlink:href="#icon-panel" transform="translate(245 21) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g data-act="close" role="button" aria-label="收起侧栏" tabindex="0"><rect x="232" y="8" width="44" height="44" rx="8" fill="transparent" /></g>
+    <g data-act="new" role="button" aria-label="新搜索" tabindex="0"><rect x="12" y="72" width="261" height="44" rx="8" fill="transparent" /></g>
+    <path d="M24 243H261" stroke="#e5e6e8"/>
+    <text x="24" y="276" font-size="13" fill="#656a70" font-weight="500" text-anchor="start" >搜索会话</text>
+    <g id="rows" transform="translate(0 288)">
+    <g transform="translate(0 0)" class="slot"><g class="row" data-key="0">
+    <rect x="12" y="1" width="261" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州产品经理</text>
+    <text x="227" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">刚刚</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(171 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="179" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M179 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(243 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g data-act="select" role="button" aria-label="杭州产品经理" tabindex="0"><rect x="12" y="0" width="218" height="44" rx="8" fill="transparent" /></g><g data-act="more" role="button" aria-label="杭州产品经理的更多操作" tabindex="0"><rect x="230" y="0" width="44" height="44" rx="8" fill="transparent" /></g>
+  </g></g>
+    <g transform="translate(0 44)" class="slot"><g class="row active" data-key="1">
+    <rect x="12" y="1" width="261" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海主厨</text>
+    <text x="227" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">8 分钟</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(171 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="179" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M179 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(243 13) scale(0.75)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g data-act="select" role="button" aria-label="上海主厨" tabindex="0"><rect x="12" y="0" width="218" height="44" rx="8" fill="transparent" /></g><g data-act="more" role="button" aria-label="上海主厨的更多操作" tabindex="0"><rect x="230" y="0" width="44" height="44" rx="8" fill="transparent" /></g>
+  </g></g>
+    <g transform="translate(0 88)" class="slot"><g class="row" data-key="2">
+    <rect x="12" y="1" width="261" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">北京数据分析师</text>
+    <text x="227" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">1 小时</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(171 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="179" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M179 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(243 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g data-act="select" role="button" aria-label="北京数据分析师" tabindex="0"><rect x="12" y="0" width="218" height="44" rx="8" fill="transparent" /></g><g data-act="more" role="button" aria-label="北京数据分析师的更多操作" tabindex="0"><rect x="230" y="0" width="44" height="44" rx="8" fill="transparent" /></g>
+  </g></g>
+    <g transform="translate(0 132)" class="slot"><g class="row" data-key="3">
+    <rect x="12" y="1" width="261" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">广州后端工程师</text>
+    <text x="227" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(171 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="179" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M179 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(243 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g data-act="select" role="button" aria-label="广州后端工程师" tabindex="0"><rect x="12" y="0" width="218" height="44" rx="8" fill="transparent" /></g><g data-act="more" role="button" aria-label="广州后端工程师的更多操作" tabindex="0"><rect x="230" y="0" width="44" height="44" rx="8" fill="transparent" /></g>
+  </g></g>
+    <g transform="translate(0 176)" class="slot"><g class="row" data-key="4">
+    <rect x="12" y="1" width="261" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">上海西餐厨师长</text>
+    <text x="227" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">昨天</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(171 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="179" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M179 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(243 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g data-act="select" role="button" aria-label="上海西餐厨师长" tabindex="0"><rect x="12" y="0" width="218" height="44" rx="8" fill="transparent" /></g><g data-act="more" role="button" aria-label="上海西餐厨师长的更多操作" tabindex="0"><rect x="230" y="0" width="44" height="44" rx="8" fill="transparent" /></g>
+  </g></g>
+    <g transform="translate(0 220)" class="slot"><g class="row" data-key="5">
+    <rect x="12" y="1" width="261" height="42" rx="10" fill="transparent" class="surface"/>
+    <text x="25" y="27" font-size="14.5" fill="#202124" font-weight="400" text-anchor="start" class="name">杭州运营</text>
+    <text x="227" y="26" font-size="12" fill="#656a70" font-weight="400" text-anchor="end" class="time">周二</text>
+    <g class="done"><use xlink:href="#icon-checked" transform="translate(171 14) scale(0.66667)" stroke="#006758" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >已完成</text></g>
+    <g class="pending"><g class="spinner"><circle cx="179" cy="22" r="6.5" fill="none" stroke="#9dc6ba" stroke-width="2"/><path d="M179 15.5a6.5 6.5 0 0 1 6.5 6.5" stroke="#006758" fill="none" stroke-width="2" stroke-linecap="round"/></g><text x="226" y="26" font-size="12.2" fill="#006758" font-weight="500" text-anchor="end" >搜索中</text></g>
+    <g class="action-icon"><use xlink:href="#icon-more" transform="translate(243 13) scale(0.75)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <g data-act="select" role="button" aria-label="杭州运营" tabindex="0"><rect x="12" y="0" width="218" height="44" rx="8" fill="transparent" /></g><g data-act="more" role="button" aria-label="杭州运营的更多操作" tabindex="0"><rect x="230" y="0" width="44" height="44" rx="8" fill="transparent" /></g>
+  </g></g>
+    </g>
+    <g id="personal-links" transform="translate(0 198)">
+      <use xlink:href="#personal" x="0" y="0"/><use xlink:href="#icon-right" transform="translate(246.5 392.5) scale(0.625)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g transform="translate(0 762)" ><path d="M20 0H265" stroke="#e5e6e8"/><use xlink:href="#account" x="0" y="0"/><use xlink:href="#icon-right" transform="translate(245.5 31.5) scale(0.70833)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+    <path d="M284.5 0v844" stroke="#e5e6e8"/>
+  </g>
+  <g id="popup" display="none">
+    <g data-act="cancel" role="button" aria-label="关闭菜单" tabindex="0"><rect x="0" y="0" width="390" height="844" rx="8" fill="transparent" /></g>
+    <g id="options"><rect x="0" y="0" width="154" height="102" rx="14" fill="white" stroke="#e4e6e7" filter="url(#shadow)"/>
+    <g transform="translate(6 6)" class="menu-option"><rect class="surface" width="142" height="44" rx="9" fill="white"/><use xlink:href="#icon-pencil" transform="translate(12 13) scale(0.75)" stroke="#202124" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="41" y="27" font-size="14.5" fill="#202124" font-weight="500" text-anchor="start" >重命名</text><g data-act="rename" role="button" aria-label="重命名" tabindex="0"><rect x="0" y="0" width="142" height="44" rx="8" fill="transparent" /></g></g>
+    <g transform="translate(6 52)" class="menu-option"><rect class="surface" width="142" height="44" rx="9" fill="white"/><use xlink:href="#icon-trash" transform="translate(12 13) scale(0.75)" stroke="#b82b27" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="41" y="27" font-size="14.5" fill="#b82b27" font-weight="500" text-anchor="start" >删除</text><g data-act="delete" role="button" aria-label="删除" tabindex="0"><rect x="0" y="0" width="142" height="44" rx="8" fill="transparent" /></g></g>
+    <path d="M16 51h122" stroke="#e5e6e8"/></g>
+  </g>
+  <g id="modal" display="none">
+    <rect x="0" y="0" width="390" height="844" rx="0" fill="#111827" opacity=".24"/><g data-act="cancel" role="button" aria-label="关闭对话框" tabindex="0"><rect x="0" y="0" width="390" height="844" rx="8" fill="transparent" /></g>
+    <g transform="translate(20 320)" id="rename" role="dialog" aria-label="重命名会话"><rect x="0" y="0" width="350" height="204" rx="19" fill="white" filter="url(#shadow)"/>
+     <text x="22" y="37" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >重命名会话</text>
+     <use xlink:href="#icon-x" transform="translate(310.5 21.5) scale(0.79167)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g data-act="cancel" role="button" aria-label="关闭" tabindex="0"><rect x="298" y="9" width="44" height="44" rx="8" fill="transparent" /></g>
+     <rect x="21" y="58" width="308" height="43" rx="10" fill="white" stroke="#08755b" stroke-width="1.6"/><foreignObject x="32" y="60" width="286" height="40"><input xmlns="http://www.w3.org/1999/xhtml" id="edit" aria-label="会话名称" maxlength="40" autocomplete="off" style="width:100%;height:39px;box-sizing:border-box;padding:0;font:15px 'Microsoft YaHei UI',sans-serif;outline:none;border:none;color:#202124;background:transparent"/></foreignObject><text x="22" y="125" font-size="13" fill="#656a70" font-weight="400" text-anchor="start" >仅修改名称，搜索条件不变。</text>
+     <rect x="173" y="146" width="72" height="39" rx="20" fill="white" stroke="#dadde0"/><text x="209" y="171" font-size="14" fill="#202124" font-weight="500" text-anchor="middle" >取消</text>
+     <rect x="255" y="146" width="74" height="39" rx="20" fill="#202124" /><text x="292" y="171" font-size="14" fill="white" font-weight="500" text-anchor="middle" >保存</text>
+     <g data-act="cancel" role="button" aria-label="取消" tabindex="0"><rect x="173" y="144" width="72" height="44" rx="8" fill="transparent" /></g><g data-act="confirm-rename" role="button" aria-label="保存" tabindex="0"><rect x="255" y="144" width="74" height="44" rx="8" fill="transparent" /></g></g>
+    <g transform="translate(20 320)" id="delete" role="dialog" aria-label="删除会话"><rect x="0" y="0" width="350" height="204" rx="19" fill="white" filter="url(#shadow)"/>
+     <text x="22" y="37" font-size="18" fill="#202124" font-weight="600" text-anchor="start" >删除会话？</text>
+     <use xlink:href="#icon-x" transform="translate(310.5 21.5) scale(0.79167)" stroke="#656a70" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><g data-act="cancel" role="button" aria-label="关闭" tabindex="0"><rect x="298" y="9" width="44" height="44" rx="8" fill="transparent" /></g>
+     <text x="22" y="77" font-size="14" fill="#202124" font-weight="400" text-anchor="start" class="delete-line">将删除「上海主厨」及其搜索结果。</text><text x="22" y="104" font-size="13.5" fill="#656a70" font-weight="400" text-anchor="start" >已保存的搜索和收藏不受影响。</text>
+     <rect x="173" y="146" width="72" height="39" rx="20" fill="white" stroke="#dadde0"/><text x="209" y="171" font-size="14" fill="#202124" font-weight="500" text-anchor="middle" >取消</text>
+     <rect x="255" y="146" width="74" height="39" rx="20" fill="#b82b27" /><text x="292" y="171" font-size="14" fill="white" font-weight="500" text-anchor="middle" >删除</text>
+     <g data-act="cancel" role="button" aria-label="取消" tabindex="0"><rect x="173" y="144" width="72" height="44" rx="8" fill="transparent" /></g><g data-act="confirm-delete" role="button" aria-label="删除" tabindex="0"><rect x="255" y="144" width="74" height="44" rx="8" fill="transparent" /></g></g>
+  </g>
+<script><![CDATA[
+const examples = [["杭州","产品经理","刚刚",["电商产品经理","高级产品经理 · 用户增长","平台产品经理"]],["上海","主厨","8 分钟",["粤菜总厨","酒店厨师长（Head Chef）","厨师长（养老院）","中高端徽菜餐厅诚聘厨师长"]],["北京","数据分析师","1 小时",["商业数据分析师","数据分析师 · 增长策略","高级数据分析师"]],["广州","后端工程师","昨天",["Python 后端工程师","平台后端工程师","高级后端开发工程师"]],["上海","西餐厨师长","昨天",["西餐行政厨师长","西餐厨房厨师长","西餐厅主厨"]],["杭州","运营","周二",[]],["深圳","产品经理","刚刚",["数据产品经理","供应链产品经理","产品经理 · 商家端"]]];
+const mobile = true;
+// Local interaction mock. Data is held only until this SVG is closed or reloaded.
+const $ = id => document.getElementById(id);
+const show = (node, visible) => node.setAttribute('display', visible ? 'inline' : 'none');
+const move = (node, x, y) => node.setAttribute('transform','translate('+x+' '+y+')');
+const topY = mobile ? 288 : 299;
+const width = mobile ? 285 : 230;
+const template = $('rows').firstElementChild.cloneNode(true);
+const list = Array.from($('rows').children).map((node,key)=>({
+  node,key,name:examples[key][0]+examples[key][1],expired:key===5
+}));
+let active=list[1], target=null, pending=null, first=0, preset=6;
+function fit(node,label,limit) {
+  node.textContent=label;
+  const chars=Array.from(label);
+  while(chars.length && node.getComputedTextLength()>limit) {
+    chars.pop();
+    node.textContent=chars.join('')+'…';
+  }
+}
+function drawRows() {
+  first=Math.max(0,Math.min(first,list.length-7));
+  list.forEach((item,i)=>{
+    const row=item.node.querySelector('.row');
+    row.classList.toggle('active',item===active);
+    row.classList.toggle('busy',item===pending);
+    show(item.node,i>=first && i<first+7);
+    move(item.node,0,(i-first)*44);
+    const name=row.querySelector('.name');
+    fit(name,item.name,width-(item===active?141:mobile?131:108));
+    row.querySelector('[data-act="select"]').setAttribute('aria-label',item.name);
+    row.querySelector('[data-act="more"]').setAttribute('aria-label',item.name+'的更多操作');
+  });
+  move($('personal-links'),0,topY+Math.min(7,list.length)*44-354);
+}
+function drawPage(){
+  const waiting=active && active===pending;
+  show($('new'),!active || waiting);
+  show($('waiting'),waiting);
+  show($('results'),active && !waiting);
+  $('preset').textContent=examples[preset][0]+examples[preset][1];
+  if (!active || waiting) return;
+  const [city,role,,jobs]=examples[active.key];
+  show($('chef'),!active.expired && active.key===1);
+  show($('other'),!active.expired && active.key!==1);
+  show($('expired'),active.expired);
+  show($('footer'),!active.expired);
+  fit($('heading'),active.name,mobile?195:730);
+  if (active.key===1 || active.expired) return;
+  const titles=jobs.length ? jobs : ['用户运营','电商运营','内容运营'];
+  $('city').textContent=city;
+  $('role').textContent=role;
+  if(mobile) $('role-chip').setAttribute('width',24+14*role.length);
+  $('other').querySelectorAll('.job').forEach((node,i)=>{
+    show(node,i<titles.length);
+    node.querySelector('.job-title').textContent=titles[i]||'';
+    node.querySelector('.job-meta').textContent=city+' · '+(i<2?'猎聘':'智联招聘');
+  });
+}
+function dismiss(){
+  show($('popup'),false);
+  show($('modal'),false);
+  target=null;
+}
+function openPage(item){
+  dismiss();
+  active=item;
+  if(mobile) show($('sidebar'),false);
+  drawRows();
+  drawPage();
+}
+function run(item) {
+  if(pending) return;
+  pending=item;
+  openPage(item);
+  setTimeout(()=>{
+    if(pending!==item) return;
+    pending=null;
+    item.expired=false;
+    drawRows(); drawPage();
+  },1600);
+}
+function act(button) {
+  const action=button.dataset.act;
+  const slot=button.closest('.slot');
+  const row=list.find(item=>item.node===slot);
+  switch(action){
+    case 'open': show($('sidebar'),true); drawRows(); break;
+    case 'close': show($('sidebar'),false); break;
+    case 'new': preset=6; openPage(null); break;
+    case 'submit': {
+      if(pending) {openPage(pending); return;}
+      const key=preset;
+      const node=template.cloneNode(true);
+      const item={node,key,name:examples[key][0]+examples[key][1]};
+      node.querySelector('.row').dataset.key=key;
+      node.querySelector('.time').textContent='刚刚';
+      $('rows').prepend(node);
+      list.unshift(item); first=0;
+      run(item); break;
+    }
+    case 'retry': preset=active.key; run(active); break;
+    case 'select': openPage(row); break;
+    case 'more': {
+      target=row;
+      move($('options'),width-169,topY+(list.indexOf(row)-first+1)*44);
+      show($('popup'),true); break;
+    }
+    case 'rename':
+    case 'delete': {
+      show($('popup'),false);
+      show($('modal'),true);
+      show($('rename'),action==='rename');
+      show($('delete'),action==='delete');
+      if(action==='rename') {
+        $('edit').value=target.name;
+        $('edit').focus(); $('edit').select();
+      } else {
+        const name=Array.from(target.name);
+        const short=name.length>9 ? name.slice(0,8).join('')+'…':target.name;
+        $('delete').querySelector('.delete-line').textContent='将删除「'+short+'」及其搜索结果。';
+        $('delete').querySelector('[data-act="cancel"]').focus();
+      }
+      break;
+    }
+    case 'confirm-rename':
+      if(!$('edit').value.trim()){ $('edit').focus(); return; }
+      target.name=$('edit').value.trim();
+      dismiss(); drawRows(); drawPage(); break;
+    case 'confirm-delete': {
+      const removed=target;
+      list.splice(list.indexOf(removed),1);
+      removed.node.remove();
+      if(removed===pending) pending=null;
+      if(removed===active) active=list[0]||null;
+      dismiss(); drawRows(); drawPage(); break;
+    }
+    case 'cancel': dismiss(); break;
+  }
+}
+document.addEventListener('click',event=>{
+  const btn=event.target.closest('[data-act]');
+  if(btn) act(btn);
+});
+document.addEventListener('keydown',event=>{
+  if(event.isComposing) return;
+  if(event.key==='Escape') {
+    if(!target && mobile) show($('sidebar'),false);
+    dismiss(); return;
+  }
+  if(event.key==='Enter' && event.target===$('edit')){
+    act($('rename').querySelector('[data-act="confirm-rename"]')); return;
+  }
+  const btn=event.target.closest('[data-act]');
+  if(target && !event.target.closest('#popup, #modal')) return;
+  if(btn && (event.key==='Enter'||event.key===' ')) {event.preventDefault();act(btn);}
+});
+$('rows').addEventListener('wheel',e=>{
+  first+=Math.sign(e.deltaY);drawRows();
+});
+drawRows();
+]]></script>
+</svg>

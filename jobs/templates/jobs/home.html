@@ -1,0 +1,66 @@
+{% extends "jobs/base.html" %}
+{% block toolbar %}
+{% if start_page %}<h1 class="bar-title">新搜索</h1>
+{% else %}
+  {% if query %}<a href="{{ base }}" class="crumb">{% if live and not china %}远程预览{% else %}大陆岗位{% endif %} <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></a>{% endif %}
+  <h1 class="bar-title">{% if query or persistent %}{{ heading }}{% elif live and not china %}远程预览{% else %}大陆岗位{% endif %}</h1>
+  <form class="refresh" method="post" action="{{ root }}" data-search>{% csrf_token %}
+    <input type="hidden" name="revision" value="{{ revision }}">
+    <button name="action" value="refresh" aria-label="刷新结果"><svg class="ic" aria-hidden="true"><use href="#i-retry"/></svg>刷新</button>
+  </form>
+  {% if query and not error and not preview %}
+  <button class="outline save" popovertarget="save"><svg class="ic" aria-hidden="true"><use href="#i-addFolder"/></svg><span>保存<span class="wide">搜索</span></span></button>
+  {% endif %}
+  <button class="icon-only" popovertarget="more" aria-label="更多操作"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+{% endif %}
+{% if start_page or not query %}<button class="source-button" popovertarget="sources"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>来源状态 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>{% endif %}
+{% endblock %}
+{% block content %}
+<div id="progress" role="status" hidden>正在搜索岗位…</div>
+{% include "jobs/sources.html" %}
+{% include "jobs/filters.html" %}
+{% if start_page %}
+  {% include "jobs/search_form.html" %}
+{% else %}
+  {% include "jobs/controls.html" %}
+  <div class="results">
+    <div class="tabs" role="group" aria-label="结果来源">
+      <label><input type="radio" name="channel" id="local-tab" aria-controls="local" {% if not show_web %}checked{% endif %}>本地岗位 <span>{{ total }}</span></label>
+      {% if web and web.status != "disabled" %}
+      <label><input type="radio" name="channel" id="web-tab" aria-controls="web" {% if show_web %}checked{% endif %}>联网结果 <span>{{ web.items|length }}</span></label>
+      {% endif %}
+      {% if query %}
+      <form method="post" action="{{ root }}">{% csrf_token %}
+        <input type="hidden" name="revision" value="{{ revision }}"><input type="hidden" name="action" value="edit"><input type="hidden" name="field" value="sort">
+        {% if query.sort == "published" %}<button name="value" title="改按相关度" value="relevance"><svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>发布时间</button>{% else %}<button name="value" title="改按发布时间" value="published"><svg class="ic" aria-hidden="true"><use href="#i-sort"/></svg>相关度</button>{% endif %}
+      </form>
+      {% endif %}
+    </div>
+    <section id="local" aria-label="本地岗位" tabindex="-1">
+      {% if selected %}
+        {% if query and matches %}<h2><svg class="ic" aria-hidden="true"><use href="#i-checked"/></svg>符合 {{ match_count }}</h2>{% endif %}
+        {% for row in matches %}{% include "jobs/item.html" %}{% endfor %}
+        {% if uncertain %}<h2 class="pending"><svg class="ic" aria-hidden="true"><use href="#i-info"/></svg>需确认 {{ uncertain_count }}</h2>{% endif %}
+        {% for row in uncertain %}{% include "jobs/item.html" with pending=True %}{% endfor %}
+      {% else %}
+        <div class="empty">
+        {% if status == "unavailable" %}<h2>来源暂时不可用</h2><p>同步遇到问题，当前没有有效的缓存。请稍后刷新。</p>
+        {% elif status == "uncovered" %}<h2>当前没有可用的本地来源</h2><p>{% if china %}当前没有可预览的城市缓存。<a href="/mainland/">查看大陆招聘入口</a>{% else %}远程预览尚未启用、已到期或已撤回。{% endif %}</p>
+        {% elif total %}<h2>本页岗位已失效</h2><p>请翻页或刷新结果。</p>
+        {% else %}<h2>本地岗位中没有匹配结果</h2><p>已保留筛选条件。可以试算放宽一项条件，或重新搜索。</p>{% endif %}
+        {% if query %}<button class="outline" popovertarget="conditions">调整条件</button>{% else %}<a class="outline" href="/">新搜索</a>{% endif %}
+        </div>
+      {% endif %}
+      {% if query %}
+      <details class="excluded"><summary>已排除 {{ funnel.excluded }} 个岗位 <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></summary>
+        本地核对 {{ funnel.considered }} 个岗位{% for name,count in funnel.conflicts.items %}　{{ name }}不符 {{ count }}{% endfor %}
+      </details>
+      {% endif %}
+      {% if pages > 1 %}<div class="pager">{% if previous %}<a href="{{ previous }}">← 上一页</a>{% endif %}<span>{{ page }} / {{ pages }}</span>{% if following %}<a href="{{ following }}">下一页 →</a>{% endif %}</div>{% endif %}
+    </section>
+    {% if selected %}{% include "jobs/detail.html" %}{% endif %}
+    {% if web and web.status != "disabled" %}{% include "jobs/web.html" %}{% endif %}
+  </div>
+  <footer class="follow">{% include "jobs/search_form.html" %}</footer>
+{% endif %}
+{% endblock %}
